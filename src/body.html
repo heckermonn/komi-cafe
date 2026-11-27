@@ -1,3 +1,30 @@
+<div id="load" role="status" aria-label="loading komi cafe">
+  <div class="ld-in">
+    <svg class="ld-cup" viewBox="0 0 200 240" aria-hidden="true">
+      <defs>
+        <clipPath id="ldc"><path d="M28 46L172 46L153 206C151 213 148 216 141 216L60 217C53 217 49 215 47 207Z"/></clipPath>
+        <linearGradient id="ldg" x1="0" y1="56" x2="0" y2="217" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#86b545"/><stop offset=".46" stop-color="#6fa334"/><stop offset=".6" stop-color="#e9e6c4"/><stop offset=".8" stop-color="#f3ead8"/><stop offset=".9" stop-color="#f3b3c8"/><stop offset="1" stop-color="#ec93b0"/></linearGradient>
+      </defs>
+      <g clip-path="url(#ldc)">
+        <rect x="20" y="40" width="160" height="180" fill="url(#ldg)"/>
+        <g class="ld-cov"><path class="ld-wave" d="M-200 -300H400V217q-25 -9 -50 0t-50 0t-50 0t-50 0t-50 0t-50 0t-50 0t-50 0t-50 0t-50 0t-50 0t-50 0Z"/></g>
+      </g>
+      <g transform="rotate(-2 100 133)"><rect x="66" y="108" width="68" height="50" rx="9" class="ld-lab"/><path transform="translate(74 117) scale(.0437)" class="ld-face" d="%%FACE%%"/></g>
+      <path class="ld-line" d="M27 45C29 82 38 150 47 207C49 215 53 217 60 217L141 216C148 216 151 213 153 206C161 150 170 90 173 44"/>
+      <path class="ld-line" d="M24 44C24 37 60 34 100 34C142 34 177 38 176 44C175 51 140 54 100 54C58 54 24 52 24 44Z"/>
+    </svg>
+    <p class="ld-t"><span data-ld-l>warming the bowl</span> <b><i data-ld-n>0</i>%</b></p>
+    <p class="ld-next">next pop-up: <span data-next="when"></span></p>
+  </div>
+</div>
+<script>(function(){var h=document.documentElement,q=function(s){return document.querySelector(s)},el=q('#load'),num=q('[data-ld-n]'),lab=q('[data-ld-l]'),tgt=.05,cur=0,cb=null,t0=performance.now(),over=false;
+h.classList.add('ld','pre','lock');
+function end(){if(over)return;over=true;el.style.setProperty('--p',1);num.textContent=100;if(cb)cb();else{L.dead=true;h.classList.remove('ld','pre','lock')}}
+var Q=[],L=window.__load={p:function(v,l){if(l)Q.push([Math.min(tgt,v),l]);if(v>tgt)tgt=Math.min(1,v)},finish:function(f){cb=f;tgt=1;setTimeout(end,4000)}};
+function raf(now){if(over)return;if(tgt<.3)tgt+=.0012;cur+=(tgt-cur)*.1;if(tgt-cur<.004)cur=tgt;el.style.setProperty('--p',cur.toFixed(3));while(Q.length&&cur>=Q[0][0]-.02)lab.textContent=Q.shift()[1];num.textContent=Math.round(cur*100);if(cur>=1&&cb&&now-t0>1100)return end();requestAnimationFrame(raf)}
+requestAnimationFrame(raf);
+document.addEventListener('load',function(e){if(e.target&&e.target.tagName==='SCRIPT')L.p(Math.max(tgt,.2)+.07)},true);
+setTimeout(end,25000)})()</script>
 <a class="skip" href="#next">skip to the next pop-up</a>
 <div id="cur" aria-hidden="true"><i></i><b></b></div>
 <header class="top">

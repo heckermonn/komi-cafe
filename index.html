@@ -332,9 +332,71 @@ section,footer,.pin{isolation:isolate}
 .vmap svg text.st{font-family:var(--hand);fill:var(--ink-2);stroke:#ece8d9;stroke-width:2.6px;paint-order:stroke}
 .vmap svg text.here{font-family:var(--hand);fill:var(--ink);stroke:#fbfaf4;stroke-width:4px;paint-order:stroke}
 .vmap svg .pin3{transform-box:fill-box}
+
+/* ---------- loading screen: komi's cup fills up while the page gets ready, then the intro plays */
+#load{display:none}
+.ld #load{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:var(--paper);font-family:var(--hand);color:var(--ink);text-align:center}
+html.lock{overflow:hidden}
+.ld-in{display:grid;justify-items:center;gap:6px;padding:20px}
+.ld-cup{width:min(46vw,230px);height:auto;overflow:visible;rotate:-3deg;animation:ldBob 2.4s ease-in-out infinite}
+.ld-cov{transform:translateY(calc(var(--p,0) * -161px))}
+.ld-wave{fill:var(--milk);animation:ldWave 1.5s linear infinite}
+.ld-line{fill:none;stroke:var(--ink);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.ld-lab{fill:var(--milk);stroke:var(--ink);stroke-width:2.2}.ld-face{fill:var(--matcha)}
+.ld-t{margin:18px 0 0;font-size:1.9rem;line-height:1.1}.ld-t b{font-weight:400;color:var(--matcha);display:inline-block;min-width:3.2ch;text-align:left}.ld-t i{font-style:normal}
+.ld-next{margin:0;font-size:1.25rem;color:var(--ink-2)}.ld-next:has(span:empty){visibility:hidden}
+.ld.out #load{opacity:0;pointer-events:none;transition:opacity .5s ease .12s}
+.ld.out .ld-in{scale:1.35;opacity:0;transition:scale .6s var(--out),opacity .3s}
+@keyframes ldWave{to{transform:translateX(100px)}}
+@keyframes ldBob{50%{translate:0 -5px;rotate:-1deg}}
+/* before the intro the first screen is empty paper; then the pen writes komi, the cup drops in, and the rest arrives */
+.pre .top{translate:0 -120%}
+.pre .hero-kick span,.pre .hero-foot,.pre .stamp,.pre .hero-hint{opacity:0}
+.pre .hero-word path{fill-opacity:0;stroke:var(--matcha);stroke-width:4;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+.go .hero-word path{stroke:var(--matcha);stroke-linejoin:round;stroke-dasharray:1;animation:ldPen 1.5s cubic-bezier(.65,0,.25,1) .1s both,ldInk .6s ease 1.3s both}
+.go .top{animation:ldDown .9s var(--out) 1.5s both}
+.go .hero-kick span{animation:ldUp .7s var(--out) 1.55s both}.go .hero-kick span:nth-child(2){animation-delay:1.65s}.go .hero-kick span:nth-child(3){animation-delay:1.75s}
+.go .hero-foot{animation:ldUp .8s var(--out) 1.85s both}
+.go .stamp{animation:ldPop .8s var(--spring) 2.05s both}
+.go .hero-hint{animation:ldFade .5s ease 2.7s both}
+.go.skip .top,.go.skip .hero *,.go.skip .hero-word path{animation-duration:1ms!important;animation-delay:0s!important}
+@keyframes ldPen{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes ldInk{from{fill-opacity:0;stroke-width:4}to{fill-opacity:1;stroke-width:0}}
+@keyframes ldDown{from{translate:0 -120%}to{translate:0 0}}
+@keyframes ldUp{from{opacity:0;translate:0 22px}to{opacity:1;translate:0 0}}
+@keyframes ldPop{from{opacity:0;scale:.3;rotate:-40deg}to{opacity:1;scale:1;rotate:0deg}}
+@keyframes ldFade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.ld-cup,.ld-wave{animation:none}.ld.out .ld-in{scale:1}}
 </style>
 </head>
 <body>
+<div id="load" role="status" aria-label="loading komi cafe">
+  <div class="ld-in">
+    <svg class="ld-cup" viewBox="0 0 200 240" aria-hidden="true">
+      <defs>
+        <clipPath id="ldc"><path d="M28 46L172 46L153 206C151 213 148 216 141 216L60 217C53 217 49 215 47 207Z"/></clipPath>
+        <linearGradient id="ldg" x1="0" y1="56" x2="0" y2="217" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#86b545"/><stop offset=".46" stop-color="#6fa334"/><stop offset=".6" stop-color="#e9e6c4"/><stop offset=".8" stop-color="#f3ead8"/><stop offset=".9" stop-color="#f3b3c8"/><stop offset="1" stop-color="#ec93b0"/></linearGradient>
+      </defs>
+      <g clip-path="url(#ldc)">
+        <rect x="20" y="40" width="160" height="180" fill="url(#ldg)"/>
+        <g class="ld-cov"><path class="ld-wave" d="M-200 -300H400V217q-25 -9 -50 0t-50 0t-50 0t-50 0t-50 0t-50 0t-50 0t-50 0t-50 0t-50 0t-50 0t-50 0Z"/></g>
+      </g>
+      <g transform="rotate(-2 100 133)"><rect x="66" y="108" width="68" height="50" rx="9" class="ld-lab"/><path transform="translate(74 117) scale(.0437)" class="ld-face" d="M 818 42 C 805 48, 793 67, 777 106 C 776 108, 774 114, 772 119 C 757 153, 751 169, 748 179 C 744 195, 745 201, 752 203 C 759 206, 763 201, 766 187 C 768 177, 773 166, 788 130 C 791 122, 796 112, 797 108 C 801 99, 811 78, 815 73 C 822 63, 825 65, 827 80 C 833 135, 835 149, 837 159 C 838 165, 840 173, 840 178 C 842 186, 843 192, 850 227 C 864 290, 875 313, 891 311 C 901 309, 903 301, 894 293 L 887 286 882 269 C 879 259, 876 250, 875 248 C 875 245, 874 239, 872 235 C 863 199, 852 139, 849 106 C 849 102, 848 92, 847 85 C 846 77, 845 68, 844 64 C 843 46, 831 36, 818 42 M 358 138 C 355 140, 348 153, 336 183 C 334 186, 332 192, 330 196 C 328 200, 326 206, 324 210 C 319 224, 311 242, 309 245 C 308 247, 305 253, 303 257 C 300 265, 293 278, 290 281 C 283 290, 270 323, 269 335 L 269 344 272 347 C 278 353, 284 349, 286 336 C 289 322, 296 304, 307 287 C 309 283, 313 277, 314 274 C 316 271, 319 266, 322 261 C 328 253, 332 244, 338 228 C 362 168, 362 168, 373 187 C 377 194, 382 201, 383 203 C 384 205, 387 209, 389 212 C 413 245, 432 256, 439 239 C 444 228, 439 220, 428 220 C 425 220, 421 220, 420 219 C 415 216, 389 178, 378 157 C 370 140, 364 135, 358 138 M 670 181 C 665 182, 655 183, 646 184 C 637 185, 624 186, 617 187 C 610 188, 599 189, 594 190 C 564 193, 503 202, 495 204 C 475 209, 461 224, 470 232 C 475 237, 478 236, 487 228 C 494 222, 504 221, 551 215 C 560 214, 571 212, 576 212 C 581 211, 589 210, 594 209 C 599 208, 611 207, 620 206 C 681 199, 703 199, 708 207 C 717 223, 728 228, 734 218 C 736 214, 735 211, 731 206 C 729 203, 726 199, 725 197 C 717 182, 699 177, 670 181 M 1032 267 C 1023 275, 1009 285, 986 300 C 956 320, 923 346, 916 355 C 907 367, 919 376, 930 365 C 947 348, 967 333, 999 312 C 1044 282, 1054 272, 1046 264 C 1042 260, 1039 260, 1032 267 M 753 300 C 750 301, 747 304, 742 311 C 737 319, 736 320, 725 322 C 679 330, 630 370, 630 401 C 629 412, 638 424, 645 424 C 646 424, 649 425, 652 426 C 655 428, 663 430, 670 433 C 676 435, 688 438, 695 441 C 724 450, 765 455, 812 454 C 843 453, 854 446, 865 417 C 877 389, 863 360, 824 330 C 803 315, 761 297, 753 300 M 504 309 L 499 312 448 312 L 398 312 388 315 C 358 325, 339 346, 323 388 C 306 433, 319 448, 379 452 C 408 454, 423 452, 465 441 C 486 436, 514 430, 521 430 C 558 430, 576 405, 566 372 C 564 367, 561 358, 560 353 C 554 335, 547 325, 532 315 C 518 305, 513 304, 504 309 M 475 332 C 472 333, 471 335, 471 341 C 471 359, 453 398, 434 419 C 427 427, 427 427, 429 429 C 431 431, 430 431, 453 424 C 472 419, 495 414, 516 411 C 550 406, 554 401, 546 375 C 544 368, 541 360, 541 357 C 536 339, 524 330, 514 336 L 509 338 503 335 C 496 332, 480 330, 475 332 M 784 335 C 784 336, 783 339, 783 341 C 783 351, 774 393, 769 405 C 765 413, 763 417, 758 423 C 753 428, 753 431, 756 432 C 762 434, 819 436, 827 434 C 838 431, 853 405, 850 393 C 846 371, 790 322, 784 335 M 384 338 C 364 348, 349 369, 339 401 C 332 423, 335 427, 359 431 C 382 434, 385 433, 380 424 C 371 410, 382 363, 400 342 C 408 332, 400 330, 384 338 M 1117 344 C 1108 347, 1096 350, 1090 352 C 1079 356, 1063 361, 1052 364 C 1049 364, 1043 366, 1039 367 C 1034 369, 1023 371, 1015 373 C 1006 376, 995 378, 991 380 C 986 381, 976 384, 969 386 C 955 389, 940 394, 932 397 C 929 398, 924 400, 921 401 C 911 403, 902 408, 900 411 C 894 421, 903 428, 913 422 C 919 418, 968 402, 983 399 C 985 399, 990 398, 994 397 C 1002 394, 1010 392, 1038 385 C 1046 383, 1057 380, 1062 378 C 1066 377, 1077 374, 1086 372 C 1094 369, 1106 365, 1112 364 C 1117 362, 1125 359, 1129 358 C 1143 354, 1146 352, 1146 346 C 1146 338, 1139 337, 1117 344 M 710 346 C 689 353, 659 375, 652 389 C 646 403, 648 405, 676 414 C 698 421, 701 421, 701 409 C 701 398, 708 371, 714 358 C 719 349, 719 343, 715 345 C 715 345, 713 346, 710 346 M 88 378 C 82 382, 86 391, 94 393 C 108 397, 118 398, 158 405 C 164 406, 172 408, 176 408 C 179 409, 189 411, 197 412 C 204 413, 214 415, 218 415 C 245 419, 262 416, 262 408 C 261 402, 258 400, 239 400 C 230 399, 218 398, 212 397 C 206 396, 199 395, 196 395 C 193 394, 186 393, 182 392 C 177 391, 168 389, 162 388 C 146 386, 120 381, 108 378 C 95 375, 91 375, 88 378 M 1024 423 C 1024 423, 1017 424, 1008 424 C 1000 425, 989 426, 985 427 C 980 427, 971 429, 966 430 C 960 430, 952 432, 947 433 C 942 434, 934 436, 928 437 C 916 440, 913 442, 913 448 C 913 455, 921 458, 933 454 C 943 451, 956 448, 967 447 C 972 446, 979 445, 982 444 C 1002 440, 1045 438, 1064 441 C 1080 443, 1083 442, 1085 437 C 1090 428, 1073 422, 1040 422 C 1031 422, 1024 422, 1024 423 M 241 438 C 240 438, 229 438, 217 439 C 179 441, 154 443, 141 445 C 134 446, 127 447, 125 448 C 105 450, 77 458, 49 469 C 36 473, 33 481, 41 485 L 45 487 55 484 C 86 474, 93 472, 105 469 C 112 468, 121 466, 126 465 C 131 464, 136 463, 138 463 C 144 461, 196 457, 235 455 C 265 454, 269 453, 272 449 C 275 446, 275 443, 271 440 L 268 437 256 437 C 249 437, 242 437, 241 438 M 561 458 C 560 459, 556 461, 554 463 C 552 465, 548 468, 546 470 C 535 479, 535 487, 546 492 C 555 496, 554 499, 536 517 C 526 526, 513 537, 500 545 C 472 564, 468 569, 476 577 C 481 582, 487 581, 496 573 C 498 571, 505 565, 511 562 C 532 547, 547 534, 561 519 C 575 502, 581 502, 609 518 C 635 533, 661 547, 678 554 C 680 555, 686 558, 691 560 C 704 566, 712 564, 712 555 C 712 549, 709 547, 677 532 C 659 524, 646 517, 631 508 C 615 499, 598 489, 593 488 C 586 486, 586 484, 592 477 C 597 470, 592 462, 581 460 C 578 460, 574 459, 572 458 C 567 457, 565 457, 561 458 M 268 475 C 266 476, 260 479, 254 481 C 249 483, 240 487, 235 489 C 230 491, 221 495, 216 497 C 156 522, 136 536, 145 545 C 149 549, 151 549, 159 544 C 182 531, 180 532, 217 515 C 230 510, 234 508, 250 502 C 281 489, 287 483, 280 476 C 277 472, 273 472, 268 475 M 908 522 C 905 523, 902 528, 898 538 C 874 596, 814 646, 754 658 C 726 664, 713 666, 705 668 C 700 669, 693 671, 689 671 C 685 672, 677 673, 673 674 C 648 679, 580 681, 557 676 C 528 671, 504 663, 468 646 C 460 643, 448 638, 441 636 C 406 625, 377 609, 363 594 C 353 583, 349 578, 337 550 C 330 532, 320 525, 312 533 C 309 537, 309 540, 313 546 C 315 548, 318 554, 320 558 C 330 582, 336 593, 345 604 C 361 622, 393 641, 432 654 C 439 656, 449 660, 454 662 C 489 678, 523 690, 546 694 C 582 701, 653 699, 694 690 C 708 687, 732 682, 739 681 C 774 675, 801 665, 831 645 C 836 642, 842 638, 845 636 C 848 634, 852 631, 853 630 C 854 628, 862 620, 869 612 C 893 588, 902 574, 915 541 C 920 530, 920 528, 916 524 C 913 521, 912 521, 908 522"/></g>
+      <path class="ld-line" d="M27 45C29 82 38 150 47 207C49 215 53 217 60 217L141 216C148 216 151 213 153 206C161 150 170 90 173 44"/>
+      <path class="ld-line" d="M24 44C24 37 60 34 100 34C142 34 177 38 176 44C175 51 140 54 100 54C58 54 24 52 24 44Z"/>
+    </svg>
+    <p class="ld-t"><span data-ld-l>warming the bowl</span> <b><i data-ld-n>0</i>%</b></p>
+    <p class="ld-next">next pop-up: <span data-next="when"></span></p>
+  </div>
+</div>
+<script>(function(){var h=document.documentElement,q=function(s){return document.querySelector(s)},el=q('#load'),num=q('[data-ld-n]'),lab=q('[data-ld-l]'),tgt=.05,cur=0,cb=null,t0=performance.now(),over=false;
+h.classList.add('ld','pre','lock');
+function end(){if(over)return;over=true;el.style.setProperty('--p',1);num.textContent=100;if(cb)cb();else{L.dead=true;h.classList.remove('ld','pre','lock')}}
+var Q=[],L=window.__load={p:function(v,l){if(l)Q.push([Math.min(tgt,v),l]);if(v>tgt)tgt=Math.min(1,v)},finish:function(f){cb=f;tgt=1;setTimeout(end,4000)}};
+function raf(now){if(over)return;if(tgt<.3)tgt+=.0012;cur+=(tgt-cur)*.1;if(tgt-cur<.004)cur=tgt;el.style.setProperty('--p',cur.toFixed(3));while(Q.length&&cur>=Q[0][0]-.02)lab.textContent=Q.shift()[1];num.textContent=Math.round(cur*100);if(cur>=1&&cb&&now-t0>1100)return end();requestAnimationFrame(raf)}
+requestAnimationFrame(raf);
+document.addEventListener('load',function(e){if(e.target&&e.target.tagName==='SCRIPT')L.p(Math.max(tgt,.2)+.07)},true);
+setTimeout(end,25000)})()</script>
 <a class="skip" href="#next">skip to the next pop-up</a>
 <div id="cur" aria-hidden="true"><i></i><b></b></div>
 <header class="top">
@@ -735,7 +797,7 @@ window.K3 = (() => {
   const TXT = nx ? { when: `${sday(nx)}, ${clock(nx.start)}`, where2: `${nx.place} · ${nx.host}`, placeH: nx.place.toLowerCase(), addr2: `${nx.addr}, ottawa` } : { when: 'soon', where2: 'follow @komi_cafe', placeH: 'somewhere soon', addr2: 'watch our instagram' };
   $$('[data-next]').forEach(el => { const k = el.dataset.next; if (k === 'map') el.href = nx ? mapL(nx) : IG; else if (k === 'cal') el.href = nx ? calL(nx) : IG; else el.textContent = TXT[k]; });
   $$('[data-cd]').forEach(e => { e.textContent = !nx ? '' : now >= Ti(nx.start) ? 'open right now!!' : dd === 0 ? 'that is today!!' : dd === 1 ? 'that is tomorrow!!' : `in ${dd} days`; });
-  $$('[data-wm=komi],[data-wm=big]').forEach(e => e.setAttribute('d', LG.komi)); $('[data-wm=cafe]').setAttribute('d', LG.cafe); $$('[data-face]').forEach(e => e.setAttribute('d', LG.face));
+  $$('[data-wm=komi],[data-wm=big]').forEach(e => e.setAttribute('d', LG.komi)); $('[data-wm=cafe]').setAttribute('d', LG.cafe); $('[data-wm=big]').setAttribute('pathLength', 1); $$('[data-face]').forEach(e => e.setAttribute('d', LG.face));
 
   // ---------- content
   const A = ['hand-whisked', 'oat milk only', 'house syrups', 'come find us'], B = ['$6 to $8, tax in', '3g of matcha in every cup', 'first flush yabukita', 'no monin here', 'bring a cup, get 10% off'];
@@ -900,6 +962,10 @@ window.K3 = (() => {
 
   // ---------- 3d
   let hero = null, build = null, rain = null, glOK = true;
+  // the loading screen (markup and a tiny script at the top of the page) is told how far along we are
+  const LD = window.__load || { p() { }, finish(cb) { cb(); } }, tick = () => new Promise(r => requestAnimationFrame(() => setTimeout(r, 0)));
+  const root = document.documentElement, plain = still || scrollY > 40 || (!!location.hash && location.hash !== '#top');
+  let introAt = plain ? null : -1, nowT = 0;   // -1: waiting off stage, a number: the second the intro began, null: no intro
   function makeStream(color) {
     const Rw = 26, Cn = 10, pos = new Float32Array(Rw * Cn * 3), idx = [];
     for (let j = 0; j < Rw - 1; j++) for (let i = 0; i < Cn; i++) { const a = j * Cn + i, b = j * Cn + (i + 1) % Cn, c = a + Cn, d = b + Cn; idx.push(a, c, b, b, c, d); }
@@ -917,16 +983,18 @@ window.K3 = (() => {
     return mesh;
   }
   const sizeGL = (o, canvas) => { const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return; o.r.setSize(w, h, false); o.cam.aspect = w / h; o.cam.updateProjectionMatrix(); o.asp = w / h; o.halfH = Math.tan(o.cam.fov * Math.PI / 360) * o.dist; o.halfW = o.halfH * o.asp; };
-  try {
+  const boot = async () => { try {
     if (!T || !window.K3) throw new Error('no three');
+    LD.p(.34, 'getting the cups out'); await tick();
     // still renders of each drink for the menu cards, made once at load
-    (() => {
+    await (async () => {
       const c = document.createElement('canvas'), r = K3.renderer(c); r.setPixelRatio(1); r.setSize(560, 720, false);
       const s = new T.Scene(); s.environment = K3.env(r); K3.lights(s); const cam = new T.PerspectiveCamera(22, 560 / 720, .1, 50); cam.position.set(0, 3.6, 9.6); cam.lookAt(0, 1.0, 0);
-      const urls = D.MENU.map(m => { const cp = K3.cup(m.syrup, LG, { id: m.id }); cp.rotation.y = -.22; s.add(cp); K3.render(r, s, cam); const u = c.toDataURL('image/png'); s.remove(cp); return u; });
+      const urls = []; for (const m of D.MENU) { const cp = K3.cup(m.syrup, LG, { id: m.id }); cp.rotation.y = -.22; s.add(cp); K3.render(r, s, cam); urls.push(c.toDataURL('image/png')); s.remove(cp); LD.p(.34 + .28 * urls.length / D.MENU.length, 'sifting the matcha'); await tick(); }
       $$('[data-cup]').forEach(im => { im.src = urls[+im.dataset.cup]; }); $('.hours-cup').src = urls[1];
       r.dispose(); r.forceContextLoss();
     })();
+    LD.p(.64, 'whisking'); await tick();
 
     // the hero: one cup in the middle, loose pieces around it. the mouse leans everything, a drag spins the cup, the scroll blows it apart
     (() => {
@@ -934,8 +1002,8 @@ window.K3 = (() => {
       const cam = new T.PerspectiveCamera(26, 1, .1, 60); cam.position.set(0, 0, 13);
       const cup = K3.cup(D.MENU[1].syrup, LG, { id: 'berry' }), pivot = new T.Group(); cup.position.y = -1.0; pivot.add(cup); s.add(pivot);
       const F = [[K3.leaf, -.6, 1.25, -1, .95, [.4, .3, .5]], [K3.leaf, -.86, -.7, 1.2, .55, [-.5, .8, -.9]], [K3.leaf, .36, 2.1, -2.5, .55, [.9, .2, 2.2]], [K3.ice, -.4, -1.5, 1.6, 1.1, [.3, .5, .1]], [K3.ice, .5, 1.35, .4, .85, [1, .2, .6]], [K3.ice, -.84, .1, -1, .8, [.2, 1.1, .4]], [K3.whisk, .7, -.45, 1, .78, [.5, 0, -.5]]];
-      const fl = F.map((f, i) => { const o = f[0](); o.scale.setScalar(f[4]); o.rotation.set(...f[5]); s.add(o); return { o, fx: f[1], y: f[2], z: f[3], d: .45 + (f[3] + 2.5) / 4, ph: i * 1.7, rs: (i % 2 ? 1 : -1) * (.12 + i * .02) }; });
-      hero = { r, s, cam, dist: 13, yaw: -1.4, vyaw: 0, drag: false, lx: 0 };
+      const fl = F.map((f, i) => { const o = f[0](); o.scale.setScalar(f[4]); o.rotation.set(...f[5]); s.add(o); return { o, fx: f[1], y: f[2], z: f[3], d: .45 + (f[3] + 2.5) / 4, sc: f[4], ph: i * 1.7, rs: (i % 2 ? 1 : -1) * (.12 + i * .02) }; });
+      hero = { r, s, cam, dist: 13, yaw: -1.4, vyaw: 0, drag: false, lx: 0, tb: 0 };
       canvas.addEventListener('pointerdown', e => { hero.drag = true; hero.lx = e.clientX; canvas.setPointerCapture(e.pointerId); cup.userData.slosh((e.clientX / innerWidth - .5) * -3, 1.2); cup.userData.agitate(.8); });
       canvas.addEventListener('pointermove', e => { if (!hero.drag) return; const dx = e.clientX - hero.lx; hero.lx = e.clientX; hero.vyaw = dx * .012; hero.yaw += hero.vyaw; cup.userData.agitate(Math.min(1, Math.abs(hero.vyaw) * 9), Math.min(1, Math.abs(hero.vyaw) * 7)); cup.userData.slosh(dx * .02, 0); $('.hero-hint').classList.add('off'); });
       const end = () => { hero.drag = false; }; canvas.addEventListener('pointerup', end); canvas.addEventListener('pointercancel', end);
@@ -943,12 +1011,15 @@ window.K3 = (() => {
       hero.frame = (t, hp) => {
         const narrow = hero.asp < .9, sc = narrow ? .8 : 1.18;
         if (!hero.drag) { hero.yaw += hero.vyaw; hero.vyaw *= .95; }
-        pivot.scale.setScalar(sc); pivot.position.set(0, (narrow ? .25 : -.15) - hp * 1.2 + Math.sin(t * .9) * .06, 0);
-        pivot.rotation.set(M.sy * .16 + hp * .3, hero.yaw + (still ? 0 : t * .14) + M.sx * .45 + hp * 2.4, -M.sx * .06);
-        fl.forEach(f => { const k = 1 + hp * 1.5 * f.d; f.o.position.set(f.fx * hero.halfW * (narrow ? 1.25 : 1) * k + M.sx * f.d * .55, (f.y + (narrow ? .3 : 0)) * k + hp * f.d * 1.6 - M.sy * f.d * .4 + Math.sin(t * .8 + f.ph) * .12, f.z); if (!still) { f.o.rotation.x += f.rs * .012; f.o.rotation.y += f.rs * .016; } });
+        const it = hero.pose != null ? hero.pose : introAt === null || LD.dead ? 9 : introAt < 0 ? -1 : t - introAt, dr = it < 0 ? 0 : back(seg(it, .45, 1.45)), spin = it < 0 ? 0 : out(seg(it, .45, 2.6));
+        if (it > 1.1 && !hero.landed) { hero.landed = true; if (it < 3) { cup.userData.slosh(.7, 1.8); cup.userData.agitate(1); } }
+        pivot.visible = it >= 0; pivot.scale.setScalar(sc); pivot.position.set(0, (narrow ? .25 : -.15) - hp * 1.2 + Math.sin(t * .9) * .06 + (1 - dr) * 8, 0);
+        pivot.rotation.set(M.sy * .16 + hp * .3, hero.yaw + (still ? 0 : (t - hero.tb) * .14) + M.sx * .45 + hp * 2.4 - (1 - spin) * 5, -M.sx * .06 + (1 - dr) * .45);
+        fl.forEach((f, i) => { const k = 1 + hp * 1.5 * f.d, fk = it < 0 ? 0 : out(seg(it, 1.1 + i * .07, 2 + i * .07)); f.o.visible = fk > 0; f.o.scale.setScalar(f.sc * Math.max(fk, .001)); f.o.position.set((f.fx * hero.halfW * (narrow ? 1.25 : 1) * k + M.sx * f.d * .55) * fk, ((f.y + (narrow ? .3 : 0)) * k + hp * f.d * 1.6 - M.sy * f.d * .4 + Math.sin(t * .8 + f.ph) * .12) * fk, f.z); if (!still) { f.o.rotation.x += f.rs * .012; f.o.rotation.y += f.rs * .016; } });
         K3.render(r, s, cam);
       };
     })();
+    hero.size(); hero.frame(0, 0); LD.p(.76, 'whisking'); await tick();
 
     // the build: one matcha made step by step, scrubbed by the scroll
     (() => {
@@ -994,6 +1065,7 @@ window.K3 = (() => {
         K3.render(r, s, cam);
       };
     })();
+    build.size(); build.frame(0, 0); LD.p(.88, 'pouring'); await tick();
 
     // the end: toppings rain down the last section. the pointer (or a finger) pushes them around
     (() => {
@@ -1022,7 +1094,8 @@ window.K3 = (() => {
         K3.render(r, s, cam);
       };
     })();
-  } catch (e) { glOK = false; document.documentElement.classList.add('no-gl'); console.warn('3d off:', e.message, e.stack); }
+    rain.size(); rain.frame(0, .016); LD.p(.95, 'adding the toppings'); await tick();
+  } catch (e) { glOK = false; document.documentElement.classList.add('no-gl'); console.warn('3d off:', e.message, e.stack); } };
 
   // ---------- scroll: heavy and smooth, with everything on the page reading from it
   const lenis = (!still && window.Lenis) ? new Lenis({ lerp: .075, wheelMultiplier: .8, anchors: true }) : null;
@@ -1041,7 +1114,7 @@ window.K3 = (() => {
   function frame(now) {
     requestAnimationFrame(frame);
     if (lenis) lenis.raf(now);
-    const t = (now - t0) / 1000, y = scrollY, vh = innerHeight; vel += ((y - lastY) - vel) * .18; lastY = y;
+    const t = nowT = (now - t0) / 1000, y = scrollY, vh = innerHeight; vel += ((y - lastY) - vel) * .18; lastY = y;
     M.sx += (M.x - M.sx) * .07; M.sy += (M.y - M.sy) * .07; M.cx += (M.px - M.cx) * .3; M.cy += (M.py - M.cy) * .3;
     if (fine) cur.style.transform = `translate(${M.cx.toFixed(1)}px,${M.cy.toFixed(1)}px)`;
     const hp = clamp(y / vh);
@@ -1057,7 +1130,22 @@ window.K3 = (() => {
   }
   let rt = 0; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(size, 120); });
   size(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(size); requestAnimationFrame(frame);
-  window.__komi = { lenis, glOK, to: y => { if (lenis) lenis.scrollTo(y, { immediate: true }); else scrollTo(0, y); } };
+  let introOver = false;
+  const introEnd = () => { if (introOver) return; introOver = true; root.classList.remove('ld', 'pre', 'out', 'go', 'lock', 'skip'); if (lenis) lenis.start(); };
+  if (lenis && root.classList.contains('lock')) lenis.stop();
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const assets = Promise.race([Promise.all([document.fonts && document.fonts.ready, ...$$('.ph img').map(im => im.decode ? im.decode().catch(() => { }) : 0)]), wait(6000)]);
+  Promise.all([boot(), assets]).then(() => {
+    size(); LD.p(1, 'ready!!');
+    LD.finish(() => {
+      root.classList.remove('pre'); root.classList.add('out'); window.__komi.glOK = glOK;
+      if (plain) { root.classList.remove('lock'); if (lenis) lenis.start(); setTimeout(introEnd, 800); return; }
+      root.classList.add('go'); introAt = nowT; if (hero) hero.tb = nowT; setTimeout(introEnd, 3400);
+      const skip = () => { if (introOver) return; root.classList.add('skip'); introAt = nowT - 9; setTimeout(introEnd, 80); };
+      ['wheel', 'touchmove', 'keydown', 'pointerdown'].forEach(ev => addEventListener(ev, skip, { once: true, passive: true }));
+    });
+  });
+  window.__komi = { pose: sec => { root.classList.add('go'); if (hero) hero.pose = sec; document.getAnimations().forEach(a => { if (/^ld/.test(a.animationName || '')) { a.pause(); a.currentTime = sec * 1000; } }); }, lenis, glOK, to: y => { if (lenis) lenis.scrollTo(y, { immediate: true }); else scrollTo(0, y); } };
 })();
 </script>
 </body>

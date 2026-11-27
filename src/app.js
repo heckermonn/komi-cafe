@@ -23,7 +23,7 @@
   const TXT = nx ? { when: `${sday(nx)}, ${clock(nx.start)}`, where2: `${nx.place} · ${nx.host}`, placeH: nx.place.toLowerCase(), addr2: `${nx.addr}, ottawa` } : { when: 'soon', where2: 'follow @komi_cafe', placeH: 'somewhere soon', addr2: 'watch our instagram' };
   $$('[data-next]').forEach(el => { const k = el.dataset.next; if (k === 'map') el.href = nx ? mapL(nx) : IG; else if (k === 'cal') el.href = nx ? calL(nx) : IG; else el.textContent = TXT[k]; });
   $$('[data-cd]').forEach(e => { e.textContent = !nx ? '' : now >= Ti(nx.start) ? 'open right now!!' : dd === 0 ? 'that is today!!' : dd === 1 ? 'that is tomorrow!!' : `in ${dd} days`; });
-  $$('[data-wm=komi],[data-wm=big]').forEach(e => e.setAttribute('d', LG.komi)); $('[data-wm=cafe]').setAttribute('d', LG.cafe); $$('[data-face]').forEach(e => e.setAttribute('d', LG.face));
+  $$('[data-wm=komi],[data-wm=big]').forEach(e => e.setAttribute('d', LG.komi)); $('[data-wm=cafe]').setAttribute('d', LG.cafe); $('[data-wm=big]').setAttribute('pathLength', 1); $$('[data-face]').forEach(e => e.setAttribute('d', LG.face));
 
   // ---------- content
   const A = ['hand-whisked', 'oat milk only', 'house syrups', 'come find us'], B = ['$6 to $8, tax in', '3g of matcha in every cup', 'first flush yabukita', 'no monin here', 'bring a cup, get 10% off'];
@@ -188,6 +188,10 @@
 
   // ---------- 3d
   let hero = null, build = null, rain = null, glOK = true;
+  // the loading screen (markup and a tiny script at the top of the page) is told how far along we are
+  const LD = window.__load || { p() { }, finish(cb) { cb(); } }, tick = () => new Promise(r => requestAnimationFrame(() => setTimeout(r, 0)));
+  const root = document.documentElement, plain = still || scrollY > 40 || (!!location.hash && location.hash !== '#top');
+  let introAt = plain ? null : -1, nowT = 0;   // -1: waiting off stage, a number: the second the intro began, null: no intro
   function makeStream(color) {
     const Rw = 26, Cn = 10, pos = new Float32Array(Rw * Cn * 3), idx = [];
     for (let j = 0; j < Rw - 1; j++) for (let i = 0; i < Cn; i++) { const a = j * Cn + i, b = j * Cn + (i + 1) % Cn, c = a + Cn, d = b + Cn; idx.push(a, c, b, b, c, d); }
@@ -205,16 +209,18 @@
     return mesh;
   }
   const sizeGL = (o, canvas) => { const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return; o.r.setSize(w, h, false); o.cam.aspect = w / h; o.cam.updateProjectionMatrix(); o.asp = w / h; o.halfH = Math.tan(o.cam.fov * Math.PI / 360) * o.dist; o.halfW = o.halfH * o.asp; };
-  try {
+  const boot = async () => { try {
     if (!T || !window.K3) throw new Error('no three');
+    LD.p(.34, 'getting the cups out'); await tick();
     // still renders of each drink for the menu cards, made once at load
-    (() => {
+    await (async () => {
       const c = document.createElement('canvas'), r = K3.renderer(c); r.setPixelRatio(1); r.setSize(560, 720, false);
       const s = new T.Scene(); s.environment = K3.env(r); K3.lights(s); const cam = new T.PerspectiveCamera(22, 560 / 720, .1, 50); cam.position.set(0, 3.6, 9.6); cam.lookAt(0, 1.0, 0);
-      const urls = D.MENU.map(m => { const cp = K3.cup(m.syrup, LG, { id: m.id }); cp.rotation.y = -.22; s.add(cp); K3.render(r, s, cam); const u = c.toDataURL('image/png'); s.remove(cp); return u; });
+      const urls = []; for (const m of D.MENU) { const cp = K3.cup(m.syrup, LG, { id: m.id }); cp.rotation.y = -.22; s.add(cp); K3.render(r, s, cam); urls.push(c.toDataURL('image/png')); s.remove(cp); LD.p(.34 + .28 * urls.length / D.MENU.length, 'sifting the matcha'); await tick(); }
       $$('[data-cup]').forEach(im => { im.src = urls[+im.dataset.cup]; }); $('.hours-cup').src = urls[1];
       r.dispose(); r.forceContextLoss();
     })();
+    LD.p(.64, 'whisking'); await tick();
 
     // the hero: one cup in the middle, loose pieces around it. the mouse leans everything, a drag spins the cup, the scroll blows it apart
     (() => {
@@ -222,8 +228,8 @@
       const cam = new T.PerspectiveCamera(26, 1, .1, 60); cam.position.set(0, 0, 13);
       const cup = K3.cup(D.MENU[1].syrup, LG, { id: 'berry' }), pivot = new T.Group(); cup.position.y = -1.0; pivot.add(cup); s.add(pivot);
       const F = [[K3.leaf, -.6, 1.25, -1, .95, [.4, .3, .5]], [K3.leaf, -.86, -.7, 1.2, .55, [-.5, .8, -.9]], [K3.leaf, .36, 2.1, -2.5, .55, [.9, .2, 2.2]], [K3.ice, -.4, -1.5, 1.6, 1.1, [.3, .5, .1]], [K3.ice, .5, 1.35, .4, .85, [1, .2, .6]], [K3.ice, -.84, .1, -1, .8, [.2, 1.1, .4]], [K3.whisk, .7, -.45, 1, .78, [.5, 0, -.5]]];
-      const fl = F.map((f, i) => { const o = f[0](); o.scale.setScalar(f[4]); o.rotation.set(...f[5]); s.add(o); return { o, fx: f[1], y: f[2], z: f[3], d: .45 + (f[3] + 2.5) / 4, ph: i * 1.7, rs: (i % 2 ? 1 : -1) * (.12 + i * .02) }; });
-      hero = { r, s, cam, dist: 13, yaw: -1.4, vyaw: 0, drag: false, lx: 0 };
+      const fl = F.map((f, i) => { const o = f[0](); o.scale.setScalar(f[4]); o.rotation.set(...f[5]); s.add(o); return { o, fx: f[1], y: f[2], z: f[3], d: .45 + (f[3] + 2.5) / 4, sc: f[4], ph: i * 1.7, rs: (i % 2 ? 1 : -1) * (.12 + i * .02) }; });
+      hero = { r, s, cam, dist: 13, yaw: -1.4, vyaw: 0, drag: false, lx: 0, tb: 0 };
       canvas.addEventListener('pointerdown', e => { hero.drag = true; hero.lx = e.clientX; canvas.setPointerCapture(e.pointerId); cup.userData.slosh((e.clientX / innerWidth - .5) * -3, 1.2); cup.userData.agitate(.8); });
       canvas.addEventListener('pointermove', e => { if (!hero.drag) return; const dx = e.clientX - hero.lx; hero.lx = e.clientX; hero.vyaw = dx * .012; hero.yaw += hero.vyaw; cup.userData.agitate(Math.min(1, Math.abs(hero.vyaw) * 9), Math.min(1, Math.abs(hero.vyaw) * 7)); cup.userData.slosh(dx * .02, 0); $('.hero-hint').classList.add('off'); });
       const end = () => { hero.drag = false; }; canvas.addEventListener('pointerup', end); canvas.addEventListener('pointercancel', end);
@@ -231,12 +237,15 @@
       hero.frame = (t, hp) => {
         const narrow = hero.asp < .9, sc = narrow ? .8 : 1.18;
         if (!hero.drag) { hero.yaw += hero.vyaw; hero.vyaw *= .95; }
-        pivot.scale.setScalar(sc); pivot.position.set(0, (narrow ? .25 : -.15) - hp * 1.2 + Math.sin(t * .9) * .06, 0);
-        pivot.rotation.set(M.sy * .16 + hp * .3, hero.yaw + (still ? 0 : t * .14) + M.sx * .45 + hp * 2.4, -M.sx * .06);
-        fl.forEach(f => { const k = 1 + hp * 1.5 * f.d; f.o.position.set(f.fx * hero.halfW * (narrow ? 1.25 : 1) * k + M.sx * f.d * .55, (f.y + (narrow ? .3 : 0)) * k + hp * f.d * 1.6 - M.sy * f.d * .4 + Math.sin(t * .8 + f.ph) * .12, f.z); if (!still) { f.o.rotation.x += f.rs * .012; f.o.rotation.y += f.rs * .016; } });
+        const it = hero.pose != null ? hero.pose : introAt === null || LD.dead ? 9 : introAt < 0 ? -1 : t - introAt, dr = it < 0 ? 0 : back(seg(it, .45, 1.45)), spin = it < 0 ? 0 : out(seg(it, .45, 2.6));
+        if (it > 1.1 && !hero.landed) { hero.landed = true; if (it < 3) { cup.userData.slosh(.7, 1.8); cup.userData.agitate(1); } }
+        pivot.visible = it >= 0; pivot.scale.setScalar(sc); pivot.position.set(0, (narrow ? .25 : -.15) - hp * 1.2 + Math.sin(t * .9) * .06 + (1 - dr) * 8, 0);
+        pivot.rotation.set(M.sy * .16 + hp * .3, hero.yaw + (still ? 0 : (t - hero.tb) * .14) + M.sx * .45 + hp * 2.4 - (1 - spin) * 5, -M.sx * .06 + (1 - dr) * .45);
+        fl.forEach((f, i) => { const k = 1 + hp * 1.5 * f.d, fk = it < 0 ? 0 : out(seg(it, 1.1 + i * .07, 2 + i * .07)); f.o.visible = fk > 0; f.o.scale.setScalar(f.sc * Math.max(fk, .001)); f.o.position.set((f.fx * hero.halfW * (narrow ? 1.25 : 1) * k + M.sx * f.d * .55) * fk, ((f.y + (narrow ? .3 : 0)) * k + hp * f.d * 1.6 - M.sy * f.d * .4 + Math.sin(t * .8 + f.ph) * .12) * fk, f.z); if (!still) { f.o.rotation.x += f.rs * .012; f.o.rotation.y += f.rs * .016; } });
         K3.render(r, s, cam);
       };
     })();
+    hero.size(); hero.frame(0, 0); LD.p(.76, 'whisking'); await tick();
 
     // the build: one matcha made step by step, scrubbed by the scroll
     (() => {
@@ -282,6 +291,7 @@
         K3.render(r, s, cam);
       };
     })();
+    build.size(); build.frame(0, 0); LD.p(.88, 'pouring'); await tick();
 
     // the end: toppings rain down the last section. the pointer (or a finger) pushes them around
     (() => {
@@ -310,7 +320,8 @@
         K3.render(r, s, cam);
       };
     })();
-  } catch (e) { glOK = false; document.documentElement.classList.add('no-gl'); console.warn('3d off:', e.message, e.stack); }
+    rain.size(); rain.frame(0, .016); LD.p(.95, 'adding the toppings'); await tick();
+  } catch (e) { glOK = false; document.documentElement.classList.add('no-gl'); console.warn('3d off:', e.message, e.stack); } };
 
   // ---------- scroll: heavy and smooth, with everything on the page reading from it
   const lenis = (!still && window.Lenis) ? new Lenis({ lerp: .075, wheelMultiplier: .8, anchors: true }) : null;
@@ -329,7 +340,7 @@
   function frame(now) {
     requestAnimationFrame(frame);
     if (lenis) lenis.raf(now);
-    const t = (now - t0) / 1000, y = scrollY, vh = innerHeight; vel += ((y - lastY) - vel) * .18; lastY = y;
+    const t = nowT = (now - t0) / 1000, y = scrollY, vh = innerHeight; vel += ((y - lastY) - vel) * .18; lastY = y;
     M.sx += (M.x - M.sx) * .07; M.sy += (M.y - M.sy) * .07; M.cx += (M.px - M.cx) * .3; M.cy += (M.py - M.cy) * .3;
     if (fine) cur.style.transform = `translate(${M.cx.toFixed(1)}px,${M.cy.toFixed(1)}px)`;
     const hp = clamp(y / vh);
@@ -345,5 +356,20 @@
   }
   let rt = 0; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(size, 120); });
   size(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(size); requestAnimationFrame(frame);
-  window.__komi = { lenis, glOK, to: y => { if (lenis) lenis.scrollTo(y, { immediate: true }); else scrollTo(0, y); } };
+  let introOver = false;
+  const introEnd = () => { if (introOver) return; introOver = true; root.classList.remove('ld', 'pre', 'out', 'go', 'lock', 'skip'); if (lenis) lenis.start(); };
+  if (lenis && root.classList.contains('lock')) lenis.stop();
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const assets = Promise.race([Promise.all([document.fonts && document.fonts.ready, ...$$('.ph img').map(im => im.decode ? im.decode().catch(() => { }) : 0)]), wait(6000)]);
+  Promise.all([boot(), assets]).then(() => {
+    size(); LD.p(1, 'ready!!');
+    LD.finish(() => {
+      root.classList.remove('pre'); root.classList.add('out'); window.__komi.glOK = glOK;
+      if (plain) { root.classList.remove('lock'); if (lenis) lenis.start(); setTimeout(introEnd, 800); return; }
+      root.classList.add('go'); introAt = nowT; if (hero) hero.tb = nowT; setTimeout(introEnd, 3400);
+      const skip = () => { if (introOver) return; root.classList.add('skip'); introAt = nowT - 9; setTimeout(introEnd, 80); };
+      ['wheel', 'touchmove', 'keydown', 'pointerdown'].forEach(ev => addEventListener(ev, skip, { once: true, passive: true }));
+    });
+  });
+  window.__komi = { pose: sec => { root.classList.add('go'); if (hero) hero.pose = sec; document.getAnimations().forEach(a => { if (/^ld/.test(a.animationName || '')) { a.pause(); a.currentTime = sec * 1000; } }); }, lenis, glOK, to: y => { if (lenis) lenis.scrollTo(y, { immediate: true }); else scrollTo(0, y); } };
 })();
