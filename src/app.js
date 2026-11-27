@@ -189,13 +189,18 @@
   // ---------- 3d
   let hero = null, build = null, rain = null, glOK = true;
   // phones sometimes take a 3D canvas away from a page. each scene can be built again from scratch, on a fresh canvas
-  const mk = {}, revived = {};
+  const mk = {}, revived = {}; let freshAt = 0, freshT = 0;
+  // after the phone's own swipe gesture (back, an app drawer) or a return to the page, safari can keep showing an empty canvas
+  // while the page believes it is drawing. nothing reports that, so at those moments every scene moves to a fresh canvas
+  const refresh = (why, ms = 350) => { clearTimeout(freshT); freshT = setTimeout(() => { if (performance.now() - freshAt < 900) return; freshAt = performance.now(); ['hero', 'build', 'rain'].forEach(k => revive(k, why, true)); }, ms); };
+  addEventListener('pageshow', e => { if (e.persisted) refresh('page came back'); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && performance.now() > 4000) refresh('page shown again', 150); });
   const note = msg => { let n = $('#dbg'); if (!n) { n = document.createElement('p'); n.id = 'dbg'; n.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:80;margin:0;max-width:80vw;font:12px/1.3 ui-monospace,monospace;background:rgba(23,23,20,.82);color:#fff;padding:5px 9px;border-radius:7px'; n.addEventListener('click', () => n.remove()); document.body.appendChild(n); } n.textContent = msg; console.warn(msg); };
-  const revive = (name, why) => {
+  const revive = (name, why, quiet) => {
     const o = name === 'hero' ? hero : name === 'build' ? build : rain; if (!o || !mk[name]) return;
-    revived[name] = (revived[name] || 0) + 1; const old = o.r.domElement, info = `${name}: ${why} · try ${revived[name]} · ${old.width}x${old.height} @${devicePixelRatio}x · ${Math.round(performance.now() / 1000)}s`;
-    if (revived[name] > 3) { if (name === 'hero') hero = null; else if (name === 'build') build = null; else rain = null; note('3d off, ' + info); return; }
-    try { o.r.dispose(); } catch (e) { }
+    if (!quiet) revived[name] = (revived[name] || 0) + 1; const old = o.r.domElement, info = `${name}: ${why} · ${quiet ? 'refresh' : 'try ' + revived[name]} · ${old.width}x${old.height} @${devicePixelRatio}x · ${Math.round(performance.now() / 1000)}s`;
+    if (!quiet && revived[name] > 3) { if (name === 'hero') hero = null; else if (name === 'build') build = null; else rain = null; note('3d off, ' + info); return; }
+    try { o.r.dispose(); o.r.forceContextLoss(); } catch (e) { }
     const c = old.cloneNode(false); old.replaceWith(c);
     try { mk[name](); const n = name === 'hero' ? hero : name === 'build' ? build : rain; n.size(); if (name === 'hero') { introAt = null; n.landed = true; } note('3d rebuilt, ' + info); } catch (e) { note('3d rebuild failed, ' + info + ' · ' + e.message); }
   };
@@ -241,9 +246,11 @@
       const F = [[K3.leaf, -.6, 1.25, -1, .95, [.4, .3, .5]], [K3.leaf, -.86, -.7, 1.2, .55, [-.5, .8, -.9]], [K3.leaf, .36, 2.1, -2.5, .55, [.9, .2, 2.2]], [K3.ice, -.4, -1.5, 1.6, 1.1, [.3, .5, .1]], [K3.ice, .5, 1.35, .4, .85, [1, .2, .6]], [K3.ice, -.84, .1, -1, .8, [.2, 1.1, .4]], [K3.whisk, .7, -.45, 1, .78, [.5, 0, -.5]]];
       const fl = F.map((f, i) => { const o = f[0](); o.scale.setScalar(f[4]); o.rotation.set(...f[5]); s.add(o); return { o, fx: f[1], y: f[2], z: f[3], d: .45 + (f[3] + 2.5) / 4, sc: f[4], ph: i * 1.7, rs: (i % 2 ? 1 : -1) * (.12 + i * .02) }; });
       hero = { r, s, cam, dist: 13, yaw: -1.4, vyaw: 0, drag: false, lx: 0, tb: 0, n: 0 };
-      canvas.addEventListener('pointerdown', e => { hero.drag = true; hero.lx = e.clientX; try { canvas.setPointerCapture(e.pointerId); } catch (err) { } cup.userData.slosh((e.clientX / innerWidth - .5) * -3, 1.2); cup.userData.agitate(.8); });
+      canvas.addEventListener('pointerdown', e => { hero.drag = true; hero.lx = hero.x0 = hero.mx = e.clientX; hero.y0 = hero.my = e.clientY; try { canvas.setPointerCapture(e.pointerId); } catch (err) { } cup.userData.slosh((e.clientX / innerWidth - .5) * -3, 1.2); cup.userData.agitate(.8); });
       canvas.addEventListener('pointermove', e => { if (!hero.drag) return; const dx = clamp(e.clientX - hero.lx, -40, 40); hero.lx = e.clientX; hero.vyaw = clamp(dx * .012, -.2, .2); hero.yaw += hero.vyaw; cup.userData.agitate(Math.min(1, Math.abs(hero.vyaw) * 9), Math.min(1, Math.abs(hero.vyaw) * 7)); cup.userData.slosh(dx * .006, 0); $('.hero-hint').classList.add('off'); });
-      const end = () => { hero.drag = false; }; canvas.addEventListener('pointerup', end); canvas.addEventListener('pointercancel', end);
+      const end = () => { hero.drag = false; }; canvas.addEventListener('pointerup', end);
+      canvas.addEventListener('pointercancel', e => { end(); if (e.pointerType === 'touch' && Math.abs(hero.mx - hero.x0) > Math.abs(hero.my - hero.y0)) refresh('sideways swipe was taken by the phone'); });
+      canvas.addEventListener('pointermove', e => { if (hero.drag) { hero.mx = e.clientX; hero.my = e.clientY; } });
       canvas.addEventListener('webglcontextrestored', () => setTimeout(() => hero.size(), 50));
       hero.size = () => sizeGL(hero, canvas);
       hero.dbg = () => ({ y: +pivot.position.y.toFixed(2), ry: +pivot.rotation.y.toFixed(2), sc: pivot.scale.x, vis: pivot.visible, yaw: hero.yaw, vyaw: hero.vyaw, halfW: hero.halfW, asp: hero.asp, cw: canvas.width, ch: canvas.height, lost: r.getContext().isContextLost() });
@@ -390,5 +397,5 @@
       ['wheel', 'touchmove', 'keydown', 'pointerdown'].forEach(ev => addEventListener(ev, skip, { once: true, passive: true }));
     });
   });
-  window.__komi = { lose: k => { const o = k === 'build' ? build : k === 'rain' ? rain : hero, x = o.r.getContext().getExtension('WEBGL_lose_context'); x && x.loseContext(); }, dbg: () => hero && hero.dbg(), pose: sec => { root.classList.add('go'); if (hero) hero.pose = sec; document.getAnimations().forEach(a => { if (/^ld/.test(a.animationName || '')) { a.pause(); a.currentTime = sec * 1000; } }); }, lenis, glOK, to: y => { if (lenis) lenis.scrollTo(y, { immediate: true }); else scrollTo(0, y); } };
+  window.__komi = { refresh, lose: k => { const o = k === 'build' ? build : k === 'rain' ? rain : hero, x = o.r.getContext().getExtension('WEBGL_lose_context'); x && x.loseContext(); }, dbg: () => hero && hero.dbg(), pose: sec => { root.classList.add('go'); if (hero) hero.pose = sec; document.getAnimations().forEach(a => { if (/^ld/.test(a.animationName || '')) { a.pause(); a.currentTime = sec * 1000; } }); }, lenis, glOK, to: y => { if (lenis) lenis.scrollTo(y, { immediate: true }); else scrollTo(0, y); } };
 })();
