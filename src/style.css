@@ -316,3 +316,8 @@ section,footer,.pin{isolation:isolate}
 @media (prefers-reduced-motion:reduce){.dd path{stroke-dashoffset:0;transition:none}.trk em.ic,.vring>svg:first-child,.b-num.pop{animation:none}}
 .visit{overflow-x:clip}
 @media (max-width:700px){.vring{right:8px;bottom:-34px}}
+/* the map, from real streets */
+.vmap svg{stroke-linecap:round;stroke-linejoin:round}
+.vmap svg text.st{font-family:var(--hand);fill:var(--ink-2);stroke:#ece8d9;stroke-width:2.6px;paint-order:stroke}
+.vmap svg text.here{font-family:var(--hand);fill:var(--ink);stroke:#fbfaf4;stroke-width:4px;paint-order:stroke}
+.vmap svg .pin3{transform-box:fill-box}

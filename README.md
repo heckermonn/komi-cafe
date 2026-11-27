@@ -22,6 +22,7 @@ Everything lives in `src/`:
 - `models.js`: the 3D cup, bowl, whisk and toppings (three.js).
 - `app.js`: scroll, pointer, and the 3D scenes.
 - `logo.json`: Komi's logo, traced.
+- `map.json`: the streets and buildings around the pop-ups, in metres. Map data © OpenStreetMap contributors.
 
 Then rebuild the page:
 

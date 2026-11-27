@@ -3,7 +3,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 const here = new URL('.', import.meta.url).pathname, src = here + 'src/';
 const LG = JSON.parse(readFileSync(src + 'logo.json', 'utf8'));
 const { POPUPS, MENU } = await import(src + 'data.js');
-const data = { logo: { bodyc: LG.bodyc.d, komi: LG.komi.d, cafe: LG.cafe.d, face: LG.face.d }, POPUPS, MENU };
+const data = { logo: { bodyc: LG.bodyc.d, komi: LG.komi.d, cafe: LG.cafe.d, face: LG.face.d }, POPUPS, MENU, MAP: JSON.parse(readFileSync(src + 'map.json', 'utf8')) };
 const body = readFileSync(src + 'body.html', 'utf8').replace('%%P1%%', 'src/img/p1.jpg').replace('%%P2%%', 'src/img/p2.jpg');
 const out = `<!doctype html>
 <html lang="en">

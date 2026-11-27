@@ -42,9 +42,41 @@
   // the few hand-drawn things: scribbles under key words, and a sketch of a map
   const wob = (pts, seed, amp) => { const R = rng(seed); return pts.map((p, i) => (i ? 'L' : 'M') + (p[0] + (R() - .5) * amp).toFixed(1) + ' ' + (p[1] + (R() - .5) * amp).toFixed(1)).join(''); };
   $$('.scribble').forEach((el, i) => { const p = []; for (let k = 0; k <= 16; k++) p.push([k * 6.25, 5 + Math.sin(k * 1.3 + i) * 2.4]); for (let k = 13; k >= 4; k--) p.push([k * 6.25, 8.5 + Math.sin(k * 1.9) * 1.2]); el.insertAdjacentHTML('beforeend', `<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" vector-effect="non-scaling-stroke" d="${wob(p, 11 + i, .8)}"/></svg>`); });
-  const road = (a, s) => { const p = [], n = 9; for (let i = 0; i <= n; i++) p.push([lerp(a[0], a[2], i / n), lerp(a[1], a[3], i / n)]); return `<path d="${wob(p, s, 5)}"/>`; };
-  $('.vmap svg').innerHTML = `<g opacity=".35">` + [[0, 70, 400, 54], [0, 150, 400, 140], [0, 236, 400, 250], [70, 0, 86, 300], [190, 0, 200, 300], [318, 0, 300, 300], [0, 290, 400, 96]].map((r, i) => road(r, 40 + i)).join('') + `</g>`
-    + `<g class="pin3"><path d="M222 150C196 118 194 104 200 90a24 24 0 0 1 44 0c6 14 4 28-22 60Z" fill="var(--berry)" stroke="none"/><circle cx="222" cy="100" r="9" fill="var(--milk)" stroke="none"/></g><text x="262" y="74" font-size="24">${nx ? 'komi is here' : 'soon'}</text><text x="222" y="184" font-size="22" text-anchor="middle">${nx ? nx.place.toLowerCase() : ''}</text>`;
+  // the map: real streets, buildings, canal and O-Train line around the pop-up (OpenStreetMap data, baked into the page
+  // in metres from a point on campus), redrawn with a wobbly pen. it centres itself on whichever pop-up is next
+  (() => {
+    const Mp = D.MAP, svg = $('.vmap svg'); if (!Mp) return;
+    const ven = nx && Mp.v[nx.addr], cx = ven ? ven[0] : -60, cy = ven ? ven[1] : 40, k = 400 / 620, R = rng(404); // 620m across
+    const X = x => (x - cx) * k + 200, Y = y => (y - cy) * k + 150 + (ven ? 14 : 0);
+    const vis = a => { let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; for (let i = 0; i < a.length; i += 2) { const x = X(a[i]), y = Y(a[i + 1]); x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); } return x1 > -40 && x0 < 440 && y1 > -40 && y0 < 340; };
+    const line = (a, o = 0, amp = 1.1, close) => { let d = ''; for (let i = o; i < a.length; i += 2) d += (i === o ? 'M' : 'L') + (X(a[i]) + (R() - .5) * amp).toFixed(1) + ' ' + (Y(a[i + 1]) + (R() - .5) * amp).toFixed(1); return d + (close ? 'Z' : ''); };
+    const many = (list, o, amp, close) => list.filter(a => vis(o ? a.slice(1) : a)).map(a => line(a, o, amp, close)).join('');
+    let h = `<path d="${many(Mp.p, 0, 2, true)}" fill="#cfdcae" stroke="none"/><path d="${many(Mp.w, 0, 1.5, true)}" fill="#c4dcd9" stroke="none"/>`;
+    h += `<path d="${many(Mp.c, 0, 1)}" stroke="#c4dcd9" stroke-width="${(16 * k).toFixed(1)}" fill="none"/>`;
+    h += `<path d="${many(Mp.b, 0, .9, true)}" fill="#ddd6c2" stroke="rgba(23,23,20,.28)" stroke-width=".7"/>`;
+    const W = [[8.6, 6.4], [7, 5], [4.8, 3.2]];
+    [2, 1, 0].forEach(c => { const d = many(Mp.r[c], 1, 1.2); h += `<path d="${d}" stroke="rgba(23,23,20,.62)" stroke-width="${W[c][0]}" fill="none"/>`; });
+    [2, 1, 0].forEach(c => { R(); h += `<path d="${many(Mp.r[c], 1, .5)}" stroke="#fbfaf4" stroke-width="${W[c][1]}" fill="none"/>`; });
+    h += `<path d="${many(Mp.t, 0, .8)}" stroke="var(--berry)" stroke-width="2" stroke-dasharray="7 5" fill="none" opacity=".75"/>`;
+    // street names, written along the longest stretch of each street that is in view
+    const short = n => n.toLowerCase().replace(/ street\b/, ' st').replace(/ avenue\b/, ' ave').replace(/ drive\b/, ' dr').replace(/ east$/, ' e').replace(/ west$/, ' w').replace(/ private$/, ' pvt').replace(/ bridge$/, ' br');
+    const best = {};
+    Mp.r.forEach((list, c) => list.forEach(a => { const nm = Mp.n[a[0]]; if (!nm) return; for (let i = 1; i < a.length - 2; i += 2) { const x1 = X(a[i]), y1 = Y(a[i + 1]), x2 = X(a[i + 2]), y2 = Y(a[i + 3]), mx = (x1 + x2) / 2, my = (y1 + y2) / 2, len = Math.hypot(x2 - x1, y2 - y1); if (mx < 40 || mx > 360 || my < 22 || my > 268) continue; const sc = len * (c === 2 ? .55 : 1) - Math.hypot(mx - 200, my - 150) * .05; if (!best[nm] || sc > best[nm].sc) best[nm] = { sc, mx, my, len, c, an: Math.atan2(y2 - y1, x2 - x1) * 57.3 }; } }));
+    const placed = [];
+    Object.entries(best).filter(([n, b]) => b.len > short(n).length * 4.6).sort((a, b) => (a[1].c - b[1].c) || (b[1].sc - a[1].sc)).slice(0, 12).forEach(([n, b]) => {
+      if (placed.some(p => Math.hypot(p.mx - b.mx, p.my - b.my) < 46) || (ven && Math.hypot(X(ven[0]) - b.mx, Y(ven[1]) - 30 - b.my) < 50) || (ven && Math.abs(b.mx - (X(ven[0]) + (X(ven[0]) > 250 ? -100 : 100))) < 95 && Math.abs(b.my - (Y(ven[1]) - 40)) < 34)) return; placed.push(b);
+      let an = b.an; if (an > 90) an -= 180; if (an < -90) an += 180;
+      h += `<text x="${b.mx.toFixed(1)}" y="${(b.my - 5.5).toFixed(1)}" font-size="${b.c === 2 ? 9.5 : 11}" text-anchor="middle" transform="rotate(${an.toFixed(1)} ${b.mx.toFixed(1)} ${b.my.toFixed(1)})" class="st">${short(n)}</text>`;
+    });
+    if (ven) {
+      const px = X(ven[0]), py = Y(ven[1]);
+      h += `<path d="${line(ven[2], 0, .8, true)}" fill="var(--pink)" stroke="var(--ink)" stroke-width="1.6"/>`;
+      h += `<g class="pin3" transform="translate(${(px - 222).toFixed(1)} ${(py - 150).toFixed(1)})"><path d="M222 150C196 118 194 104 200 90a24 24 0 0 1 44 0c6 14 4 28-22 60Z" fill="var(--berry)" stroke="var(--ink)" stroke-width="1.6"/><circle cx="222" cy="100" r="9" fill="var(--milk)" stroke="none"/></g>`;
+      const lx = px > 250 ? px - 34 : px + 34, anc = px > 250 ? 'end' : 'start';
+      h += `<text x="${lx.toFixed(1)}" y="${(py - 46).toFixed(1)}" font-size="21" text-anchor="${anc}" class="here">komi is here</text><text x="${lx.toFixed(1)}" y="${(py - 28).toFixed(1)}" font-size="14" text-anchor="${anc}" class="here">${nx.place.toLowerCase()}</text>`;
+    } else h += `<text x="200" y="156" font-size="22" text-anchor="middle" class="here">${nx ? 'tap for directions' : 'next spot soon'}</text>`;
+    svg.innerHTML = h;
+  })();
   const ch = $('[data-chars]'); ch.innerHTML = [...ch.textContent].map((c, i) => `<i style="--i:${i}">${c}</i>`).join(''); const letters = $$('i', ch);
   $$('.edge').forEach((s, si) => { const R = rng(70 + si); let d = 'M0 26L0 13'; for (let x = 0; x < 1200; x += 40) { d += `Q${(x + 10 + R() * 8).toFixed(1)} ${(3 + R() * 9).toFixed(1)} ${x + 20} ${(7 + R() * 7).toFixed(1)}T${x + 40} ${(10 + R() * 5).toFixed(1)}`; } s.insertAdjacentHTML('afterbegin', `<svg class="edge-svg" viewBox="0 0 1200 24" preserveAspectRatio="none" aria-hidden="true"><path d="${d}L1200 26Z"/></svg>`); });
   // the pen: a wobbly line drawn around cards, buttons and pills. it redraws (a fresh pen stroke) when you hover or press
