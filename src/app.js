@@ -37,8 +37,8 @@
   const dt = $('[data-words]'); dt.innerHTML = dt.textContent.trim().split(/\s+/).map(w => `<span>${w}</span>`).join(' '); const words = $$('span', dt);
   $('.gtrack').innerHTML = D.MENU.map((m, i) => `<li data-cur="${m.tag || 'yum'}"><div class="gcard hd" style="--c:color-mix(in srgb,${m.syrup} 30%,var(--milk))"><i class="tape" aria-hidden="true"></i><span class="no" aria-hidden="true">0${i + 1}</span><small>${m.note}</small><img alt="a 3d render of ${m.name}: syrup, oat milk and matcha in layers" data-cup="${i}"><b>${m.name}</b></div></li>`).join('')
     + `<li class="last hd"><span>$6 to $8, tax in.</span><span class="note">bring a reusable cup, get 10% off!!</span></li>`;
-  $('.rows').innerHTML = up.length ? up.slice(0, 3).map((p, i) => `<a class="row rv hd${i ? '' : ' is-next'}" href="${mapL(p)}" target="_blank" rel="noopener" data-cur="go"><small>${sday(p)} · ${p.host}${p.what ? ' · ' + p.what : ''}</small><strong>${clock(p.start)} → ${clock(p.end)}</strong><span>${p.place}, ${p.addr}</span><i aria-hidden="true">↗</i></a>`).join('')
-    : `<a class="row is-next" href="${IG}" target="_blank" rel="noopener"><small>we are planning the next one</small><strong>soon</strong><span>follow @komi_cafe and you will be the first to know</span><i aria-hidden="true">↗</i></a>`;
+  $('.rows').innerHTML = up.length ? up.slice(0, 3).map((p, i) => `<a class="row rv hd${i ? '' : ' is-next'}" href="${mapL(p)}" target="_blank" rel="noopener" data-cur="go"><small>${sday(p)} · ${p.host}${p.what ? ' · ' + p.what : ''}</small><strong>${clock(p.start)} → ${clock(p.end)}</strong><span>${p.place}, ${p.addr}</span><i aria-hidden="true">↗︎</i></a>`).join('')
+    : `<a class="row is-next" href="${IG}" target="_blank" rel="noopener"><small>we are planning the next one</small><strong>soon</strong><span>follow @komi_cafe and you will be the first to know</span><i aria-hidden="true">↗︎</i></a>`;
   // the few hand-drawn things: scribbles under key words, and a sketch of a map
   const wob = (pts, seed, amp) => { const R = rng(seed); return pts.map((p, i) => (i ? 'L' : 'M') + (p[0] + (R() - .5) * amp).toFixed(1) + ' ' + (p[1] + (R() - .5) * amp).toFixed(1)).join(''); };
   $$('.scribble').forEach((el, i) => { const p = []; for (let k = 0; k <= 16; k++) p.push([k * 6.25, 5 + Math.sin(k * 1.3 + i) * 2.4]); for (let k = 13; k >= 4; k--) p.push([k * 6.25, 8.5 + Math.sin(k * 1.9) * 1.2]); el.insertAdjacentHTML('beforeend', `<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" vector-effect="non-scaling-stroke" d="${wob(p, 11 + i, .8)}"/></svg>`); });
@@ -188,6 +188,17 @@
 
   // ---------- 3d
   let hero = null, build = null, rain = null, glOK = true;
+  // phones sometimes take a 3D canvas away from a page. each scene can be built again from scratch, on a fresh canvas
+  const mk = {}, revived = {};
+  const note = msg => { let n = $('#dbg'); if (!n) { n = document.createElement('p'); n.id = 'dbg'; n.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:80;margin:0;max-width:80vw;font:12px/1.3 ui-monospace,monospace;background:rgba(23,23,20,.82);color:#fff;padding:5px 9px;border-radius:7px'; n.addEventListener('click', () => n.remove()); document.body.appendChild(n); } n.textContent = msg; console.warn(msg); };
+  const revive = (name, why) => {
+    const o = name === 'hero' ? hero : name === 'build' ? build : rain; if (!o || !mk[name]) return;
+    revived[name] = (revived[name] || 0) + 1; const old = o.r.domElement, info = `${name}: ${why} · try ${revived[name]} · ${old.width}x${old.height} @${devicePixelRatio}x · ${Math.round(performance.now() / 1000)}s`;
+    if (revived[name] > 3) { if (name === 'hero') hero = null; else if (name === 'build') build = null; else rain = null; note('3d off, ' + info); return; }
+    try { o.r.dispose(); } catch (e) { }
+    const c = old.cloneNode(false); old.replaceWith(c);
+    try { mk[name](); const n = name === 'hero' ? hero : name === 'build' ? build : rain; n.size(); if (name === 'hero') { introAt = null; n.landed = true; } note('3d rebuilt, ' + info); } catch (e) { note('3d rebuild failed, ' + info + ' · ' + e.message); }
+  };
   // the loading screen (markup and a tiny script at the top of the page) is told how far along we are
   const LD = window.__load || { p() { }, finish(cb) { cb(); } }, tick = () => new Promise(r => requestAnimationFrame(() => setTimeout(r, 0)));
   const root = document.documentElement, plain = still || scrollY > 40 || (!!location.hash && location.hash !== '#top');
@@ -223,13 +234,13 @@
     LD.p(.64, 'whisking'); await tick();
 
     // the hero: one cup in the middle, loose pieces around it. the mouse leans everything, a drag spins the cup, the scroll blows it apart
-    (() => {
+    mk.hero = () => {
       const canvas = $('.hero-gl'), r = K3.renderer(canvas), s = new T.Scene(); s.environment = K3.env(r); K3.lights(s);
       const cam = new T.PerspectiveCamera(26, 1, .1, 60); cam.position.set(0, 0, 13);
       const cup = K3.cup(D.MENU[1].syrup, LG, { id: 'berry' }), pivot = new T.Group(); cup.position.y = -1.0; pivot.add(cup); s.add(pivot);
       const F = [[K3.leaf, -.6, 1.25, -1, .95, [.4, .3, .5]], [K3.leaf, -.86, -.7, 1.2, .55, [-.5, .8, -.9]], [K3.leaf, .36, 2.1, -2.5, .55, [.9, .2, 2.2]], [K3.ice, -.4, -1.5, 1.6, 1.1, [.3, .5, .1]], [K3.ice, .5, 1.35, .4, .85, [1, .2, .6]], [K3.ice, -.84, .1, -1, .8, [.2, 1.1, .4]], [K3.whisk, .7, -.45, 1, .78, [.5, 0, -.5]]];
       const fl = F.map((f, i) => { const o = f[0](); o.scale.setScalar(f[4]); o.rotation.set(...f[5]); s.add(o); return { o, fx: f[1], y: f[2], z: f[3], d: .45 + (f[3] + 2.5) / 4, sc: f[4], ph: i * 1.7, rs: (i % 2 ? 1 : -1) * (.12 + i * .02) }; });
-      hero = { r, s, cam, dist: 13, yaw: -1.4, vyaw: 0, drag: false, lx: 0, tb: 0 };
+      hero = { r, s, cam, dist: 13, yaw: -1.4, vyaw: 0, drag: false, lx: 0, tb: 0, n: 0 };
       canvas.addEventListener('pointerdown', e => { hero.drag = true; hero.lx = e.clientX; try { canvas.setPointerCapture(e.pointerId); } catch (err) { } cup.userData.slosh((e.clientX / innerWidth - .5) * -3, 1.2); cup.userData.agitate(.8); });
       canvas.addEventListener('pointermove', e => { if (!hero.drag) return; const dx = clamp(e.clientX - hero.lx, -40, 40); hero.lx = e.clientX; hero.vyaw = clamp(dx * .012, -.2, .2); hero.yaw += hero.vyaw; cup.userData.agitate(Math.min(1, Math.abs(hero.vyaw) * 9), Math.min(1, Math.abs(hero.vyaw) * 7)); cup.userData.slosh(dx * .006, 0); $('.hero-hint').classList.add('off'); });
       const end = () => { hero.drag = false; }; canvas.addEventListener('pointerup', end); canvas.addEventListener('pointercancel', end);
@@ -245,13 +256,16 @@
         pivot.visible = it >= 0; pivot.scale.setScalar(sc); pivot.position.set(0, (narrow ? .25 : -.15) - hp * 1.2 + Math.sin(t * .9) * .06 + (1 - dr) * 8, 0);
         pivot.rotation.set(M.sy * .16 + hp * .3, hero.yaw + (still ? 0 : (t - hero.tb) * .14) + M.sx * .45 + hp * 2.4 - (1 - spin) * 5, -M.sx * .06 + (1 - dr) * .45);
         fl.forEach((f, i) => { const k = 1 + hp * 1.5 * f.d, fk = it < 0 ? 0 : out(seg(it, 1.1 + i * .07, 2 + i * .07)); f.o.visible = fk > 0; f.o.scale.setScalar(f.sc * Math.max(fk, .001)); f.o.position.set((f.fx * hero.halfW * (narrow ? 1.25 : 1) * k + M.sx * f.d * .55) * fk, ((f.y + (narrow ? .3 : 0)) * k + hp * f.d * 1.6 - M.sy * f.d * .4 + Math.sin(t * .8 + f.ph) * .12) * fk, f.z); if (!still) { f.o.rotation.x += f.rs * .012; f.o.rotation.y += f.rs * .016; } });
+        if (!isFinite(pivot.position.y + pivot.rotation.x + pivot.rotation.y + pivot.rotation.z)) { note(`hero: bad number · yaw ${hero.yaw} v ${hero.vyaw} m ${M.sx},${M.sy} hp ${hp} it ${it}`); M.sx = M.sy = M.x = M.y = 0; hero.yaw = -1.4; hero.vyaw = 0; return; }
         K3.render(r, s, cam);
+        // now and then, look at one pixel in the middle of the cup. if nothing at all was drawn there twice running, start over
+        if (++hero.n % 90 === 0 && hp < .15 && it > 4) { const gl = r.getContext(), px = new Uint8Array(4); gl.readPixels(gl.drawingBufferWidth >> 1, Math.round(gl.drawingBufferHeight * (narrow ? .56 : .5)), 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); hero.blank = px[3] === 0 ? (hero.blank || 0) + 1 : 0; if (hero.blank >= 2) hero.dead = 'drew nothing'; }
       };
-    })();
+    }; mk.hero();
     hero.size(); hero.frame(0, 0); LD.p(.76, 'whisking'); await tick();
 
     // the build: one matcha made step by step, scrubbed by the scroll
-    (() => {
+    mk.build = () => {
       const canvas = $('.build-gl'), r = K3.renderer(canvas), s = new T.Scene(); s.environment = K3.env(r); K3.lights(s);
       const cam = new T.PerspectiveCamera(26, 1, .1, 60); cam.position.set(0, 2.5, 12.5); cam.lookAt(0, 1.15, 0);
       const root = new T.Group(); s.add(root);
@@ -293,11 +307,11 @@
         sh1.position.set(bowl.position.x, .01, 0); sh1.material.opacity = bi * (1 - tip); sh2.position.set(cup.position.x, .01, 0); sh2.material.opacity = ci; sh2.scale.setScalar(cup.scale.x);
         K3.render(r, s, cam);
       };
-    })();
+    }; mk.build();
     build.size(); build.frame(0, 0); LD.p(.88, 'pouring'); await tick();
 
     // the end: toppings rain down the last section. the pointer (or a finger) pushes them around
-    (() => {
+    mk.rain = () => {
       const canvas = $('.end-gl'); if (!canvas) return;
       const r = K3.renderer(canvas), s = new T.Scene(); s.environment = K3.env(r); K3.lights(s);
       const cam = new T.PerspectiveCamera(30, 1, .1, 60); cam.position.set(0, 0, 14);
@@ -322,8 +336,8 @@
         });
         K3.render(r, s, cam);
       };
-    })();
-    rain.size(); rain.frame(0, .016); LD.p(.95, 'adding the toppings'); await tick();
+    }; mk.rain();
+    if (rain) { rain.size(); rain.frame(0, .016); } LD.p(.95, 'adding the toppings'); await tick();
   } catch (e) { glOK = false; document.documentElement.classList.add('no-gl'); console.warn('3d off:', e.message, e.stack); } };
 
   // ---------- scroll: heavy and smooth, with everything on the page reading from it
@@ -340,9 +354,11 @@
     lc = letters.map(l => l.offsetLeft + l.offsetWidth / 2);
     if (hero) hero.size(); if (build) build.size(); if (rain) rain.size();
   }
+  let fcount = 0;
   function frame(now) {
     requestAnimationFrame(frame);
     if (lenis) lenis.raf(now);
+    if (++fcount % 20 === 0) [['hero', hero], ['build', build], ['rain', rain]].forEach(([k, o]) => { if (!o) return; if (o.r.getContext().isContextLost()) revive(k, 'canvas was dropped'); else if (o.dead) revive(k, o.dead); });
     const t = nowT = (now - t0) / 1000, y = scrollY, vh = innerHeight; vel += ((y - lastY) - vel) * .18; lastY = y;
     M.sx += (M.x - M.sx) * .07; M.sy += (M.y - M.sy) * .07; M.cx += (M.px - M.cx) * .3; M.cy += (M.py - M.cy) * .3;
     if (fine) cur.style.transform = `translate(${M.cx.toFixed(1)}px,${M.cy.toFixed(1)}px)`;
@@ -374,5 +390,5 @@
       ['wheel', 'touchmove', 'keydown', 'pointerdown'].forEach(ev => addEventListener(ev, skip, { once: true, passive: true }));
     });
   });
-  window.__komi = { dbg: () => hero && hero.dbg(), pose: sec => { root.classList.add('go'); if (hero) hero.pose = sec; document.getAnimations().forEach(a => { if (/^ld/.test(a.animationName || '')) { a.pause(); a.currentTime = sec * 1000; } }); }, lenis, glOK, to: y => { if (lenis) lenis.scrollTo(y, { immediate: true }); else scrollTo(0, y); } };
+  window.__komi = { lose: k => { const o = k === 'build' ? build : k === 'rain' ? rain : hero, x = o.r.getContext().getExtension('WEBGL_lose_context'); x && x.loseContext(); }, dbg: () => hero && hero.dbg(), pose: sec => { root.classList.add('go'); if (hero) hero.pose = sec; document.getAnimations().forEach(a => { if (/^ld/.test(a.animationName || '')) { a.pause(); a.currentTime = sec * 1000; } }); }, lenis, glOK, to: y => { if (lenis) lenis.scrollTo(y, { immediate: true }); else scrollTo(0, y); } };
 })();
