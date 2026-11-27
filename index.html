@@ -1,0 +1,1027 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>komi cafe · ottawa matcha pop-up</title>
+<meta name="description" content="komi cafe: hand-whisked matcha, popping up around ottawa. find the next pop-up.">
+<meta name="theme-color" content="#f4f1e6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap">
+<style>/* komi, cleaner: one long page of colour bands, heavy modern type, 3D matcha, and the hand only where it counts (the cat, a few notes, a scribble). */
+:root{--paper:#f4f1e6;--milk:#fbfaf4;--ink:#171714;--ink-2:#4c4a43;--matcha:#5f9a2c;--deep:#2f5a14;--pop:#d7e37a;--pink:#f7c6d8;--berry:#a3223f;
+  --sans:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;--hand:"Patrick Hand","Comic Sans MS",cursive;
+  --top:68px;--pad:clamp(18px,4vw,56px);--out:cubic-bezier(.19,1,.22,1);--spring:cubic-bezier(.34,1.56,.64,1);color-scheme:light}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.06rem/1.45 var(--sans);font-variation-settings:"wdth" 100;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,p,ul,ol,figure,address{margin:0}ul,ol{padding:0;list-style:none}address{font-style:normal}
+h2{font-weight:800;font-variation-settings:"wdth" 78;font-size:clamp(2.9rem,8.2vw,6.6rem);line-height:.86;letter-spacing:-.035em;text-wrap:balance}
+p{text-wrap:pretty}a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.skip{position:fixed;left:12px;top:-80px;z-index:40;background:var(--ink);color:var(--milk);padding:10px 14px;border-radius:8px}.skip:focus{top:12px}
+.eyebrow{font-size:.82rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px}
+.note{font-family:var(--hand);font-weight:400;letter-spacing:0;text-transform:none}
+.scribble{position:relative;white-space:nowrap}
+.scribble svg{position:absolute;left:-3%;bottom:-.14em;width:106%;height:.32em;overflow:visible;fill:none;stroke:var(--sc,var(--berry));stroke-width:5;stroke-linecap:round;pointer-events:none}
+.scribble path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .9s var(--out) .15s}.in .scribble path,.scribble.in path{stroke-dashoffset:0}
+.btn{position:relative;display:inline-flex;align-items:center;padding:0 22px;height:48px;border:2px solid var(--ink);border-radius:999px;text-decoration:none;font-weight:600;font-size:.98rem;background:var(--milk);color:var(--ink);overflow:hidden;isolation:isolate;transition:color .3s var(--out),transform .5s var(--spring)}
+.btn::before{content:"";position:absolute;inset:-2px;background:var(--ink);border-radius:999px;transform:translateY(102%);transition:transform .45s var(--out);z-index:-1}
+.btn:hover{color:var(--milk)}.btn:hover::before{transform:none}
+.btn.dark{background:var(--ink);color:var(--milk)}.btn.dark::before{background:var(--pop)}.btn.dark:hover{color:var(--ink)}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.rv{opacity:0;translate:0 40px;transition:opacity .9s var(--out),translate .9s var(--out)}.rv.in{opacity:1;translate:none}
+.tilt{transform:perspective(900px) rotateX(calc(var(--ry,0) * 1deg)) rotateY(calc(var(--rx,0) * 1deg)) rotate(var(--rot,0deg));transition:transform .6s var(--out);transform-style:preserve-3d}
+.rv.tilt{transition:opacity .9s var(--out),translate .9s var(--out),transform .6s var(--out)}
+.mag{transition:translate .5s var(--spring);will-change:translate}
+
+/* the cursor: a dot that swells into a label over things you can do */
+#cur{position:fixed;left:0;top:0;z-index:50;pointer-events:none;display:none}
+.fine #cur{display:block}
+#cur i{position:absolute;left:-5px;top:-5px;width:10px;height:10px;border-radius:50%;background:var(--pop);mix-blend-mode:difference;transition:scale .35s var(--spring)}
+#cur b{position:absolute;left:0;top:0;translate:-50% -50%;scale:0;display:grid;place-items:center;width:84px;height:84px;border-radius:50%;background:var(--ink);color:var(--pop);font:400 1.15rem var(--hand);transition:scale .4s var(--spring)}
+#cur.link i{scale:3.6}#cur.lab i{scale:0}#cur.lab b{scale:1}
+
+/* the bar */
+.top{position:fixed;inset:0 0 auto 0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px var(--pad);pointer-events:none}
+.top>*{pointer-events:auto}
+.top-logo{background:var(--milk);padding:10px 16px 8px;border-radius:999px;display:block;box-shadow:0 2px 0 var(--ink)}
+.top-logo svg{height:19px;width:auto;display:block;fill:var(--ink)}
+.top-pill{background:var(--berry);color:var(--milk);text-decoration:none;height:40px;padding:0 18px 0 14px;border-radius:999px;font-weight:600;font-size:.9rem;white-space:nowrap;display:flex;align-items:center;gap:8px;box-shadow:0 2px 0 var(--ink)}
+.top-pill i{width:8px;height:8px;border-radius:50%;background:var(--pop);animation:blink 1.6s ease-in-out infinite}
+.top-pill .lbl{opacity:.75;font-weight:400}
+@keyframes blink{50%{opacity:.25;scale:.7}}
+.top-link{background:var(--milk);height:40px;display:flex;align-items:center;gap:6px;border-radius:999px;padding:0 16px;text-decoration:none;font-weight:600;font-size:.9rem;white-space:nowrap;box-shadow:0 2px 0 var(--ink)}
+.top-link span{transition:transform .4s var(--spring);display:inline-block}.top-link:hover span{transform:translate(3px,-3px) rotate(8deg)}
+@media (max-width:560px){.top-pill .lbl{display:none}.top-link{font-size:0;padding:0 13px;gap:0}.top-link span{font-size:1rem}.top-logo svg{height:15px}.top-logo{padding:9px 12px 7px}}
+
+section,footer{position:relative}
+.edge{background:var(--bg)}
+.edge-svg{position:absolute;left:0;top:-23px;width:100%;height:24px;display:block;fill:var(--bg);pointer-events:none;z-index:2}
+.gl{display:block;position:absolute;inset:0;width:100%;height:100%}
+.no-gl .gl{display:none}
+
+/* hero */
+.hero{background:var(--deep);color:var(--milk);height:100vh;height:100svh;min-height:560px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--pad) clamp(20px,3.4vh,38px);touch-action:pan-y}
+.hero-kick{position:absolute;top:calc(var(--top) + 10px);left:0;right:0;display:flex;gap:26px;justify-content:center;font-size:.78rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+.hero-kick .hl{color:var(--pop)}
+.hero-word{position:absolute;left:0;right:0;top:50%;translate:0 -56%;text-align:center;font-weight:800;font-variation-settings:"wdth" 76;font-size:min(47vw,78vh);line-height:.74;letter-spacing:-.06em;color:var(--pop);white-space:nowrap;user-select:none}
+.hero-word span{display:inline-block;transition:transform .7s var(--spring),color .3s;transform-origin:50% 80%}
+.hero-word span:hover{transform:translateY(-4%) rotate(-4deg) scale(1.04);color:var(--milk)}
+.hero-word span:nth-child(even):hover{transform:translateY(-4%) rotate(4deg) scale(1.04)}
+.hero-gl{cursor:grab}.hero-gl:active{cursor:grabbing}
+.hero-foot{position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;pointer-events:none}
+.hero-foot>*{pointer-events:auto}
+.hero-tag{font-weight:800;font-variation-settings:"wdth" 80;font-size:clamp(1.5rem,3vw,2.3rem);line-height:.95;letter-spacing:-.02em;max-width:10.5em}
+.hero-cd{text-align:right;display:grid;font-size:.86rem;line-height:1.3;text-decoration:none;font-weight:500;letter-spacing:.04em}
+.hero-cd .note,.vlive .note{color:var(--ink);background:var(--pop);justify-self:end;padding:0 9px;transform:rotate(-4deg);display:inline-block;font-size:1.2rem;letter-spacing:0}
+.hero-cd b{font-weight:800;font-variation-settings:"wdth" 80;font-size:clamp(1.5rem,3vw,2.3rem);line-height:1;letter-spacing:-.02em}
+.stamp{position:absolute;right:clamp(8px,7vw,120px);top:calc(var(--top) + 12vh);width:clamp(96px,13vw,160px);aspect-ratio:1;pointer-events:none}
+.stamp>svg:first-child{width:100%;height:100%;animation:spin 24s linear infinite;fill:var(--milk);font:600 15.5px var(--sans);letter-spacing:.22em;text-transform:uppercase}
+.stamp-in{position:absolute;inset:27% 22% 25%;fill:var(--pop)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero-hint{position:absolute;left:50%;bottom:clamp(96px,15vh,150px);translate:calc(-50% + min(19vw,220px)) 0;font-size:1.25rem;color:var(--pop);transform:rotate(-8deg);pointer-events:none;transition:opacity .4s}
+.hero-hint.off{opacity:0}
+@media (max-width:700px){.hero-foot{flex-direction:column;align-items:center;text-align:center;gap:10px}.hero-cd{text-align:center}.hero-cd .note{justify-self:center}.hero-word{top:30%;font-size:50vw}.stamp{top:calc(var(--top) + 50px);right:4px;width:84px}.hero-kick{gap:12px;font-size:.66rem}.hero-hint{bottom:clamp(190px,30vh,260px)}}
+
+/* marquees */
+.marq{padding:30px 0 34px;overflow:hidden;background:var(--paper)}
+.strip{white-space:nowrap;width:106vw;margin-left:-3vw;transition:transform .5s var(--out)}
+.strip.a{background:var(--pink);transform:rotate(-2.2deg);font-weight:800;font-variation-settings:"wdth" 76;font-size:clamp(3rem,9vw,6.6rem);line-height:1.12;letter-spacing:-.03em}
+.strip.b{background:var(--ink);color:var(--milk);transform:rotate(1.4deg);font-weight:600;font-size:clamp(1rem,2vw,1.4rem);letter-spacing:.1em;text-transform:uppercase;margin-top:-10px;padding:9px 0}
+.trk{display:inline-flex;gap:.55em;will-change:transform;padding-right:.55em;align-items:center}
+.trk span{display:inline-block;transition:transform .5s var(--spring),color .25s}
+.strip.a .trk span:hover{transform:translateY(-8%) rotate(-3deg);color:var(--berry)}.strip.b .trk span:hover{color:var(--pop)}
+.trk em{font-style:normal;color:var(--berry);display:inline-block;animation:spin 9s linear infinite}.strip.b .trk em{color:var(--pop)}
+
+/* definition */
+.def{padding:clamp(70px,11vw,150px) var(--pad) clamp(100px,13vw,170px);display:grid;justify-items:center}
+.card{position:relative;background:var(--milk);max-width:42rem;padding:clamp(28px,5vw,60px);z-index:1;border-radius:6px;box-shadow:0 30px 60px -30px rgba(23,23,20,.35);outline:2px dashed var(--berry);outline-offset:-12px}
+.card h2{color:var(--berry);font-size:clamp(4.4rem,13vw,8rem)}
+.phon{color:var(--berry);font-size:.82rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;border-bottom:2px solid var(--berry);padding:10px 0 14px;margin-bottom:20px}
+.phon em{font-family:var(--hand);font-size:1.25rem;letter-spacing:0;text-transform:none;font-weight:400}
+.deftext{font-size:clamp(1.3rem,2.5vw,1.72rem);line-height:1.28;font-weight:500;letter-spacing:-.01em}
+.deftext span{opacity:.18;transition:opacity .5s var(--out),color .2s;display:inline-block}.deftext span.on{opacity:1}.deftext span:hover{color:var(--berry)}
+.syn{margin-top:22px;font-size:.9rem;display:flex;gap:8px;flex-wrap:wrap;align-items:center}.syn b{font-weight:600;letter-spacing:.1em;text-transform:uppercase;font-size:.78rem;margin-right:4px}
+.syn a{text-decoration:none;border:1.5px solid var(--ink);border-radius:999px;padding:3px 12px;min-height:30px;transition:background .25s,color .25s,transform .4s var(--spring)}.syn a:hover{background:var(--ink);color:var(--milk);transform:rotate(-3deg)}
+.sign{font-size:clamp(2rem,5vw,3.2rem);color:var(--berry);transform:rotate(-5deg);text-align:right;margin-top:10px;line-height:1}
+.ph{position:absolute;background:var(--milk);padding:10px 10px 36px;box-shadow:0 18px 36px -18px rgba(23,23,20,.4);width:clamp(120px,21vw,270px);aspect-ratio:4/5;display:grid;transition:rotate .6s var(--spring),scale .6s var(--spring);will-change:translate}
+.ph span{background:#e9e5d6;display:grid;place-items:center;text-align:center;color:var(--ink-2);font:400 1rem var(--hand);padding:8px}
+.ph.a{left:max(8px,6vw);top:40px;rotate:-7deg}.ph.b{right:max(8px,5vw);bottom:30px;rotate:6deg;aspect-ratio:5/4}
+.ph:hover{rotate:0deg;scale:1.05;z-index:3}
+
+/* the pinned 3d build */
+.track{height:calc(var(--len,400) * 1vh)}
+.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.build .track{--len:620}
+.b-intro{position:absolute;left:var(--pad);top:calc(var(--top) + 5vh);pointer-events:none}
+.steps{position:absolute;left:var(--pad);bottom:10vh;display:grid;gap:2px;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:2.6em 1fr;font-weight:800;font-variation-settings:"wdth" 78;font-size:clamp(1.5rem,2.7vw,2.4rem);line-height:1.05;letter-spacing:-.02em;opacity:.3;transition:opacity .5s var(--out),transform .6s var(--out)}
+.steps li::before{content:"0" counter(s);font-size:.42em;font-weight:600;letter-spacing:.1em;align-self:center;color:var(--berry)}
+.steps li span{grid-column:2;font-weight:500;font-variation-settings:"wdth" 100;font-size:.44em;letter-spacing:0;line-height:1.3;max-height:0;overflow:hidden;opacity:0;transition:max-height .5s var(--out),opacity .4s}
+.steps li.on{opacity:1;transform:translateX(12px)}.steps li.on span{max-height:3em;opacity:1}
+.bar{position:absolute;left:var(--pad);right:var(--pad);bottom:4.5vh;height:3px;background:rgba(23,23,20,.16);border-radius:3px}
+.bar i{display:block;height:100%;background:var(--berry);width:0;border-radius:3px}
+@media (max-width:760px){.b-intro{top:calc(var(--top) + 4px)}.b-intro h2{font-size:2.3rem}.b-intro br{display:none}.steps{bottom:7.5vh}.steps li{font-size:1.4rem}.steps li span{font-size:.6em}}
+
+/* the sideways menu */
+.gal .track{--len:380}
+.gal header{position:absolute;left:var(--pad);top:calc(var(--top) + 3vh);z-index:2}
+.gal h2{color:var(--berry);--sc:var(--matcha)}
+.giant{position:absolute;left:0;top:30%;font-weight:800;font-variation-settings:"wdth" 76;font-size:clamp(12rem,36vw,30rem);line-height:.8;letter-spacing:-.05em;white-space:nowrap;color:var(--pink);opacity:.55;will-change:transform}
+.gtrack{position:absolute;left:0;bottom:7vh;display:flex;gap:clamp(18px,3vw,46px);padding:0 var(--pad) 0 max(var(--pad),32vw);will-change:transform;align-items:flex-end}
+.gtrack li{position:relative;flex:none;width:clamp(220px,24vw,340px);height:clamp(310px,54vh,480px);--rot:-3deg}
+.gtrack li:nth-child(even){--rot:2.5deg;margin-bottom:26px}
+.gcard{position:absolute;inset:0;background:var(--c);border-radius:28px;display:grid;place-items:end center;transform:perspective(900px) rotateX(calc(var(--ry,0) * 1deg)) rotateY(calc(var(--rx,0) * 1deg)) rotate(var(--rot));transition:transform .6s var(--out),box-shadow .6s var(--out);transform-style:preserve-3d;box-shadow:0 26px 40px -26px rgba(23,23,20,.45);overflow:visible}
+.gcard::after{content:"";position:absolute;inset:0;border-radius:28px;background:radial-gradient(circle at calc(50% + var(--rx,0) * 3%) calc(40% - var(--ry,0) * 3%),rgba(255,255,255,.55),transparent 55%);opacity:0;transition:opacity .4s;pointer-events:none}
+li:hover>.gcard{box-shadow:0 44px 50px -30px rgba(23,23,20,.5)}li:hover>.gcard::after{opacity:1}
+.gcard img{width:112%;max-width:none;height:auto;margin-bottom:-4%;transform:translateZ(60px);transition:transform .7s var(--spring);filter:drop-shadow(0 22px 16px rgba(23,23,20,.28));pointer-events:none}
+li:hover>.gcard img{transform:translateZ(90px) translateY(-5%) scale(1.06) rotate(-3deg)}
+.gcard .no{position:absolute;right:16px;top:12px;font-weight:800;font-variation-settings:"wdth" 76;font-size:2.4rem;line-height:1;color:var(--ink);opacity:.9}
+.gcard b{position:absolute;left:-12px;bottom:26px;font-weight:800;font-variation-settings:"wdth" 78;font-size:clamp(1.5rem,2.5vw,2.2rem);line-height:1;letter-spacing:-.02em;background:var(--ink);color:var(--milk);padding:7px 14px 9px;transform:translateZ(110px) rotate(-4deg);border-radius:6px}
+.gcard small{position:absolute;left:18px;right:70px;top:16px;font-size:.84rem;font-weight:500;line-height:1.25;color:var(--ink)}
+.gtrack li.last{display:grid;align-content:center;gap:10px;padding:26px;border:2px dashed var(--ink);border-radius:28px;font-weight:800;font-variation-settings:"wdth" 78;font-size:1.9rem;line-height:.95;letter-spacing:-.02em;transform:rotate(-2deg)}
+.gtrack li.last .note{font-size:1.4rem;color:var(--berry);line-height:1.1}
+@media (max-width:760px){.gtrack{padding-left:var(--pad)}.giant{top:28%}}
+
+/* names */
+.names{color:var(--milk);padding:clamp(80px,11vw,150px) 0 clamp(60px,8vw,100px);overflow:hidden}
+.names .eyebrow,.names h2{padding:0 var(--pad)}.names .eyebrow{color:var(--pop)}
+.nrows{margin:clamp(34px,5vw,64px) 0;transform:rotate(-2deg)}
+.nrow{white-space:nowrap;font-weight:800;font-variation-settings:"wdth" 76;font-size:clamp(3rem,8.5vw,6.8rem);line-height:1.02;letter-spacing:-.03em}
+.nrow .trk span{color:transparent;-webkit-text-stroke:1.5px var(--milk);transform:rotate(var(--r))}
+.nrow .trk span:nth-child(3n+1){color:var(--pink);-webkit-text-stroke:0}.nrow .trk span:nth-child(3n+2){color:var(--pop);-webkit-text-stroke:0}
+.nrow .trk span:hover{color:var(--milk);-webkit-text-stroke:0;transform:rotate(calc(var(--r) * -2)) scale(1.08)}
+.cta{text-align:center}.cta a{display:inline-block;font-size:clamp(2rem,5vw,3.4rem);background:var(--pop);color:var(--ink);padding:2px 22px 8px;transform:rotate(-3deg);text-decoration:none;border-radius:6px}
+
+/* host */
+.host{padding:clamp(80px,11vw,150px) var(--pad);display:grid;gap:clamp(30px,4vw,56px)}
+.host h2{color:var(--berry);--sc:var(--pop)}
+.how{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.how li{background:var(--milk);border-radius:22px;padding:22px 22px 26px;display:grid;gap:26px;font-size:1.2rem;font-weight:500;line-height:1.25;letter-spacing:-.01em;box-shadow:0 20px 34px -24px rgba(23,23,20,.4)}
+.how b{font-weight:800;font-variation-settings:"wdth" 76;font-size:1.5rem;display:grid;place-items:center;width:2em;height:2em;border-radius:50%;background:var(--berry);color:var(--milk);transition:transform .7s var(--spring),background .3s}
+.how li:hover b{transform:rotate(360deg) scale(1.15);background:var(--matcha)}
+
+/* next pop-ups */
+.hours{padding:clamp(80px,11vw,140px) var(--pad) clamp(70px,9vw,120px);overflow:hidden;min-height:96vh;display:grid;align-content:center;gap:26px}
+.hours h2{color:var(--berry);font-size:clamp(3.6rem,11.5vw,9rem)}
+.disc{position:absolute;right:-5vw;top:50%;width:min(50vw,580px);aspect-ratio:1;border-radius:50%;background:var(--matcha);translate:0 -50%}
+.hours-cup{position:absolute;right:clamp(0px,5vw,90px);top:50%;width:min(36vw,400px);height:auto;margin-top:calc(min(36vw,400px) * -.72);filter:drop-shadow(0 30px 24px rgba(23,23,20,.3));transition:rotate .8s var(--spring);will-change:translate}
+.hours header,.rows,.hours .sign{position:relative;z-index:1}
+.rows{display:grid;gap:12px;justify-items:start}
+.row{position:relative;display:grid;padding:14px 62px 16px 24px;border-radius:20px;text-decoration:none;transition:transform .6s var(--spring),background .3s;border:2px solid var(--ink)}
+.row small{font-size:.8rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.row strong{font-weight:800;font-variation-settings:"wdth" 78;font-size:clamp(2.3rem,6.6vw,4.6rem);line-height:.95;letter-spacing:-.03em}
+.row span{font-size:.95rem;font-weight:500}
+.row i{position:absolute;right:18px;top:50%;translate:0 -50%;font-style:normal;font-size:1.6rem;transition:transform .5s var(--spring)}
+.row:hover{transform:translateX(14px) rotate(-1deg)}.row:hover i{transform:translate(4px,-4px) rotate(12deg)}
+.row.is-next{background:var(--berry);color:var(--milk);border-color:var(--berry)}
+.row.is-next::after{content:"next!!";position:absolute;right:-16px;top:-16px;background:var(--ink);color:var(--pop);padding:0 10px 2px;transform:rotate(7deg);font:400 1.3rem var(--hand);border-radius:4px}
+.hours .sign{text-align:left}
+@media (max-width:760px){.disc{width:76vw;top:auto;bottom:-16vw;translate:none;right:-22vw}.hours-cup{width:48vw;top:auto;bottom:2vw;right:0;margin:0}.hours{padding-bottom:64vw;min-height:0}}
+
+/* find us */
+.visit{color:var(--milk);padding:clamp(80px,11vw,140px) var(--pad);display:grid;gap:40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));align-items:center}
+.visit .eyebrow{color:var(--pop)}
+.visit address{font-weight:500;font-size:clamp(1.3rem,2.4vw,1.8rem);line-height:1.15;margin:18px 0}
+.vlive{background:rgba(0,0,0,.22);display:inline-block;padding:9px 16px;border-radius:999px;margin-bottom:20px;font-weight:500;font-size:.95rem}
+.vmap{display:block;background:var(--milk);padding:12px 12px 8px;border-radius:26px;--rot:1.5deg;color:var(--ink-2);text-decoration:none;font-size:.82rem;box-shadow:0 30px 50px -30px rgba(0,0,0,.6)}
+.vmap svg{display:block;width:100%;height:auto;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;border-radius:16px;background:#ece8d9}
+.vmap svg text{font-family:var(--hand);fill:var(--ink);stroke:none}
+.vmap .pin3{transform-box:fill-box;transform-origin:50% 100%;transition:transform .6s var(--spring)}.vmap:hover .pin3{transform:translateY(-10px) scale(1.15)}
+.vmap span{display:block;padding:6px 6px 2px}
+
+/* the end */
+.end{color:var(--milk);padding:clamp(70px,10vw,130px) var(--pad) 28px;display:grid;gap:clamp(26px,5vw,64px);overflow:hidden;min-height:84vh;align-content:end}
+.end-link{justify-self:start;background:var(--milk);color:var(--ink);text-decoration:none;padding:14px 22px 16px;border-radius:20px;display:grid;gap:2px;rotate:-2deg}
+.end-link small{font-size:.86rem;font-weight:500}.end-link b{font-weight:800;font-variation-settings:"wdth" 78;font-size:clamp(1.8rem,4vw,3rem);color:var(--berry);line-height:1;letter-spacing:-.02em}
+.end-big{font-weight:800;font-variation-settings:"wdth" 75;font-size:clamp(3.2rem,16vw,15rem);line-height:.8;letter-spacing:-.045em;white-space:nowrap;text-align:center;color:var(--pop);padding-top:.15em}
+.end-big i{font-style:normal;display:inline-block;white-space:pre;transform:translateY(120%) rotate(8deg);transition:transform .9s var(--out);transition-delay:calc(var(--i) * 40ms);will-change:translate}
+.end-big.in i{transform:none}
+.end-small{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:.8rem;opacity:.85}
+
+@media (prefers-reduced-motion:reduce){.rv,.end-big i{opacity:1;transform:none;translate:none;transition:none}.stamp>svg:first-child,.top-pill i,.trk em{animation:none}.deftext span{opacity:1}.scribble path{stroke-dashoffset:0;transition:none}}
+
+/* ===== back toward the brand (lu, 2026-11-24): Komi's own hand. Patrick Hand for the words, a pen line around things,
+   paper under everything, cream and matcha as the main colours, and the real cup in 3D. ===== */
+:root{--leaf:#e3eac6;--deep:#3d6b17;--sans:"Patrick Hand","Comic Sans MS",cursive}
+body{font-size:1.18rem;line-height:1.35}
+h2,.hero-tag,.hero-cd b,.strip.a,.steps li,.steps li span,.giant,.gcard .no,.gcard b,.gtrack li.last,.nrow,.how b,.row strong,.end-link b,.end-big,.deftext{font-family:var(--hand);font-weight:400;font-variation-settings:normal;letter-spacing:0}
+h2{line-height:.92;font-size:clamp(3rem,8vw,6.4rem)}
+.eyebrow,.hero-kick,.phon,.syn b,.row small,.strip.b{font-family:var(--hand);font-weight:400;letter-spacing:.06em;text-transform:lowercase;font-size:1.02rem}
+.btn,.top-pill,.top-link,.syn a,.vlive,.hero-cd,.row span,.gcard small,.end-small,.visit address,.how li{font-weight:400}
+/* paper over everything, the 3D included, so it all sits on one sheet */
+body::after{content:"";position:fixed;inset:0;z-index:45;pointer-events:none;opacity:.5;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .4 0 0 0 0 .3 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* the pen line */
+.pen{position:absolute;left:-4px;top:-4px;width:calc(100% + 8px);height:calc(100% + 8px);overflow:visible;pointer-events:none;fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;z-index:3}
+.btn,.top-logo,.top-pill,.top-link,.syn a,.cta a,.how li,.row,.end-link,.vmap,.ph,.card{position:relative;border-color:transparent!important;outline:none}
+.btn{border:0;overflow:visible}.btn::before{inset:0}
+.top-logo,.top-pill,.top-link{box-shadow:3px 4px 0 rgba(23,23,20,.18)}
+.card{outline:0;border-radius:14px;box-shadow:6px 8px 0 rgba(23,23,20,.1)}
+.how li,.vmap,.end-link{box-shadow:5px 7px 0 rgba(23,23,20,.12)}
+.gcard{box-shadow:6px 8px 0 rgba(23,23,20,.13);border-radius:22px}li:hover>.gcard{box-shadow:10px 14px 0 rgba(23,23,20,.14)}
+.gcard .pen{transform:translateZ(1px)}
+.tape{position:absolute;left:50%;top:-14px;width:96px;height:28px;translate:-50% 0;rotate:-4deg;background:rgba(247,198,216,.82);z-index:4;transform:translateZ(20px);clip-path:polygon(3% 0,97% 4%,100% 50%,96% 100%,2% 96%,0 50%)}
+li:nth-child(even) .tape{rotate:5deg;background:rgba(215,227,122,.85)}
+.gcard b{border-radius:4px}
+.gtrack li.last{border:0}
+.ph{box-shadow:5px 7px 0 rgba(23,23,20,.12)}
+/* hero: the real logo lettering, huge, on paper; the cup in front */
+.hero{background:var(--paper);color:var(--ink)}
+.hero-kick .hl{color:var(--matcha)}
+.hero-word{font-size:0;line-height:0;top:47%;translate:0 -50%;padding:0 4vw;transition:none}
+.hero-word svg{display:block;width:min(100%,150vh);margin:0 auto;fill:var(--matcha);overflow:visible;transition:transform 1.1s var(--spring)}
+.hero-word:hover svg{transform:rotate(-2deg) scale(1.02)}
+.hero-tag{font-size:clamp(1.7rem,3.2vw,2.6rem);line-height:1}
+.hero-cd b{font-size:clamp(1.8rem,3.4vw,2.8rem)}
+.stamp>svg:first-child{fill:var(--ink);font:400 17px var(--hand);letter-spacing:.14em;text-transform:lowercase}
+.stamp-in{fill:var(--matcha)}
+.hero-hint{color:var(--berry)}
+/* marquees */
+.strip.a{font-size:clamp(3rem,8.4vw,6.2rem);line-height:1.15}
+.strip.b{background:var(--matcha);color:var(--milk);font-size:clamp(1.2rem,2.2vw,1.6rem);letter-spacing:.04em}.strip.b .trk em{color:var(--pop)}
+/* definition */
+.card h2{font-size:clamp(4.4rem,12vw,7.4rem)}
+.deftext{font-size:clamp(1.45rem,2.6vw,1.9rem);line-height:1.22}
+.phon{font-size:1.05rem}
+/* build */
+.steps li{font-size:clamp(1.6rem,2.8vw,2.5rem);line-height:1}
+.steps li span{font-size:.55em}
+/* menu */
+.giant{font-size:clamp(11rem,32vw,27rem);color:var(--leaf);opacity:.9}
+.gcard .no{font-size:2.6rem}
+.gcard b{font-size:clamp(1.6rem,2.6vw,2.3rem);padding:4px 14px 6px}
+.gcard small{font-size:1rem;line-height:1.15}
+/* names, now on matcha */
+.names .eyebrow{color:var(--milk);opacity:.85}
+.nrow{font-size:clamp(3rem,8vw,6.4rem)}
+.nrow .trk span:nth-child(3n+1){color:var(--milk)}.nrow .trk span:nth-child(3n+2){color:var(--pop)}
+.cta a{background:var(--milk)}
+/* host */
+.how li{font-size:1.35rem;line-height:1.2}
+.how b{background:var(--matcha);font-size:1.6rem}.how li:hover b{background:var(--berry)}
+/* next pop-ups on a pale leaf green */
+.hours h2{font-size:clamp(3.6rem,11vw,8.6rem)}
+.row{border:0}.row strong{font-size:clamp(2.4rem,6.6vw,4.6rem)}.row small{font-size:1rem}.row span{font-size:1.1rem}
+.row.is-next{background:var(--berry)}.row.is-next .pen{stroke:var(--ink)}
+.disc{background:var(--pink)}
+/* find us */
+.visit address{font-size:clamp(1.5rem,2.6vw,2rem)}
+.visit .pen{stroke:var(--ink)}
+.visit .btn .pen{stroke:var(--milk)}
+.vlive{background:rgba(0,0,0,.18)}
+/* the end, on pink */
+.end{color:var(--ink)}
+.end-big{color:var(--berry);font-size:clamp(3.4rem,15vw,14rem);line-height:.9}
+.end-link b{font-size:clamp(2rem,4.2vw,3.2rem)}
+.end-small{opacity:.75}
+#cur i{background:var(--matcha);mix-blend-mode:normal;opacity:.85}#cur b{background:var(--berry);color:var(--milk)}
+@media (max-width:700px){.hero-word{top:32%;padding:0 3vw}}
+svg.pen{position:absolute!important;left:-4px!important;top:-4px!important;width:calc(100% + 8px)!important;height:calc(100% + 8px)!important;fill:none!important;background:none!important;border-radius:0!important;display:block}
+.ph img{display:block;width:100%;height:100%;object-fit:cover;background:#e9e5d6}
+.btn::before{inset:0;transform:scaleY(0);transform-origin:50% 100%;border-radius:inherit}.btn:hover::before{transform:scaleY(1)}
+
+/* ===== alive backgrounds (after Topas): washes, pen doodles, ghost words, a big step number, raining toppings ===== */
+section,footer,.pin{isolation:isolate}
+.deco{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.tone-matcha{--dc:rgba(95,154,44,.55);--wc:rgba(95,154,44,.075)}
+.tone-berry{--dc:rgba(163,34,63,.36);--wc:rgba(255,255,255,.26)}
+.tone-milk{--dc:rgba(251,250,244,.5);--wc:rgba(255,255,255,.075)}
+.wash{position:absolute;left:0;top:-6%;width:100%;height:112%;fill:var(--wc);will-change:transform}
+.wash path:nth-child(2){opacity:.6}
+.dd{position:absolute;aspect-ratio:1;will-change:transform;display:block}
+.dd svg{display:block;width:100%;height:100%;fill:none;stroke:var(--dc);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.dd path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.2s var(--out) var(--dl,0ms)}.deco.in .dd path{stroke-dashoffset:0}
+.ghost{position:absolute;left:0;bottom:3%;margin:0;white-space:nowrap;font:400 clamp(7rem,19vw,16rem)/1 var(--hand);color:transparent;-webkit-text-stroke:1.5px var(--dc);opacity:.55}
+.ghost span{display:inline-block;will-change:transform}
+.visit .ghost{bottom:auto;top:6%}
+/* marquee icons */
+.trk em.ic{animation:wig 2.4s ease-in-out infinite;display:inline-grid}
+.trk em.ic:nth-child(4n){animation-delay:-1.2s}
+.trk em.ic svg{width:.72em;height:.72em;fill:none;stroke:currentColor;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.trk em.ic path{stroke-dasharray:none}
+@keyframes wig{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(12deg) scale(1.08)}}
+/* the build: a big step number behind the bowl */
+.b-num{position:absolute;right:6vw;top:50%;translate:0 -50%;font:400 min(62vh,44vw)/1 var(--hand);color:rgba(255,255,255,.34);pointer-events:none;user-select:none}
+.b-num.pop{animation:pop .7s var(--spring)}
+@keyframes pop{0%{scale:.82;opacity:0;rotate:-8deg}100%{scale:1;opacity:1;rotate:0deg}}
+@media (max-width:760px){.b-num{right:2vw;top:34%;font-size:46vw}}
+/* find us: fact chips and a turning ring on the map */
+.chips{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;font-size:1.1rem}
+.chips li{display:flex;align-items:center;gap:8px;transition:transform .5s var(--spring)}.chips li:hover{transform:translateY(-4px) rotate(-3deg)}
+.chips i{display:block;width:34px;height:34px;flex:none}.chips svg{display:block;width:100%;height:100%;fill:none;stroke:var(--pop);stroke-width:6;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.vring{position:absolute;right:-34px;bottom:-40px;width:clamp(96px,11vw,136px);aspect-ratio:1;background:var(--milk);border-radius:50%;display:block;box-shadow:4px 5px 0 rgba(0,0,0,.18);transform:translateZ(40px)}
+.vmap .vring svg{position:absolute;inset:0;width:100%;height:100%;background:none;stroke:none;border-radius:0}
+.vring>svg:first-child{animation:spin 18s linear infinite;fill:var(--ink);font:400 19px var(--hand);letter-spacing:.08em}
+.vmap .vring .vring-in{inset:30% 24% 28%;width:auto;height:auto;fill:var(--matcha)}
+.vmap{overflow:visible}
+/* the end: toppings rain over the words */
+.end-gl{z-index:2;pointer-events:none}
+.end>:not(.end-gl):not(.deco):not(.edge-svg){position:relative;z-index:1}
+.psst{font-size:1.15rem;color:var(--berry);transform:rotate(-2deg)}
+.no-gl .psst{display:none}
+@media (max-width:700px){.deco .dd:nth-of-type(even){display:none}.ghost{font-size:6rem}.vring{right:-6px;bottom:-30px}}
+@media (prefers-reduced-motion:reduce){.dd path{stroke-dashoffset:0;transition:none}.trk em.ic,.vring>svg:first-child,.b-num.pop{animation:none}}
+.visit{overflow-x:clip}
+@media (max-width:700px){.vring{right:8px;bottom:-34px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#next">skip to the next pop-up</a>
+<div id="cur" aria-hidden="true"><i></i><b></b></div>
+<header class="top">
+  <a class="top-logo mag" href="#top" aria-label="komi cafe, back to top"><svg viewBox="0 0 1240 250" aria-hidden="true"><path data-wm="komi"/><path data-wm="cafe" transform="translate(690 8)"/></svg></a>
+  <a class="top-pill mag" href="#next"><i aria-hidden="true"></i><span class="lbl">next pop-up</span> <span data-next="when"></span></a>
+  <a class="top-link mag" href="#host">host komi <span aria-hidden="true">↗</span></a>
+</header>
+<main>
+  <section id="top" class="hero" data-cur="drag">
+    <p class="hero-kick"><span>matcha pop-up</span><span class="hl">hand-whisked</span><span>ottawa · on</span></p>
+    <h1 class="hero-word" aria-label="komi"><svg viewBox="20 0 560 250" aria-hidden="true"><path data-wm="big"/></svg></h1>
+    <canvas class="gl hero-gl" aria-label="a 3d komi matcha with ice, tea leaves and a bamboo whisk floating around it. drag to spin it" role="img"></canvas>
+    <div class="hero-foot">
+      <p class="hero-tag">hand-whisked matcha, popping up around ottawa.</p>
+      <a class="hero-cd" href="#next"><span class="note">next!!</span><b data-next="when"></b><span data-next="where2"></span><span data-cd></span></a>
+    </div>
+    <div class="stamp" aria-hidden="true"><svg viewBox="0 0 200 200"><defs><path id="stc" d="M100 100m-80 0a80 80 0 1 1 160 0a80 80 0 1 1-160 0"/></defs><text><textPath href="#stc">come find us ✱ every cup by hand ✱ oat milk only ✱</textPath></text></svg><svg class="stamp-in" viewBox="0 0 1190 730"><path data-face/></svg></div>
+    <p class="hero-hint" aria-hidden="true"><span class="note">drag me :3</span></p>
+  </section>
+
+  <section class="marq" aria-hidden="true">
+    <div class="strip a"><div class="trk" data-mq="-1"></div></div>
+    <div class="strip b"><div class="trk" data-mq="1"></div></div>
+  </section>
+
+  <section class="def" id="def">
+    <figure class="ph a" data-par=".12"><img src="src/img/p1.jpg" alt="a komi strawberry lychee matcha held up in the sun, freeze-dried strawberries on top"></figure>
+    <figure class="ph b" data-par="-.1"><img src="src/img/p2.jpg" alt="a tray of komi matchas on a patio table"></figure>
+    <article class="card tilt">
+      <h2>komi</h2>
+      <p class="phon">[ko-mi] noun · <em>ottawa, ont.</em></p>
+      <p class="deftext" data-words>a matcha pop-up with no shop of its own. it shows up inside a friend's space for a few hours, whisks every single cup by hand, and is gone by the evening. known to cause a line that is a bit longer than planned, a sudden need for oat milk, and people saying "ok, one more."</p>
+      <p class="syn"><b>see also</b> <a href="#menu">the OG</a> <a href="#menu">strawberry lychee</a> <a href="#next">come find us</a></p>
+      <p class="note sign">ok, one more!!</p>
+    </article>
+  </section>
+
+  <section class="build edge" id="cup" style="--bg:var(--pink)">
+    <div class="track"><div class="pin">
+      <b class="b-num" aria-hidden="true">01</b>
+      <canvas class="gl build-gl" role="img" aria-label="a matcha gets made in 3d as you scroll: a tea leaf, 3 grams of powder in a bowl, the whisk, then syrup, oat milk and matcha layered in a cup"></canvas>
+      <div class="b-intro"><p class="eyebrow">how we do it</p><h2>a komi matcha <br>is <span class="scribble">simple.</span></h2></div>
+      <ol class="steps">
+        <li><b>the leaf</b><span>first flush yabukita, from shizuoka.</span></li>
+        <li><b>3g of matcha</b><span>so it tastes like matcha, not milk.</span></li>
+        <li><b>the whisk</b><span>by hand. every single cup.</span></li>
+        <li><b>syrup, then oat milk</b><span>our own syrups. oat milk only.</span></li>
+        <li><b>matcha on top!!</b><span>$6 to $8, tax in. here you go.</span></li>
+      </ol>
+      <i class="bar" aria-hidden="true"><i></i></i>
+    </div></div>
+  </section>
+
+  <section class="gal edge" id="menu" style="--bg:var(--paper)">
+    <div class="track"><div class="pin">
+      <p class="giant" aria-hidden="true">matcha matcha matcha</p>
+      <header><p class="eyebrow">this month's menu</p><h2>four matchas. <br>all <span class="scribble">iced.</span></h2></header>
+      <ul class="gtrack"></ul>
+    </div></div>
+  </section>
+
+  <section class="names edge" style="--bg:var(--matcha)">
+    <p class="eyebrow">no shop of our own</p>
+    <h2 class="rv"><span data-count></span> pop-ups so far, <br>in other people's spaces.</h2>
+    <div class="nrows" aria-hidden="true"><div class="nrow"><div class="trk" data-mq="-.8"></div></div><div class="nrow"><div class="trk" data-mq=".7"></div></div></div>
+    <p class="sr" data-hosts></p>
+    <p class="cta"><a class="note mag" href="#next">come find us!!</a></p>
+  </section>
+
+  <section class="host edge" id="host" style="--bg:var(--paper)">
+    <div class="host-head"><p class="eyebrow">see also: your space</p><h2 class="rv">got a space? <br><span class="scribble">host komi.</span></h2></div>
+    <ol class="how">
+      <li class="rv tilt"><b>1</b><span>you lend us a corner for a few hours. shops, markets, studios, clubs.</span></li>
+      <li class="rv tilt"><b>2</b><span>we bring the matcha, the bowls, the whisks, the oat milk.</span></li>
+      <li class="rv tilt"><b>3</b><span>we tell everyone, and your people get a cup.</span></li>
+    </ol>
+    <p class="host-act rv"><a class="btn dark mag" href="https://ig.me/m/komi_cafe" target="_blank" rel="noopener"><span>message us about hosting</span></a></p>
+  </section>
+
+  <section class="hours edge" id="next" style="--bg:var(--leaf)">
+    <div class="disc" aria-hidden="true"></div>
+    <img class="hours-cup" alt="" data-par="-.08">
+    <header><p class="eyebrow">the table is out</p><h2 class="rv">next pop-ups</h2></header>
+    <div class="rows"></div>
+    <p class="note sign rv">see you there :3</p>
+  </section>
+
+  <section class="visit edge" id="find" style="--bg:var(--deep)">
+    <div class="vcol">
+      <p class="eyebrow">this time it's at</p>
+      <h2 class="rv" data-next="placeH"></h2>
+      <address data-next="addr2"></address>
+      <p class="vlive"><span class="note">next!!</span> <span data-next="when"></span> · <span data-cd></span></p>
+      <p class="acts"><a class="btn mag" data-next="map" target="_blank" rel="noopener"><span>directions</span></a><a class="btn mag" data-next="cal" target="_blank" rel="noopener"><span>add to calendar</span></a><a class="btn mag" href="https://www.instagram.com/komi_cafe/" target="_blank" rel="noopener"><span>@komi_cafe</span></a><a class="btn mag" href="https://www.tiktok.com/@komi.cafe" target="_blank" rel="noopener"><span>tiktok</span></a></p>
+      <ul class="chips"><li><i data-doo="whisk"></i>hand-whisked</li><li><i data-doo="leaf"></i>oat milk only</li><li><i data-doo="cup"></i>$6 to $8, tax in</li><li><i data-doo="heart"></i>bring a cup, 10% off</li></ul>
+    </div>
+    <a class="vmap tilt rv" data-next="map" target="_blank" rel="noopener" data-cur="open"><svg viewBox="0 0 400 300" role="img" aria-label="a sketch map with a pin on the next pop-up. not to scale. opens directions"></svg><span>a sketch, not to scale. tap for the real map.</span><i class="vring" aria-hidden="true"><svg viewBox="0 0 200 200"><defs><path id="vrc" d="M100 100m-78 0a78 78 0 1 1 156 0a78 78 0 1 1-156 0"/></defs><text><textPath href="#vrc">komi is here ✱ come say hi ✱ komi is here ✱ come say hi ✱</textPath></text></svg><svg class="vring-in" viewBox="0 0 1190 730"><path data-face/></svg></i></a>
+  </section>
+</main>
+<footer class="end edge" style="--bg:var(--pink)">
+  <canvas class="gl end-gl" aria-hidden="true"></canvas>
+  <a class="end-link mag" href="https://www.instagram.com/komi_cafe/" target="_blank" rel="noopener"><small>dates change. the freshest news is on instagram</small><b>@komi_cafe ↗</b></a>
+  <p class="end-big" aria-label="see you there!!"><span data-chars>see you there!!</span></p>
+  <p class="end-small"><span>komi cafe · ottawa matcha pop-up</span><span class="note psst">psst, push the toppings around</span><span>prototype for the pitch. photos are from komi's posts; some words are stand-ins.</span></p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.158.0/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>window.__KOMI={"logo":{"bodyc":"M 857 21 C 844 26, 828 49, 817 79 C 816 81, 815 83, 815 84 C 814 85, 806 104, 806 105 C 806 105, 804 109, 802 113 C 800 117, 798 123, 796 125 C 795 128, 794 131, 794 132 C 794 133, 792 138, 786 152 C 780 165, 777 184, 780 189 C 787 199, 798 194, 799 181 C 800 176, 801 173, 806 159 C 812 143, 814 138, 815 137 C 815 136, 817 133, 818 130 C 821 121, 825 112, 827 107 C 829 105, 831 98, 834 93 C 842 72, 854 49, 858 48 C 861 47, 864 49, 864 53 C 864 54, 865 61, 866 67 C 866 73, 868 86, 869 96 C 870 106, 872 119, 873 125 C 874 139, 882 180, 887 204 C 889 214, 891 224, 892 227 C 892 230, 895 238, 897 246 C 899 253, 901 262, 902 267 C 904 272, 906 278, 907 281 C 908 283, 910 288, 911 290 C 916 305, 929 312, 938 306 C 945 300, 945 295, 937 289 C 931 285, 928 280, 926 273 C 925 270, 924 265, 923 263 C 920 255, 916 240, 914 229 C 913 224, 912 220, 911 219 C 911 218, 910 213, 909 207 C 907 201, 904 187, 902 176 C 900 166, 898 153, 897 148 C 896 143, 895 134, 894 128 C 893 122, 891 109, 890 100 C 882 30, 881 26, 869 21 C 864 19, 864 19, 857 21 M 364 125 C 363 127, 360 131, 359 134 C 357 138, 355 143, 354 146 C 346 162, 338 179, 338 181 C 338 181, 337 183, 336 185 C 334 189, 328 204, 326 210 C 325 212, 324 215, 324 216 C 323 216, 322 219, 321 222 C 320 225, 317 233, 313 239 C 310 245, 307 253, 306 255 C 305 257, 302 263, 299 268 C 273 310, 264 343, 276 349 C 284 352, 287 348, 289 335 C 293 317, 304 292, 326 258 C 332 249, 337 238, 340 231 C 342 227, 344 222, 346 218 C 347 214, 349 209, 350 206 C 351 203, 353 199, 353 198 C 359 185, 361 180, 364 173 C 369 162, 369 162, 372 162 C 373 162, 375 164, 379 171 C 405 218, 433 245, 446 239 C 459 232, 456 210, 441 211 C 438 212, 435 211, 433 211 C 427 209, 403 174, 388 144 C 377 124, 371 119, 364 125 M 710 170 C 688 171, 670 173, 649 175 C 638 177, 626 178, 623 178 C 619 179, 613 180, 610 180 C 603 181, 584 184, 568 186 C 561 186, 550 188, 544 188 C 503 193, 481 203, 482 218 C 482 228, 492 230, 502 222 C 511 214, 522 211, 560 207 C 568 206, 580 205, 624 199 C 633 198, 646 196, 654 195 C 722 188, 732 188, 738 198 C 751 216, 762 220, 766 208 C 767 204, 765 197, 762 196 C 761 195, 759 192, 757 188 C 747 171, 740 168, 710 170 M 1082 261 C 1078 265, 1073 269, 1071 271 C 1070 272, 1066 275, 1062 277 C 1055 282, 1054 283, 1034 297 C 1016 308, 1017 308, 1004 317 C 995 324, 990 328, 972 343 C 956 357, 953 366, 962 371 C 966 373, 968 372, 976 364 C 990 350, 1010 335, 1042 313 C 1081 287, 1084 285, 1094 275 C 1102 267, 1103 263, 1098 257 C 1094 252, 1091 253, 1082 261 M 782 299 C 780 300, 778 303, 776 306 C 773 313, 768 318, 763 318 C 721 325, 672 356, 660 383 C 653 398, 653 413, 660 420 C 664 424, 675 431, 678 431 C 679 431, 683 432, 687 434 C 691 435, 700 438, 707 440 C 713 443, 721 445, 725 447 C 759 459, 856 466, 876 457 C 897 448, 914 413, 910 390 C 904 361, 859 319, 819 305 C 793 296, 787 295, 782 299 M 523 306 L 517 309 465 309 C 406 309, 404 309, 390 316 C 362 328, 346 346, 331 383 C 308 437, 324 456, 390 459 C 397 459, 404 459, 406 459 C 414 461, 456 454, 482 447 C 486 445, 493 444, 497 443 C 501 442, 506 441, 508 440 C 510 440, 516 438, 521 437 C 579 430, 589 423, 589 394 C 590 381, 589 380, 580 350 C 574 331, 556 313, 537 304 C 530 301, 529 301, 523 306 M 487 331 C 486 332, 486 334, 486 338 C 487 341, 486 344, 484 353 C 481 364, 480 366, 473 381 C 467 395, 455 414, 445 424 C 434 436, 440 438, 465 429 C 468 428, 474 427, 478 426 C 482 425, 488 424, 492 423 C 496 421, 504 419, 509 419 C 514 418, 522 416, 526 416 C 529 415, 537 414, 542 413 C 567 410, 574 401, 568 380 C 566 376, 564 368, 562 362 C 558 350, 553 341, 546 335 C 540 329, 539 329, 535 333 C 529 337, 525 337, 519 333 C 514 329, 490 328, 487 331 M 821 332 C 819 333, 818 336, 817 349 C 817 354, 816 361, 815 364 C 814 368, 813 374, 813 376 C 812 383, 805 406, 803 409 C 803 410, 801 413, 800 415 C 799 419, 795 424, 789 429 C 781 438, 782 438, 823 439 C 864 440, 868 440, 874 433 C 887 419, 893 399, 888 389 C 880 374, 861 352, 845 342 C 840 339, 834 335, 831 333 C 826 330, 823 329, 821 332 M 398 334 C 381 342, 370 352, 361 369 C 360 371, 359 373, 358 374 C 354 380, 344 405, 344 408 C 344 409, 343 413, 342 415 C 340 424, 343 430, 352 432 C 354 432, 359 434, 361 434 C 368 437, 392 439, 394 437 C 395 435, 395 435, 391 431 C 379 417, 389 371, 410 341 C 418 330, 414 327, 398 334 M 1180 341 C 1166 345, 1153 349, 1130 357 C 1125 359, 1119 360, 1117 361 C 1115 361, 1110 362, 1106 364 C 1093 367, 1076 372, 1072 373 C 1069 373, 1064 374, 1060 376 C 1055 377, 1048 379, 1044 380 C 1029 384, 1027 384, 1015 388 C 1002 391, 999 392, 974 400 C 951 408, 949 409, 944 413 C 933 425, 944 434, 959 426 C 969 421, 1004 409, 1033 402 C 1038 400, 1047 398, 1054 396 C 1060 394, 1069 392, 1073 391 C 1077 390, 1084 388, 1088 387 C 1092 386, 1102 383, 1109 381 C 1126 377, 1134 375, 1159 367 C 1170 363, 1184 359, 1190 357 C 1204 353, 1208 348, 1203 341 C 1199 336, 1199 336, 1180 341 M 735 348 C 699 364, 676 386, 676 403 C 676 407, 682 411, 691 414 C 694 414, 700 416, 704 417 C 707 419, 713 420, 715 421 C 718 422, 720 423, 721 423 C 721 425, 728 424, 729 423 C 729 422, 730 418, 731 413 C 732 397, 739 370, 746 357 C 749 349, 750 346, 747 345 C 745 344, 745 344, 735 348 M 77 380 C 70 387, 75 393, 90 396 C 94 397, 101 399, 106 400 C 111 401, 117 402, 121 402 C 125 403, 131 404, 135 405 C 138 406, 145 407, 150 408 C 155 409, 162 410, 166 411 C 169 412, 176 413, 180 413 C 189 414, 205 417, 206 417 C 209 419, 242 421, 253 420 C 264 419, 268 413, 262 407 C 258 403, 258 403, 245 403 C 230 402, 211 400, 199 398 C 194 397, 187 396, 184 395 C 170 393, 116 383, 106 381 C 101 380, 94 379, 91 378 C 83 376, 80 377, 77 380 M 1070 427 C 1062 427, 1054 428, 1051 429 C 1048 429, 1039 431, 1031 432 C 1022 432, 1013 434, 1011 435 C 1008 435, 1003 436, 999 437 C 995 438, 988 439, 983 440 C 977 442, 970 443, 967 444 C 957 446, 953 454, 960 460 C 964 464, 967 464, 982 460 C 1000 455, 1015 452, 1048 448 C 1052 447, 1060 446, 1063 446 C 1077 444, 1112 445, 1123 447 C 1136 450, 1144 446, 1141 437 C 1138 428, 1113 425, 1070 427 M 239 443 C 192 445, 160 448, 142 450 C 118 453, 79 461, 70 464 C 66 466, 61 467, 59 468 C 25 479, 18 484, 27 493 C 30 497, 33 496, 63 486 C 73 482, 83 480, 100 475 C 126 469, 186 463, 241 461 C 263 460, 268 460, 270 458 C 277 454, 278 447, 271 444 C 267 442, 267 442, 239 443 M 582 466 C 580 466, 577 468, 576 469 C 575 471, 571 474, 568 476 C 555 485, 554 495, 566 501 C 574 505, 574 507, 564 518 C 554 530, 533 547, 524 552 C 523 553, 517 557, 513 560 C 508 564, 501 568, 498 570 C 485 578, 484 592, 496 595 C 502 596, 504 594, 511 588 C 515 585, 521 580, 525 578 C 533 572, 546 563, 552 558 C 559 553, 579 533, 586 525 C 596 513, 606 512, 626 524 C 633 528, 643 534, 648 536 C 652 539, 657 542, 658 543 C 659 543, 663 546, 668 548 C 673 550, 678 553, 680 554 C 691 560, 712 570, 714 570 C 714 570, 718 572, 721 574 C 737 581, 750 572, 739 561 C 737 558, 716 547, 714 547 C 712 547, 673 527, 665 523 C 632 503, 624 499, 618 497 C 610 494, 610 493, 614 486 C 620 476, 614 467, 602 467 C 600 467, 596 466, 594 466 C 589 464, 585 464, 582 466 M 254 489 C 244 494, 231 499, 226 501 C 221 503, 211 508, 205 511 C 198 514, 192 516, 192 516 C 191 516, 187 518, 183 520 C 146 537, 134 546, 137 554 C 140 561, 147 561, 155 556 C 161 552, 170 546, 176 544 C 181 541, 184 540, 202 532 C 208 529, 214 526, 216 526 C 227 520, 239 515, 245 513 C 280 500, 291 490, 282 483 C 278 480, 274 481, 254 489 M 950 533 C 947 535, 946 537, 944 540 C 944 543, 942 547, 940 550 C 939 552, 938 555, 938 556 C 938 557, 937 560, 935 562 C 934 565, 932 569, 931 570 C 928 582, 895 621, 879 633 C 859 646, 831 663, 819 667 C 799 675, 791 677, 782 678 C 776 679, 769 681, 767 681 C 764 682, 758 683, 754 684 C 749 685, 742 686, 738 687 C 734 688, 727 690, 721 691 C 716 691, 709 693, 706 693 C 685 698, 622 701, 596 698 C 582 697, 566 695, 560 693 C 556 692, 550 690, 546 689 C 536 687, 528 684, 517 679 C 512 677, 505 675, 502 673 C 498 672, 491 669, 487 667 C 475 661, 465 657, 451 652 C 401 636, 366 613, 356 589 C 355 587, 354 584, 353 583 C 352 582, 349 576, 347 570 C 345 563, 342 557, 340 555 C 339 553, 338 551, 338 550 C 338 548, 328 540, 325 540 C 315 540, 311 551, 318 559 C 320 561, 323 565, 323 568 C 335 600, 352 624, 371 637 C 390 649, 414 662, 429 667 C 432 668, 439 671, 445 673 C 450 674, 457 677, 460 678 C 463 679, 467 680, 469 681 C 474 684, 485 689, 489 691 C 491 691, 494 692, 495 693 C 495 694, 499 695, 503 696 C 507 698, 513 700, 517 701 C 521 703, 525 705, 527 705 C 528 706, 531 707, 533 707 C 535 708, 541 709, 546 711 C 551 712, 559 715, 564 715 C 569 716, 574 718, 577 718 C 587 721, 680 720, 691 717 C 693 716, 700 715, 706 715 C 712 714, 721 712, 726 711 C 730 710, 737 709, 742 708 C 746 707, 752 706, 756 705 C 759 704, 765 703, 770 702 C 805 697, 839 684, 869 664 C 874 660, 880 657, 883 655 C 887 653, 890 650, 895 645 C 898 641, 905 633, 911 628 C 927 612, 940 595, 948 578 C 960 554, 964 542, 963 538 C 960 531, 955 530, 950 533 M 1225 667 C 1212 669, 1190 676, 1179 682 C 1177 683, 1174 684, 1174 684 C 1172 684, 1142 698, 1140 699 C 1140 700, 1137 701, 1135 701 C 1132 702, 1126 705, 1120 708 C 1114 711, 1108 714, 1107 714 C 1106 715, 1101 717, 1097 720 C 1093 722, 1087 726, 1084 728 C 1080 730, 1072 735, 1065 739 C 1058 743, 1050 748, 1047 750 C 1029 760, 999 782, 987 792 C 981 798, 977 799, 975 797 C 972 792, 966 769, 965 757 C 964 741, 952 735, 945 747 C 943 751, 944 771, 946 777 C 948 780, 951 789, 956 806 C 957 811, 958 816, 959 817 C 959 818, 963 829, 967 841 C 971 853, 976 866, 977 869 C 978 871, 980 876, 981 880 C 984 889, 992 913, 997 926 C 999 932, 1002 939, 1003 942 C 1004 945, 1006 951, 1008 956 C 1014 973, 1018 990, 1018 999 C 1018 1006, 1018 1008, 1021 1013 C 1023 1016, 1024 1020, 1024 1022 C 1024 1024, 1025 1030, 1026 1036 C 1027 1042, 1028 1050, 1028 1055 C 1029 1060, 1030 1068, 1031 1073 C 1031 1077, 1033 1086, 1034 1092 C 1034 1098, 1036 1106, 1036 1111 C 1037 1115, 1038 1121, 1039 1125 C 1040 1128, 1041 1135, 1042 1141 C 1045 1153, 1044 1155, 1038 1159 C 1027 1166, 1029 1176, 1041 1179 C 1048 1181, 1048 1182, 1050 1198 C 1051 1205, 1052 1216, 1052 1221 C 1053 1236, 1053 1240, 1051 1243 L 1049 1245 1032 1243 C 1003 1239, 1002 1239, 998 1227 C 990 1203, 977 1193, 960 1200 C 952 1203, 948 1217, 952 1228 C 954 1234, 953 1235, 949 1237 C 940 1240, 937 1244, 937 1250 C 938 1255, 941 1259, 946 1259 C 949 1260, 951 1262, 958 1268 C 976 1286, 988 1288, 999 1275 C 1001 1273, 1002 1271, 1002 1269 C 1002 1260, 1004 1260, 1025 1263 C 1038 1265, 1046 1266, 1055 1266 L 1068 1267 1071 1264 C 1073 1262, 1075 1260, 1075 1259 C 1076 1257, 1074 1226, 1073 1221 C 1072 1219, 1071 1208, 1070 1195 C 1068 1166, 1069 1166, 1085 1163 C 1089 1162, 1093 1161, 1095 1161 C 1097 1160, 1102 1159, 1106 1158 C 1110 1157, 1117 1156, 1121 1155 C 1124 1154, 1131 1152, 1136 1151 C 1141 1151, 1147 1149, 1150 1148 C 1153 1147, 1160 1145, 1166 1143 C 1180 1139, 1183 1138, 1193 1134 C 1197 1132, 1203 1130, 1206 1129 C 1209 1128, 1212 1126, 1214 1125 C 1215 1125, 1220 1123, 1225 1121 C 1230 1119, 1237 1116, 1241 1114 C 1245 1113, 1250 1111, 1252 1110 C 1255 1109, 1267 1104, 1280 1098 C 1305 1085, 1309 1083, 1339 1076 C 1350 1073, 1361 1070, 1365 1069 C 1368 1068, 1376 1065, 1384 1064 C 1432 1051, 1459 1038, 1483 1015 C 1490 1008, 1497 1002, 1499 1001 C 1501 999, 1504 997, 1506 996 C 1509 994, 1513 992, 1515 991 C 1518 989, 1520 988, 1521 987 C 1522 987, 1527 984, 1532 981 C 1558 968, 1574 951, 1588 923 C 1596 908, 1596 905, 1596 879 C 1594 837, 1588 827, 1561 828 C 1541 828, 1525 841, 1509 868 C 1471 934, 1440 955, 1333 983 C 1328 985, 1323 986, 1321 987 C 1320 988, 1317 989, 1315 989 C 1311 990, 1302 993, 1284 999 C 1278 1000, 1267 1004, 1260 1006 C 1252 1008, 1245 1011, 1245 1011 C 1244 1011, 1241 1013, 1238 1014 C 1234 1014, 1230 1016, 1229 1017 C 1227 1018, 1222 1020, 1219 1022 C 1215 1023, 1209 1025, 1207 1027 C 1200 1030, 1192 1033, 1153 1046 C 1122 1057, 1105 1064, 1096 1069 C 1093 1071, 1089 1073, 1087 1074 C 1084 1075, 1077 1083, 1076 1087 C 1073 1105, 1106 1112, 1112 1094 C 1116 1082, 1121 1079, 1151 1069 C 1183 1058, 1199 1052, 1222 1043 C 1241 1034, 1245 1033, 1252 1030 C 1255 1029, 1262 1027, 1266 1026 C 1270 1025, 1275 1023, 1276 1022 C 1278 1022, 1281 1021, 1284 1020 C 1289 1019, 1301 1015, 1315 1011 C 1319 1009, 1326 1008, 1329 1007 C 1332 1006, 1335 1006, 1335 1005 C 1336 1005, 1341 1003, 1346 1002 C 1356 999, 1362 997, 1372 994 C 1375 993, 1380 991, 1383 990 C 1387 990, 1391 988, 1392 988 C 1396 986, 1407 982, 1416 978 C 1420 977, 1424 976, 1424 975 C 1425 975, 1427 974, 1429 973 C 1466 959, 1495 932, 1523 885 C 1531 871, 1532 870, 1540 861 C 1551 849, 1561 845, 1569 850 C 1574 853, 1574 855, 1575 876 C 1576 901, 1575 905, 1566 921 C 1552 945, 1544 952, 1512 968 C 1495 977, 1480 988, 1465 1003 C 1455 1013, 1439 1023, 1424 1029 C 1421 1030, 1415 1032, 1411 1034 C 1406 1035, 1396 1038, 1389 1041 C 1375 1044, 1372 1045, 1352 1051 C 1346 1053, 1332 1057, 1322 1059 C 1301 1064, 1294 1067, 1273 1078 C 1255 1086, 1248 1089, 1232 1096 C 1225 1098, 1219 1101, 1219 1101 C 1218 1101, 1214 1103, 1211 1104 C 1207 1106, 1200 1108, 1195 1110 C 1190 1113, 1184 1115, 1181 1116 C 1177 1117, 1172 1119, 1170 1120 C 1162 1123, 1149 1127, 1141 1128 C 1138 1129, 1133 1130, 1131 1131 C 1130 1132, 1123 1133, 1117 1134 C 1111 1135, 1105 1136, 1104 1137 C 1103 1138, 1098 1139, 1093 1140 C 1088 1140, 1081 1142, 1079 1143 C 1069 1147, 1063 1145, 1063 1138 C 1063 1137, 1062 1133, 1061 1130 C 1061 1128, 1059 1120, 1058 1113 C 1057 1105, 1055 1097, 1055 1094 C 1054 1090, 1053 1082, 1052 1075 C 1051 1068, 1050 1060, 1049 1056 C 1049 1052, 1048 1045, 1047 1039 C 1046 1032, 1045 1024, 1044 1020 C 1043 1014, 1043 1012, 1044 1009 C 1045 1006, 1046 1003, 1047 1000 C 1048 995, 1077 967, 1090 958 C 1092 956, 1097 953, 1101 950 C 1105 947, 1112 942, 1117 940 C 1121 937, 1125 934, 1127 933 C 1128 932, 1133 928, 1139 925 C 1184 898, 1226 856, 1226 838 C 1226 836, 1228 832, 1234 824 C 1247 804, 1249 798, 1249 788 C 1248 779, 1246 774, 1238 770 C 1231 767, 1231 766, 1235 758 C 1242 746, 1240 737, 1231 733 C 1229 732, 1227 730, 1226 730 C 1223 728, 1227 717, 1235 702 C 1249 679, 1244 664, 1225 667 M 435 686 C 430 689, 429 693, 431 703 C 434 717, 433 944, 430 948 C 428 949, 426 950, 395 950 C 356 950, 356 950, 352 942 C 349 936, 346 934, 341 934 C 337 934, 336 932, 336 910 C 336 899, 336 887, 335 883 C 332 862, 333 853, 340 853 C 350 853, 357 847, 356 841 C 355 835, 356 834, 365 834 C 373 834, 396 837, 399 838 C 415 844, 426 828, 413 820 C 405 815, 358 812, 345 815 C 329 819, 329 819, 326 800 C 321 771, 312 758, 302 764 C 296 767, 295 773, 300 781 C 303 788, 308 813, 311 843 C 312 849, 313 857, 313 862 C 314 867, 315 896, 315 928 C 316 992, 316 990, 322 994 C 327 997, 330 997, 334 993 L 338 990 338 979 L 338 968 340 967 C 342 967, 344 968, 346 968 C 350 970, 365 971, 400 971 C 435 971, 433 971, 433 982 C 433 990, 435 1027, 438 1072 C 441 1112, 440 1132, 436 1152 C 435 1159, 433 1170, 431 1177 C 429 1186, 429 1194, 428 1213 C 428 1226, 427 1245, 426 1254 C 424 1282, 424 1305, 426 1309 C 434 1326, 457 1319, 475 1295 C 485 1283, 486 1281, 488 1278 C 491 1272, 493 1272, 495 1278 C 501 1292, 517 1292, 532 1277 C 544 1265, 553 1262, 560 1269 C 575 1281, 577 1283, 583 1285 C 604 1292, 612 1275, 593 1266 C 589 1264, 583 1260, 578 1256 C 564 1245, 562 1243, 553 1244 C 543 1244, 532 1248, 525 1255 C 521 1259, 519 1260, 517 1260 L 515 1260 515 1249 C 515 1232, 528 1211, 542 1206 C 548 1203, 551 1200, 558 1189 C 569 1171, 570 1164, 565 1158 C 557 1150, 551 1154, 527 1186 C 519 1195, 517 1193, 519 1179 C 521 1168, 523 1166, 529 1165 C 539 1164, 541 1157, 535 1144 C 532 1140, 530 1135, 530 1134 C 530 1130, 527 1125, 523 1124 C 514 1119, 507 1126, 505 1142 C 505 1145, 504 1150, 503 1152 C 503 1153, 501 1160, 500 1167 C 500 1173, 498 1182, 497 1186 C 497 1189, 496 1199, 495 1207 C 494 1223, 493 1226, 481 1249 C 467 1273, 454 1291, 448 1291 C 446 1291, 443 1287, 445 1285 C 445 1285, 446 1265, 447 1242 C 449 1191, 451 1174, 458 1153 C 461 1140, 460 1084, 454 1000 C 453 988, 453 944, 452 846 C 452 754, 452 706, 451 702 C 449 689, 442 683, 435 686 M 1206 694 C 1203 695, 1200 696, 1199 696 C 1198 696, 1186 701, 1179 704 C 1176 706, 1163 712, 1150 718 C 1123 730, 1100 741, 1088 749 C 1084 752, 1080 754, 1079 754 C 1079 754, 1075 756, 1070 759 C 1065 762, 1058 767, 1055 769 C 1048 773, 1025 789, 1015 796 C 1013 798, 1008 802, 1003 806 C 995 814, 992 815, 987 816 C 981 818, 982 823, 1003 882 C 1006 891, 1011 904, 1013 911 C 1016 918, 1020 929, 1023 937 C 1025 944, 1029 955, 1031 961 C 1037 978, 1036 978, 1054 961 C 1072 944, 1088 933, 1116 915 C 1164 886, 1200 854, 1204 837 C 1205 829, 1209 823, 1215 814 C 1233 788, 1230 784, 1201 797 C 1189 803, 1182 801, 1179 794 C 1177 789, 1179 786, 1194 772 C 1211 758, 1211 755, 1203 753 C 1189 751, 1187 744, 1197 729 C 1200 725, 1204 717, 1206 713 C 1209 708, 1211 703, 1212 702 C 1218 694, 1214 689, 1206 694 M 175 725 C 156 728, 142 738, 142 748 C 142 752, 139 754, 135 754 C 127 754, 124 760, 126 770 C 127 777, 128 787, 130 806 C 131 812, 132 822, 134 828 C 135 835, 136 840, 136 842 C 135 845, 136 847, 137 851 C 139 855, 139 859, 140 873 C 140 883, 141 897, 142 905 C 142 912, 143 929, 144 941 C 145 953, 146 965, 146 967 C 146 969, 147 974, 148 979 C 152 1013, 153 1016, 158 1021 C 170 1031, 182 1017, 174 1004 C 172 1000, 171 998, 171 991 C 170 982, 168 967, 166 958 C 166 956, 165 946, 165 937 C 164 927, 163 913, 163 905 C 162 888, 162 886, 170 886 C 177 886, 178 889, 173 895 C 166 904, 170 911, 184 913 C 201 915, 200 933, 182 941 C 172 945, 169 950, 173 955 C 183 967, 201 960, 214 940 C 221 928, 219 912, 208 900 C 204 895, 203 893, 205 886 C 207 878, 202 868, 193 865 C 188 862, 187 862, 190 851 C 196 823, 187 811, 168 820 C 155 826, 153 824, 151 807 C 151 800, 150 791, 149 785 C 146 763, 147 761, 156 766 C 166 772, 197 774, 225 771 C 230 770, 245 770, 258 770 C 283 770, 286 769, 290 765 C 294 759, 288 750, 279 749 C 271 748, 271 748, 271 741 C 271 733, 267 728, 260 725 C 256 724, 184 724, 175 725 M 179 747 C 174 751, 188 752, 218 750 C 232 749, 235 748, 234 746 C 232 744, 180 745, 179 747 M 161 849 C 158 852, 158 855, 161 856 C 164 858, 171 851, 170 848 C 169 845, 164 845, 161 849 M 329 1003 C 328 1003, 324 1004, 322 1004 C 319 1004, 314 1005, 310 1006 C 306 1007, 298 1009, 294 1010 C 289 1011, 281 1013, 277 1014 C 269 1016, 245 1018, 221 1018 C 200 1019, 202 1039, 224 1039 C 226 1039, 239 1039, 251 1038 C 275 1037, 273 1037, 308 1028 C 313 1027, 322 1026, 327 1025 C 337 1024, 343 1021, 344 1015 C 347 1005, 340 1000, 329 1003 M 650 1227 C 640 1237, 648 1257, 660 1253 C 662 1252, 669 1252, 680 1253 C 702 1255, 756 1254, 773 1251 C 785 1250, 813 1250, 825 1252 C 840 1254, 848 1235, 833 1231 C 828 1230, 790 1230, 769 1231 C 717 1235, 674 1233, 666 1228 C 658 1223, 654 1223, 650 1227","komi":"M 40 31 C 38 33, 37 35, 37 36 C 37 37, 37 53, 37 71 C 36 88, 36 116, 35 132 C 34 148, 34 165, 34 169 C 33 172, 33 179, 33 184 C 31 197, 35 205, 41 205 C 46 205, 47 203, 47 180 C 48 150, 51 140, 59 136 C 69 131, 78 135, 83 147 C 85 150, 88 155, 89 158 C 91 160, 94 166, 97 170 C 99 173, 102 179, 103 181 C 105 183, 106 186, 106 187 C 106 188, 107 190, 108 192 C 112 199, 115 206, 116 211 C 120 223, 129 219, 129 205 C 129 197, 128 194, 118 179 C 116 175, 113 170, 112 167 C 110 163, 109 160, 102 149 C 90 127, 92 122, 115 120 C 126 120, 129 118, 132 113 C 141 98, 121 97, 83 112 C 80 113, 75 114, 73 114 C 72 114, 67 115, 63 116 C 56 117, 53 117, 51 113 C 50 111, 51 59, 52 53 C 56 35, 49 22, 40 31 M 535 37 C 527 45, 527 53, 534 57 C 544 62, 556 44, 547 35 C 543 31, 541 31, 535 37 M 345 83 C 342 87, 342 85, 338 130 C 337 136, 337 150, 336 161 C 336 172, 336 185, 336 189 C 336 198, 337 202, 342 204 C 352 208, 356 193, 352 171 C 349 154, 349 148, 354 139 C 356 135, 358 129, 359 127 C 362 117, 379 110, 385 117 C 391 123, 392 129, 393 150 C 393 181, 395 193, 402 193 C 408 193, 410 187, 410 166 L 410 148 413 142 C 417 133, 431 120, 435 120 C 449 120, 456 137, 454 172 C 454 193, 454 197, 460 197 C 464 197, 465 196, 467 191 L 471 185 470 162 C 470 128, 467 119, 453 107 C 443 98, 430 99, 418 109 C 408 117, 407 116, 395 104 C 384 93, 385 93, 374 97 C 360 102, 356 101, 354 90 C 353 82, 349 79, 345 83 M 543 94 C 535 103, 532 123, 534 156 C 536 173, 536 178, 535 183 C 534 191, 535 196, 539 197 C 543 198, 544 197, 547 191 L 550 186 549 175 C 548 165, 549 154, 552 145 C 552 144, 552 137, 551 130 C 551 122, 551 113, 551 107 C 553 95, 548 87, 543 94 M 215 95 C 174 110, 164 169, 201 187 C 218 196, 233 198, 244 193 C 268 181, 283 153, 275 136 C 261 106, 234 88, 215 95 M 213 117 C 182 133, 186 166, 219 175 C 232 178, 249 173, 258 163 C 277 141, 239 103, 213 117","cafe":"M 363 20 C 345 24, 331 47, 328 79 C 328 83, 327 90, 326 93 C 326 97, 325 103, 325 106 C 325 116, 324 116, 306 117 C 290 117, 287 117, 286 121 C 285 127, 296 134, 308 135 C 316 135, 320 137, 321 141 C 322 144, 321 181, 319 191 C 316 206, 324 214, 332 205 L 334 203 334 176 C 334 139, 333 140, 354 139 L 367 139 373 134 C 383 127, 381 121, 368 120 C 343 117, 339 113, 341 93 C 344 66, 349 50, 359 39 C 366 32, 369 32, 379 42 C 386 49, 391 50, 394 46 C 402 34, 380 16, 363 20 M 469 81 C 446 91, 436 104, 434 126 C 433 134, 433 142, 432 145 C 430 155, 433 161, 445 176 C 454 187, 455 188, 468 194 C 483 202, 493 202, 497 193 C 500 187, 494 180, 485 179 C 468 176, 445 157, 445 147 C 445 140, 456 135, 465 136 C 467 137, 473 137, 478 138 C 482 139, 489 139, 493 140 C 513 143, 519 138, 518 118 C 518 85, 497 70, 469 81 M 69 85 C 50 88, 35 111, 31 141 C 29 162, 43 182, 61 183 C 64 184, 70 185, 75 186 C 85 188, 88 187, 99 181 C 106 178, 108 175, 106 171 C 104 167, 100 166, 81 167 C 62 168, 60 168, 55 163 C 44 153, 43 138, 54 118 C 63 98, 83 93, 98 106 C 105 113, 109 113, 110 106 C 115 93, 92 81, 69 85 M 219 90 C 214 93, 212 94, 204 91 C 188 87, 174 98, 162 124 C 155 140, 154 151, 161 161 C 178 185, 179 185, 213 179 C 228 177, 229 177, 235 181 C 244 189, 248 186, 248 172 C 248 168, 247 163, 247 160 C 246 158, 245 154, 245 152 C 245 150, 244 142, 242 134 C 240 127, 238 116, 237 111 C 234 92, 228 84, 219 90 M 478 96 C 476 96, 472 98, 469 99 C 459 103, 454 110, 457 116 C 461 124, 498 123, 503 115 C 511 104, 492 89, 478 96 M 186 116 C 163 129, 164 152, 187 163 C 200 169, 220 161, 224 148 C 232 127, 205 104, 186 116","face":"M 818 42 C 805 48, 793 67, 777 106 C 776 108, 774 114, 772 119 C 757 153, 751 169, 748 179 C 744 195, 745 201, 752 203 C 759 206, 763 201, 766 187 C 768 177, 773 166, 788 130 C 791 122, 796 112, 797 108 C 801 99, 811 78, 815 73 C 822 63, 825 65, 827 80 C 833 135, 835 149, 837 159 C 838 165, 840 173, 840 178 C 842 186, 843 192, 850 227 C 864 290, 875 313, 891 311 C 901 309, 903 301, 894 293 L 887 286 882 269 C 879 259, 876 250, 875 248 C 875 245, 874 239, 872 235 C 863 199, 852 139, 849 106 C 849 102, 848 92, 847 85 C 846 77, 845 68, 844 64 C 843 46, 831 36, 818 42 M 358 138 C 355 140, 348 153, 336 183 C 334 186, 332 192, 330 196 C 328 200, 326 206, 324 210 C 319 224, 311 242, 309 245 C 308 247, 305 253, 303 257 C 300 265, 293 278, 290 281 C 283 290, 270 323, 269 335 L 269 344 272 347 C 278 353, 284 349, 286 336 C 289 322, 296 304, 307 287 C 309 283, 313 277, 314 274 C 316 271, 319 266, 322 261 C 328 253, 332 244, 338 228 C 362 168, 362 168, 373 187 C 377 194, 382 201, 383 203 C 384 205, 387 209, 389 212 C 413 245, 432 256, 439 239 C 444 228, 439 220, 428 220 C 425 220, 421 220, 420 219 C 415 216, 389 178, 378 157 C 370 140, 364 135, 358 138 M 670 181 C 665 182, 655 183, 646 184 C 637 185, 624 186, 617 187 C 610 188, 599 189, 594 190 C 564 193, 503 202, 495 204 C 475 209, 461 224, 470 232 C 475 237, 478 236, 487 228 C 494 222, 504 221, 551 215 C 560 214, 571 212, 576 212 C 581 211, 589 210, 594 209 C 599 208, 611 207, 620 206 C 681 199, 703 199, 708 207 C 717 223, 728 228, 734 218 C 736 214, 735 211, 731 206 C 729 203, 726 199, 725 197 C 717 182, 699 177, 670 181 M 1032 267 C 1023 275, 1009 285, 986 300 C 956 320, 923 346, 916 355 C 907 367, 919 376, 930 365 C 947 348, 967 333, 999 312 C 1044 282, 1054 272, 1046 264 C 1042 260, 1039 260, 1032 267 M 753 300 C 750 301, 747 304, 742 311 C 737 319, 736 320, 725 322 C 679 330, 630 370, 630 401 C 629 412, 638 424, 645 424 C 646 424, 649 425, 652 426 C 655 428, 663 430, 670 433 C 676 435, 688 438, 695 441 C 724 450, 765 455, 812 454 C 843 453, 854 446, 865 417 C 877 389, 863 360, 824 330 C 803 315, 761 297, 753 300 M 504 309 L 499 312 448 312 L 398 312 388 315 C 358 325, 339 346, 323 388 C 306 433, 319 448, 379 452 C 408 454, 423 452, 465 441 C 486 436, 514 430, 521 430 C 558 430, 576 405, 566 372 C 564 367, 561 358, 560 353 C 554 335, 547 325, 532 315 C 518 305, 513 304, 504 309 M 475 332 C 472 333, 471 335, 471 341 C 471 359, 453 398, 434 419 C 427 427, 427 427, 429 429 C 431 431, 430 431, 453 424 C 472 419, 495 414, 516 411 C 550 406, 554 401, 546 375 C 544 368, 541 360, 541 357 C 536 339, 524 330, 514 336 L 509 338 503 335 C 496 332, 480 330, 475 332 M 784 335 C 784 336, 783 339, 783 341 C 783 351, 774 393, 769 405 C 765 413, 763 417, 758 423 C 753 428, 753 431, 756 432 C 762 434, 819 436, 827 434 C 838 431, 853 405, 850 393 C 846 371, 790 322, 784 335 M 384 338 C 364 348, 349 369, 339 401 C 332 423, 335 427, 359 431 C 382 434, 385 433, 380 424 C 371 410, 382 363, 400 342 C 408 332, 400 330, 384 338 M 1117 344 C 1108 347, 1096 350, 1090 352 C 1079 356, 1063 361, 1052 364 C 1049 364, 1043 366, 1039 367 C 1034 369, 1023 371, 1015 373 C 1006 376, 995 378, 991 380 C 986 381, 976 384, 969 386 C 955 389, 940 394, 932 397 C 929 398, 924 400, 921 401 C 911 403, 902 408, 900 411 C 894 421, 903 428, 913 422 C 919 418, 968 402, 983 399 C 985 399, 990 398, 994 397 C 1002 394, 1010 392, 1038 385 C 1046 383, 1057 380, 1062 378 C 1066 377, 1077 374, 1086 372 C 1094 369, 1106 365, 1112 364 C 1117 362, 1125 359, 1129 358 C 1143 354, 1146 352, 1146 346 C 1146 338, 1139 337, 1117 344 M 710 346 C 689 353, 659 375, 652 389 C 646 403, 648 405, 676 414 C 698 421, 701 421, 701 409 C 701 398, 708 371, 714 358 C 719 349, 719 343, 715 345 C 715 345, 713 346, 710 346 M 88 378 C 82 382, 86 391, 94 393 C 108 397, 118 398, 158 405 C 164 406, 172 408, 176 408 C 179 409, 189 411, 197 412 C 204 413, 214 415, 218 415 C 245 419, 262 416, 262 408 C 261 402, 258 400, 239 400 C 230 399, 218 398, 212 397 C 206 396, 199 395, 196 395 C 193 394, 186 393, 182 392 C 177 391, 168 389, 162 388 C 146 386, 120 381, 108 378 C 95 375, 91 375, 88 378 M 1024 423 C 1024 423, 1017 424, 1008 424 C 1000 425, 989 426, 985 427 C 980 427, 971 429, 966 430 C 960 430, 952 432, 947 433 C 942 434, 934 436, 928 437 C 916 440, 913 442, 913 448 C 913 455, 921 458, 933 454 C 943 451, 956 448, 967 447 C 972 446, 979 445, 982 444 C 1002 440, 1045 438, 1064 441 C 1080 443, 1083 442, 1085 437 C 1090 428, 1073 422, 1040 422 C 1031 422, 1024 422, 1024 423 M 241 438 C 240 438, 229 438, 217 439 C 179 441, 154 443, 141 445 C 134 446, 127 447, 125 448 C 105 450, 77 458, 49 469 C 36 473, 33 481, 41 485 L 45 487 55 484 C 86 474, 93 472, 105 469 C 112 468, 121 466, 126 465 C 131 464, 136 463, 138 463 C 144 461, 196 457, 235 455 C 265 454, 269 453, 272 449 C 275 446, 275 443, 271 440 L 268 437 256 437 C 249 437, 242 437, 241 438 M 561 458 C 560 459, 556 461, 554 463 C 552 465, 548 468, 546 470 C 535 479, 535 487, 546 492 C 555 496, 554 499, 536 517 C 526 526, 513 537, 500 545 C 472 564, 468 569, 476 577 C 481 582, 487 581, 496 573 C 498 571, 505 565, 511 562 C 532 547, 547 534, 561 519 C 575 502, 581 502, 609 518 C 635 533, 661 547, 678 554 C 680 555, 686 558, 691 560 C 704 566, 712 564, 712 555 C 712 549, 709 547, 677 532 C 659 524, 646 517, 631 508 C 615 499, 598 489, 593 488 C 586 486, 586 484, 592 477 C 597 470, 592 462, 581 460 C 578 460, 574 459, 572 458 C 567 457, 565 457, 561 458 M 268 475 C 266 476, 260 479, 254 481 C 249 483, 240 487, 235 489 C 230 491, 221 495, 216 497 C 156 522, 136 536, 145 545 C 149 549, 151 549, 159 544 C 182 531, 180 532, 217 515 C 230 510, 234 508, 250 502 C 281 489, 287 483, 280 476 C 277 472, 273 472, 268 475 M 908 522 C 905 523, 902 528, 898 538 C 874 596, 814 646, 754 658 C 726 664, 713 666, 705 668 C 700 669, 693 671, 689 671 C 685 672, 677 673, 673 674 C 648 679, 580 681, 557 676 C 528 671, 504 663, 468 646 C 460 643, 448 638, 441 636 C 406 625, 377 609, 363 594 C 353 583, 349 578, 337 550 C 330 532, 320 525, 312 533 C 309 537, 309 540, 313 546 C 315 548, 318 554, 320 558 C 330 582, 336 593, 345 604 C 361 622, 393 641, 432 654 C 439 656, 449 660, 454 662 C 489 678, 523 690, 546 694 C 582 701, 653 699, 694 690 C 708 687, 732 682, 739 681 C 774 675, 801 665, 831 645 C 836 642, 842 638, 845 636 C 848 634, 852 631, 853 630 C 854 628, 862 620, 869 612 C 893 588, 902 574, 915 541 C 920 530, 920 528, 916 524 C 913 521, 912 521, 908 522"},"POPUPS":[{"id":"oyf-aug","host":"oyf rideau","start":"2026-08-08","place":"OYF Rideau","addr":"165 Chapel St","note":"the very first one","story":"we announced it on a pink paper flyer taped to a pole, with tear-off tabs for 10% off."},{"id":"kind","host":"kind market","start":"2026-09-26","place":"Springhurst Park","addr":"170 Lees Ave"},{"id":"oyf-sep","host":"oyf rideau","start":"2026-09-27","place":"OYF Rideau","addr":"165 Chapel St","note":"oyf's 20th anniversary"},{"id":"oyf-oct","host":"oyf rideau","start":"2026-10-24","place":"OYF Rideau","addr":"165 Chapel St","note":"sold out of half the flavours"},{"id":"nrml","host":"nrml fall market","start":"2026-11-14","place":"NRML","addr":"184 Rideau St"},{"id":"axia","host":"axia station","start":"2026-11-20","place":"Axia Station","addr":"147 Rideau St"},{"id":"y2k","host":"y2k market","start":"2026-11-21","place":"Y2K Market","addr":"70B Beech St"},{"id":"vsa","host":"komi x vsa","what":"study sesh","start":"2026-11-27T17:30:00-05:00","end":"2026-11-27T20:00:00-05:00","place":"DMS 1140","addr":"55 Laurier Ave E","q":"Desmarais Building, 55 Laurier Ave E, Ottawa"},{"id":"smiles","host":"komi x saving smiles","what":"for the ottawa mission","start":"2026-12-01T10:00:00-05:00","end":"2026-12-01T16:00:00-05:00","place":"UCU basement","addr":"85 University Private","q":"University Centre, 85 University Private, Ottawa"}],"MENU":[{"id":"og","name":"the OG","note":"original iced matcha sweetened with vanilla syrup","syrup":"#ead9a8"},{"id":"berry","name":"strawberry lychee","note":"our bestseller, with strawberry lychee puree","syrup":"#d2445a","tag":"bestseller"},{"id":"earl","name":"earl grey","note":"for our tea lovers, made with steeped earl grey leaves","syrup":"#8f86b5"},{"id":"banana","name":"cinnamon banana","note":"our fall drink, baked banana syrup with cinnamon on top","syrup":"#e3b53c","tag":"fall"}]};</script>
+<script>// komi 3d: the pieces of a komi matcha, modelled in code (three.js) so they can be lit, spun and taken apart by the scroll.
+// Nothing here is a downloaded asset. The cat on the cup is Komi's traced logo, drawn onto a texture.
+window.K3 = (() => {
+  const T = THREE, C = h => new T.Color(h);
+  const COL = { milk: 0xf7efdc, matcha: 0x6c9c2b, foam: 0x97bf4c, dark: 0x46741f, bamboo: 0xe2c58e, cream: 0xf4efe1, glaze: 0x7b5a3a, ink: 0x1b1a17 };
+  const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+
+  // a soft studio: a grey room with a few bright panels, baked into an environment map for reflections
+  function env(renderer) {
+    const s = new T.Scene(), room = new T.Mesh(new T.BoxGeometry(20, 12, 20), new T.MeshBasicMaterial({ color: 0x5d5c55, side: T.BackSide })); s.add(room);
+    const panel = (w, h, x, y, z, i, col = 0xffffff) => { const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: C(col).multiplyScalar(i), side: T.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); s.add(m); };
+    panel(9, 6, -6, 4.5, 5, 5); panel(7, 5, 7, 3, 3, 2.6, 0xfff3dc); panel(8, 3, 0, 5.8, -2, 3.2); panel(6, 6, 2, -1, -8, 1.2, 0xdfeecb); panel(12, 12, 0, -5.9, 0, .5, 0xfff6e6);
+    const pm = new T.PMREMGenerator(renderer), tex = pm.fromScene(s, .035).texture; pm.dispose(); return tex;
+  }
+
+  // ---- ink: a dark hand line around things, so the 3D sits with Komi's doodles
+  const INK = new T.MeshBasicMaterial({ color: COL.ink });
+  let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  // a wobbly tube along points (a pen line in 3D)
+  function inkLine(pts, w = .016, j = .01) {
+    const v = pts.map((p, i) => new T.Vector3(p[0] + (i && i < pts.length - 1 ? (rnd() - .5) * j : 0), p[1] + (rnd() - .5) * j * .5, p[2] + (rnd() - .5) * j));
+    return new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(v, pts.closed), Math.max(12, pts.length * 4), w, 5, !!pts.closed), INK);
+  }
+  const ring = (r, y, n = 28) => { const p = []; for (let i = 0; i < n; i++) { const a = i / n * 6.283; p.push([Math.sin(a) * r, y, Math.cos(a) * r]); } p.closed = true; return p; };
+  // outline for solid things: the back faces pushed out a little, with a wavering width like a brush
+  function hull(mesh, w = .022) {
+    const m = new T.MeshBasicMaterial({ color: COL.ink, side: T.BackSide });
+    m.onBeforeCompile = sh => { sh.vertexShader = sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
+      float kw = ${w.toFixed(4)} * (0.65 + 0.55 * sin(position.y * 9.0 + position.x * 7.0) * sin(position.z * 8.0 + position.y * 3.0));
+      transformed += normalize(normal) * kw;`); };
+    const o = new T.Mesh(mesh.geometry, m); o.renderOrder = -1; mesh.add(o); return mesh;
+  }
+
+  // ---- the real komi cup (from their posts): a short, wide 12oz clear cup with a rolled rim, filled to the top,
+  // syrup at the bottom, oat milk, then whisked matcha clouding down into it, and a cream label with the cat and "komi cafe"
+  const H = 1.8, RB = .63, RT = .9, cupR = y => RB + (RT - RB) * (y / H);
+  function labelTexture(L) {
+    const c = document.createElement('canvas'); c.width = 900; c.height = 900; const x = c.getContext('2d');
+    const rr = (X, Y, W, Hh, r) => { x.beginPath(); x.moveTo(X + r, Y); x.arcTo(X + W, Y, X + W, Y + Hh, r); x.arcTo(X + W, Y + Hh, X, Y + Hh, r); x.arcTo(X, Y + Hh, X, Y, r); x.arcTo(X, Y, X + W, Y, r); x.closePath(); };
+    rr(10, 10, 880, 880, 120); x.fillStyle = '#f2eedd'; x.fill();
+    // a little paper tooth
+    let s = 5; const R = () => (s = (s * 16807) % 2147483647) / 2147483647;
+    for (let i = 0; i < 2600; i++) { x.fillStyle = `rgba(120,110,80,${R() * .05})`; x.fillRect(10 + R() * 880, 10 + R() * 880, 2, 2); }
+    x.fillStyle = '#26241f';
+    x.save(); x.translate(450 - 1630 * .43 / 2 + 10, 40); x.scale(.43, .43); x.fill(new Path2D(L.bodyc.match(/M[^M]*/g).slice(0, 24).join(' ')), 'evenodd'); x.restore();
+    const sc = .64, tw = (590 + 70 + 550) * sc; x.save(); x.translate(450 - tw / 2, 650); x.scale(sc, sc); x.fill(new Path2D(L.komi), 'evenodd'); x.translate(660, 4); x.fill(new Path2D(L.cafe), 'evenodd'); x.restore();
+    const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; return t;
+  }
+  function foamTexture(dust) {
+    const c = document.createElement('canvas'); c.width = c.height = 512; const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, 512, 512);
+    let s = 7; const R = () => (s = (s * 16807) % 2147483647) / 2147483647;
+    for (let i = 0; i < 160; i++) { const px = R() * 512, py = R() * 512, r = 14 + R() * 46, g = x.createRadialGradient(px, py, 0, px, py, r); const d = R() < .5; g.addColorStop(0, d ? 'rgba(40,70,10,.16)' : 'rgba(255,255,230,.22)'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(px - r, py - r, r * 2, r * 2); }
+    for (let i = 0; i < 700; i++) { const r = .8 + R() * R() * 5, px = R() * 512, py = R() * 512; x.beginPath(); x.arc(px, py, r, 0, 7); x.fillStyle = `rgba(40,70,10,${.06 + R() * .1})`; x.fill(); x.beginPath(); x.arc(px - r * .3, py - r * .3, r * .5, 0, 7); x.fillStyle = 'rgba(255,255,240,.4)'; x.fill(); }
+    if (dust) for (let i = 0; i < 1600; i++) { const px = 256 + (R() - .5) * 380, py = 256 + (R() - .5) * 380; x.fillStyle = `rgba(${120 + R() * 40 | 0},${60 + R() * 20 | 0},20,${.4 + R() * .5})`; x.fillRect(px, py, 2 + R() * 3, 2 + R() * 3); }
+    const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.wrapS = t.wrapT = T.RepeatWrapping; return t;
+  }
+  let LBL = null; const FOAM = {};
+  function blob(r, col, sq = .55, rough = .8) {
+    const geo = new T.IcosahedronGeometry(r, 2), p = geo.attributes.position;
+    for (let i = 0; i < p.count; i++) { const k = .75 + rnd() * .5; p.setXYZ(i, p.getX(i) * k, p.getY(i) * k * sq, p.getZ(i) * k); }
+    geo.computeVertexNormals(); return new T.Mesh(geo, new T.MeshStandardMaterial({ color: col, roughness: rough, flatShading: true }));
+  }
+  // what sits on top, by drink: freeze-dried strawberries, a cloud of cream and dango, cinnamon, or just ice
+  function toppings(id, lv) {
+    const g = new T.Group(), top = lv + .02;
+    const ices = id === 'earl' ? [] : id === 'berry' ? [[-.42, .0, -.1, .4, .3], [.35, .02, -.38, 1.3, .28]] : [[-.32, .02, .18, .4, .38], [.3, .05, -.2, 1.3, .34], [.05, .03, -.42, 2.2, .3]];
+    ices.forEach((p, i) => { const m = ice(p[4]); m.position.set(p[0], top + p[1], p[2]); m.rotation.set(p[3], p[3] * 1.7, i); g.add(m); });
+    if (id === 'berry') [[.15, .05], [-.12, .3], [.42, .2], [-.4, -.15], [.05, -.25], [.28, .42], [-.18, .55]].forEach(([px, pz], i) => { const b = blob(.1 + (i % 3) * .03, i % 2 ? 0xc5303f : 0xd8485a, .45); b.material.flatShading = false; b.geometry.computeVertexNormals(); b.position.set(px, top + .06, pz); b.rotation.set(rnd(), rnd() * 6, rnd()); g.add(b); });
+    if (id === 'earl') {
+      const cr = new T.MeshStandardMaterial({ color: 0xfbf7ee, roughness: .9 });
+      [[0, 0, 0, .55, .22], [-.1, .14, .05, .42, .2], [.08, .27, -.03, .28, .17]].forEach(([px, py, pz, r, h]) => { const m = new T.Mesh(new T.SphereGeometry(1, 32, 16), cr); m.scale.set(r, h, r); m.position.set(px, top + py, pz); g.add(hull(m, .018)); });
+      const dm = new T.MeshStandardMaterial({ color: 0xf6f0de, roughness: .7 });
+      const stick = new T.Mesh(new T.CylinderGeometry(.018, .018, 1.3, 8), new T.MeshStandardMaterial({ color: 0xd9bf8a })); const sk = new T.Group(); sk.add(stick);
+      [-.3, 0, .3].forEach(y => { const d = new T.Mesh(new T.SphereGeometry(.15, 24, 16), dm); d.position.y = y + .15; sk.add(hull(d, .016)); });
+      sk.position.set(.12, top + .62, .05); sk.rotation.z = -.55; g.add(sk);
+    }
+    return g;
+  }
+  // a liquid surface: a disc that ripples outward from the middle, dips into a vortex when stirred, and catches the light
+  function surface(color, map) {
+    const geo = new T.RingGeometry(.0001, 1, 64, 14); geo.rotateX(-Math.PI / 2);
+    const U = { uT: { value: 0 }, uAmp: { value: .012 }, uVort: { value: 0 } };
+    const m = new T.MeshPhysicalMaterial({ color, roughness: .6, clearcoat: .6, clearcoatRoughness: .25, envMapIntensity: .7, map: map || null });
+    m.onBeforeCompile = sh => {
+      Object.assign(sh.uniforms, U);
+      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nuniform float uT, uAmp, uVort;')
+        .replace('#include <beginnormal_vertex>', `float kr = length(position.xz), ke = 1. - kr * kr; vec2 kd = kr > .0001 ? position.xz / kr : vec2(0.);
+          float kw = uAmp * (sin(kr * 11. - uT * 6.) * .6 + sin(kr * 5. + uT * 3.3 + position.x * 3.) * .4) * ke - uVort * ke;
+          float ks = uAmp * (11. * cos(kr * 11. - uT * 6.) * .6 + 5. * cos(kr * 5. + uT * 3.3 + position.x * 3.) * .4) * ke + 2. * kr * uVort;
+          vec3 objectNormal = normalize(vec3(-ks * kd.x, 1., -ks * kd.y));
+          #ifdef USE_TANGENT
+          vec3 objectTangent = vec3(tangent.xyz);
+          #endif`)
+        .replace('#include <begin_vertex>', '#include <begin_vertex>\ntransformed.y += kw;');
+    };
+    const mesh = new T.Mesh(geo, m); mesh.userData.U = U; return mesh;
+  }
+  // syrup colour, logo paths ({bodyc, komi, cafe}), options {id}
+  function cup(syrup, logo, o = {}) {
+    const g = new T.Group(), sy = C(syrup), mk = C(COL.milk), ma = C(COL.matcha), dk = C(COL.dark), id = o.id || 'berry';
+    const pts = [[0, 0], [RB - .03, 0], [RB, .025], [RB + .004, .06], [RT, H], [RT - .02, H], [RB - .02, .07], [0, .07]].map(p => new T.Vector2(p[0], p[1]));
+    const shell = new T.Mesh(new T.LatheGeometry(pts, 72), new T.MeshPhysicalMaterial({ color: 0xffffff, transparent: true, opacity: .12, roughness: .05, clearcoat: 1, clearcoatRoughness: .05, side: T.DoubleSide, depthWrite: false, envMapIntensity: 1.5 }));
+    shell.renderOrder = 3; g.add(shell);
+    const lip = new T.Mesh(new T.TorusGeometry(RT + .005, .03, 10, 72), new T.MeshPhysicalMaterial({ color: 0xffffff, transparent: true, opacity: .4, roughness: .05, clearcoat: 1, envMapIntensity: 1.8 })); lip.rotation.x = Math.PI / 2; lip.position.y = H; lip.renderOrder = 3; g.add(lip);
+    const LH = H - .05, lg = new T.CylinderGeometry(cupR(LH) - .025, cupR(.07) - .025, LH - .07, 96, 40, true); lg.translate(0, (LH + .07) / 2, 0);
+    const k = new T.Color(), cl = new T.Color();
+    const lay = (t, a) => { // (for the surface colour) jagged syrup line, soft milk, matcha clouding down in streaks
+      const n1 = .025 * Math.sin(a * 5 + 1) + .02 * Math.sin(a * 13 + t * 9) + .012 * Math.sin(a * 29);
+      const n2 = .05 * Math.sin(a * 3 + 2) + .035 * Math.sin(a * 9 - 1) + .02 * Math.sin(a * 21 + t * 30);
+      k.copy(sy).lerp(mk, smooth(.12, .2, t + n1 * .6));
+      k.lerp(ma, smooth(.4, .66, t + n2 * .8) * (.8 + .2 * Math.sin(a * 5 + t * 12)));
+      k.lerp(ma, smooth(.6, .7, t + n2 * .4)); k.lerp(dk, smooth(.68, 1, t) * (.45 + .25 * Math.sin(a * 4 + t * 10)));
+      return k;
+    };
+    // the drink is a liquid: its layers are painted in the shader so the matcha keeps drifting down into the milk,
+    // its surface stays level with the world when the cup leans, sloshes on a spring when the cup is moved, and ripples
+    const LU = { uT: { value: 0 }, uTilt: { value: new T.Vector2() }, uLH: { value: LH }, uSy: { value: sy }, uMk: { value: mk }, uMa: { value: ma }, uDk: { value: dk } };
+    const plane = new T.Plane(new T.Vector3(0, -1, 0), LH), lm = new T.MeshPhysicalMaterial({ roughness: .3, clearcoat: .5, clearcoatRoughness: .2, envMapIntensity: .6, clippingPlanes: [plane], side: T.DoubleSide });
+    lm.onBeforeCompile = sh => {
+      Object.assign(sh.uniforms, LU);
+      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vLp;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvLp = position;');
+      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>
+        varying vec3 vLp; uniform float uT, uLH; uniform vec2 uTilt; uniform vec3 uSy, uMk, uMa, uDk;
+        vec3 komiLayers(vec3 p) {
+          float a = atan(p.z, p.x), t = (p.y + dot(uTilt, p.xz) * .55) / uLH;
+          float n1 = .025 * sin(a * 5. + 1. + uT * .3) + .02 * sin(a * 13. + t * 9. - uT * .22) + .012 * sin(a * 29. + uT * .15);
+          float n2 = .05 * sin(a * 3. + 2. + uT * .21) + .035 * sin(a * 9. - 1. - uT * .33) + .02 * sin(a * 21. + t * 30. + uT * .5);
+          vec3 c = mix(uSy, uMk, smoothstep(.12, .2, t + n1 * .6));
+          c = mix(c, uMa, smoothstep(.4, .66, t + n2 * .8) * (.8 + .2 * sin(a * 5. + t * 12. - uT * .6)));
+          c = mix(c, uMa, smoothstep(.6, .7, t + n2 * .4));
+          return mix(c, uDk, smoothstep(.68, 1., t) * (.45 + .25 * sin(a * 4. + t * 10. + uT * .4)));
+        }`).replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.rgb = komiLayers(vLp);');
+    };
+    const liquid = new T.Mesh(lg, lm); g.add(liquid);
+    const base = new T.Mesh(new T.CircleGeometry(cupR(.07) - .025, 48), new T.MeshStandardMaterial({ color: sy, roughness: .4 })); base.rotation.x = Math.PI / 2; base.position.y = .071; g.add(base);
+    FOAM[id === 'banana' ? 'b' : 'm'] = FOAM[id === 'banana' ? 'b' : 'm'] || foamTexture(id === 'banana');
+    const foamMap = FOAM[id === 'banana' ? 'b' : 'm'];
+    const cap = surface(0x7aa936, foamMap); g.add(cap);
+    if (logo && logo.komi) {
+      LBL = LBL || labelTexture(logo);
+      const y0 = .43, y1 = 1.13, sg = new T.CylinderGeometry(cupR(y1) + .03, cupR(y0) + .03, y1 - y0, 40, 1, true, -.6, 1.2);
+      const st = new T.Mesh(sg, new T.MeshStandardMaterial({ map: LBL, transparent: true, roughness: .7, alphaTest: .05 })); st.position.y = (y0 + y1) / 2; st.renderOrder = 4; g.add(st);
+    }
+    // ink: rim, base, and two side lines that always sit on the silhouette (turned to the camera before each render)
+    const ink = new T.Group(); ink.add(inkLine(ring(RT + .04, H + .005), .014, .012), inkLine(ring(RB + .012, .005), .013, .01));
+    const side = new T.Group(); [-1, 1].forEach(sd => side.add(inkLine([[sd * (RB + .014), .01, 0], [sd * (cupR(H * .35) + .014), H * .35, 0], [sd * (cupR(H * .7) + .016), H * .7, 0], [sd * (RT + .03), H, 0]], .014, .014)));
+    ink.add(side); g.add(ink);
+    // the toppings float: they ride the surface as it tilts and bob a little
+    const ices = new T.Group(), fl = new T.Group(), tp = toppings(id, LH); tp.position.y = -LH; fl.position.y = LH; fl.add(tp); ices.add(fl); g.add(ices);
+    const straw = new T.Group(); g.add(straw); // their cups go out without straws
+    const S = { x: 0, z: 0, vx: 0, vz: 0, amp: 0, vort: 0, lv: LH, f: 1, t0: -1, wp: new T.Vector3(), wv: new T.Vector3(), has: false };
+    const v1 = new T.Vector3(), v2 = new T.Vector3(), N = new T.Vector3(), q = new T.Quaternion(), UP = new T.Vector3(0, 1, 0);
+    g.userData = { ices, straw, LH, level: f => .07 + (LH - .07) * f,
+      slosh(ix, iz) { S.vx += ix; S.vz += iz; }, agitate(a, vort = 0) { S.amp = Math.max(S.amp, a); S.vort = Math.max(S.vort, vort); },
+      // called before every render: spring the surface, keep it level with the world, move the clip plane and the cap with it
+      faceCam(cam) {
+        const lc = g.worldToLocal(cam.getWorldPosition(v1)); side.rotation.y = Math.atan2(lc.x, lc.z);
+        const now = performance.now() / 1000, dt = S.t0 < 0 ? 0 : Math.min(.05, now - S.t0); S.t0 = now;
+        g.getWorldPosition(v1);
+        if (dt > 0 && S.has) { v2.copy(v1).sub(S.wp).divideScalar(dt); const ax = (v2.x - S.wv.x) / dt, az = (v2.z - S.wv.z) / dt; S.wv.copy(v2);
+          const tx = Math.max(-.2, Math.min(.2, -ax * .012)), tz = Math.max(-.2, Math.min(.2, -az * .012));
+          S.vx += (-70 * (S.x - tx) - 4.2 * S.vx) * dt; S.vz += (-70 * (S.z - tz) - 4.2 * S.vz) * dt; S.x += S.vx * dt; S.z += S.vz * dt;
+          S.x = Math.max(-.24, Math.min(.24, S.x)); S.z = Math.max(-.24, Math.min(.24, S.z));
+          S.amp = Math.max(S.amp * Math.exp(-dt * 1.6), Math.min(1, Math.hypot(S.vx, S.vz) * .9)); S.vort *= Math.exp(-dt * 1.4);
+        }
+        S.wp.copy(v1); S.has = true;
+        N.set(S.x, 1, S.z).normalize(); // the surface normal, in the world
+        g.localToWorld(v1.set(0, S.lv, 0)); plane.normal.copy(N).negate(); plane.constant = N.dot(v1);
+        g.getWorldQuaternion(q).invert(); v2.copy(N).applyQuaternion(q); // and as the cup sees it
+        cap.quaternion.setFromUnitVectors(UP, v2); fl.quaternion.copy(cap.quaternion);
+        fl.position.y = LH + Math.sin(now * 1.7) * .012 + S.amp * Math.sin(now * 9) * .02;
+        LU.uT.value = now; LU.uTilt.value.set(v2.x, v2.z);
+        const cu = cap.userData.U; cu.uT.value = now; cu.uAmp.value = S.f > .002 ? .012 + S.amp * .075 : 0; cu.uVort.value = S.vort * .12;
+      },
+      setFill(f) {
+        const lv = .07 + (LH - .07) * Math.max(.0001, f); S.lv = lv; S.f = f; cap.position.y = lv; cap.scale.setScalar(cupR(lv) - .025); cap.visible = liquid.visible = base.visible = f > .002;
+        const t = lv / LH; cl.copy(lay(t, 1.3)); cap.material.color.copy(f > .95 ? C(0x7aa936) : cl); const foam = f > .95; if ((cap.material.map === foamMap) !== foam) { cap.material.map = foam ? foamMap : null; cap.material.needsUpdate = true; } cap.material.roughness = foam ? .6 : .22;
+      } };
+    g.userData.setFill(1); g.updateMatrixWorld(true); plane.constant = LH; return g;
+  }
+  // loose toppings (for the last section, where they rain)
+  function berry(r = .24) {
+    const geo = new T.SphereGeometry(r, 14, 10), p = geo.attributes.position;
+    for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), k = 1 + .16 * Math.sin(x * 19 + y * 7) + .12 * Math.sin(z * 23 + y * 11); p.setXYZ(i, x * k, y * k * .6, z * k); }
+    geo.computeVertexNormals(); return hull(new T.Mesh(geo, new T.MeshStandardMaterial({ color: 0xcf3b4d, roughness: .85 })), .018);
+  }
+  function dango(r = .26) { return hull(new T.Mesh(new T.SphereGeometry(r, 24, 16), new T.MeshStandardMaterial({ color: 0xf6f0de, roughness: .7 })), .018); }
+  // turn every cup's ink to the camera, then draw
+  function render(r, s, cam) { s.traverse(o => o.userData && o.userData.faceCam && o.userData.faceCam(cam)); r.render(s, cam); }
+
+  function ice(s = .45) {
+    const geo = new T.BoxGeometry(s, s, s, 6, 6, 6), p = geo.attributes.position, v = new T.Vector3(), n = new T.Vector3();
+    for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); n.copy(v).normalize().multiplyScalar(s * .66); v.lerp(n, .42); p.setXYZ(i, v.x, v.y, v.z); }
+    geo.computeVertexNormals();
+    return new T.Mesh(geo, new T.MeshPhysicalMaterial({ color: 0xeaf6fb, transparent: true, opacity: .5, roughness: .06, clearcoat: 1, envMapIntensity: 1.8 }));
+  }
+
+  // the chawan: a cream bowl with a darker glaze running down from the rim, and matcha that can go from powder-dark to foam
+  function bowl() {
+    const g = new T.Group();
+    const prof = [[0, 0], [.4, 0], [.44, .05], [.44, .13], [.52, .17], [.82, .42], [1.0, .78], [1.09, 1.08], [1.11, 1.17], [1.08, 1.2], [1.04, 1.17], [1.0, 1.04], [.9, .74], [.7, .42], [.42, .26], [0, .22]].map(p => new T.Vector2(p[0], p[1]));
+    const geo = new T.LatheGeometry(prof, 96), pos = geo.attributes.position, col = new Float32Array(pos.count * 3), a = C(COL.cream), b = C(COL.glaze), k = new T.Color();
+    for (let i = 0; i < pos.count; i++) { const y = pos.getY(i), an = Math.atan2(pos.getZ(i), pos.getX(i)), drip = .86 + .1 * Math.sin(an * 5) + .05 * Math.sin(an * 11 + 2); k.copy(a).lerp(b, smooth(drip, drip + .09, y)); col[i * 3] = k.r; col[i * 3 + 1] = k.g; col[i * 3 + 2] = k.b; }
+    geo.setAttribute('color', new T.BufferAttribute(col, 3));
+    g.add(hull(new T.Mesh(geo, new T.MeshPhysicalMaterial({ vertexColors: true, roughness: .35, clearcoat: .4, clearcoatRoughness: .3, side: T.FrontSide })), .03));
+    FOAM.m = FOAM.m || foamTexture(false);
+    const tea = surface(COL.dark, FOAM.m); g.add(tea);
+    const dk = C(COL.dark), fm = C(COL.foam);
+    const B = { amp: 0, vort: 0, y: .85, r: .88 }, bq = new T.Quaternion(), bv = new T.Vector3(), UPb = new T.Vector3(0, 1, 0);
+    g.userData = { tea, agitate(a, vort = 0) { B.amp = Math.max(B.amp, a); B.vort = Math.max(B.vort, vort); },
+      setTea(level, foam) { tea.visible = level > .01; B.y = .3 + .55 * level; B.r = .48 + (B.y - .26) * .68; tea.material.color.copy(dk).lerp(fm, foam); tea.material.map.repeat.setScalar(1.6 - foam * .4); tea.material.roughness = .3 + foam * .35; },
+      // before each render: the tea stays level with the world (up to a point) and slides toward the low lip
+      faceCam() {
+        const now = performance.now() / 1000; g.getWorldQuaternion(bq).invert(); bv.set(0, 1, 0).applyQuaternion(bq);
+        const tilt = Math.hypot(bv.x, bv.z), kk = tilt > .34 ? .34 / tilt : 1; bv.x *= kk; bv.z *= kk; bv.y = Math.sqrt(Math.max(.01, 1 - bv.x * bv.x - bv.z * bv.z));
+        tea.quaternion.setFromUnitVectors(UPb, bv); const sh = Math.min(1, tilt / .34);
+        tea.position.set(-bv.x * .55 * sh, B.y - sh * .04, -bv.z * .55 * sh); tea.scale.setScalar(B.r * (1 - sh * .12));
+        B.amp *= .96; B.vort *= .96; const U = tea.userData.U; U.uT.value = now; U.uAmp.value = .01 + B.amp * .06; U.uVort.value = B.vort * .1;
+      } };
+    g.userData.setTea(1, 1); return g;
+  }
+
+  // the chasen: a bamboo handle and a crown of fine tines that curl in at the tips
+  function whisk() {
+    const g = new T.Group(), m = new T.MeshStandardMaterial({ color: COL.bamboo, roughness: .55 });
+    const h = hull(new T.Mesh(new T.CylinderGeometry(.17, .15, 1.05, 32), m), .02); h.position.y = .55; g.add(h);
+    const top = new T.Mesh(new T.SphereGeometry(.17, 24, 12, 0, 7, 0, 1.2), m); top.position.y = 1.0; top.scale.y = .5; g.add(top);
+    const band = new T.Mesh(new T.TorusGeometry(.165, .028, 10, 40), new T.MeshStandardMaterial({ color: COL.ink, roughness: .7 })); band.rotation.x = Math.PI / 2; band.position.y = .04; g.add(band);
+    const tine = (a, r1, r2, len, w) => { const c = Math.cos(a), s = Math.sin(a), cv = new T.CatmullRomCurve3([[.14, .04], [.17, -.2], [r1 * .8, -len * .55], [r1, -len * .86], [r2, -len]].map(p => new T.Vector3(c * p[0], p[1], s * p[0]))); g.add(new T.Mesh(new T.TubeGeometry(cv, 12, w, 5), m)); };
+    for (let i = 0; i < 40; i++) tine(i / 40 * 6.283, .46, .36, 1.12, .013);
+    for (let i = 0; i < 14; i++) tine(i / 14 * 6.283 + .2, .12, .06, .98, .011);
+    return g;
+  }
+
+  function leaf() {
+    const s = new T.Shape(); s.moveTo(0, -1); s.bezierCurveTo(.62, -.55, .5, .5, 0, 1.05); s.bezierCurveTo(-.5, .5, -.62, -.55, 0, -1);
+    const geo = new T.ExtrudeGeometry(s, { depth: .03, bevelEnabled: true, bevelThickness: .02, bevelSize: .02, bevelSegments: 2, curveSegments: 20, steps: 1 }), p = geo.attributes.position;
+    for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i); p.setZ(i, p.getZ(i) + .55 * x * x + .16 * Math.sin(y * 1.7) - Math.abs(x) * .06); }
+    geo.computeVertexNormals(); geo.center();
+    const g = new T.Group(); g.add(hull(new T.Mesh(geo, new T.MeshPhysicalMaterial({ color: 0x5f9a2c, roughness: .5, clearcoat: .2, side: T.DoubleSide })), .02));
+
+    return g;
+  }
+
+  // 3g of matcha: a soft mound
+  function powder() {
+    const geo = new T.SphereGeometry(.5, 40, 20), p = geo.attributes.position; let s = 3; const R = () => (s = (s * 16807) % 2147483647) / 2147483647;
+    for (let i = 0; i < p.count; i++) { const y = p.getY(i), k = 1 + (R() - .5) * .08; p.setXYZ(i, p.getX(i) * k, Math.max(0, y) * .62 * k, p.getZ(i) * k); }
+    geo.computeVertexNormals();
+    return hull(new T.Mesh(geo, new T.MeshStandardMaterial({ color: 0x6f9f2e, roughness: 1, envMapIntensity: .25 })), .02);
+  }
+
+  // a soft blob of shadow to sit things on
+  function shadow(r = 1.6, o = .32) {
+    const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d'), gr = x.createRadialGradient(128, 128, 0, 128, 128, 128);
+    gr.addColorStop(0, `rgba(20,25,10,${o})`); gr.addColorStop(.55, `rgba(20,25,10,${o * .35})`); gr.addColorStop(1, 'rgba(20,25,10,0)'); x.fillStyle = gr; x.fillRect(0, 0, 256, 256);
+    const m = new T.Mesh(new T.PlaneGeometry(r * 2, r * 2), new T.MeshBasicMaterial({ map: new T.CanvasTexture(c), transparent: true, depthWrite: false })); m.rotation.x = -Math.PI / 2; return m;
+  }
+  function lights(scene) { const d = new T.DirectionalLight(0xffffff, 1.1); d.position.set(-3, 6, 5); scene.add(d); scene.add(new T.HemisphereLight(0xfffbf0, 0xc9d3ae, .75)); }
+  function renderer(canvas, alpha = true) {
+    const r = new T.WebGLRenderer({ canvas, antialias: true, alpha, powerPreference: 'high-performance' }); r.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+    r.toneMapping = T.ACESFilmicToneMapping; r.toneMappingExposure = .92; r.localClippingEnabled = true; return r;
+  }
+  return { COL, env, cup, ice, bowl, whisk, leaf, powder, shadow, lights, renderer, render, hull, inkLine, ring, berry, dango, H };
+})();
+
+// komi: the page logic. Heavy smooth scroll (Lenis), two 3D scenes (three.js) of Komi's real cup driven by scroll and mouse,
+// a hover or pointer reaction on every block, and a pen line around the cards and buttons that redraws itself when you touch it.
+(() => {
+  const D = window.__KOMI, LG = D.logo, T = window.THREE;
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), lerp = (a, b, t) => a + (b - a) * t, seg = (p, a, b) => clamp((p - a) / (b - a));
+  const ease = t => t * t * (3 - 2 * t), out = t => 1 - Math.pow(1 - t, 3), back = t => { const c = 1.7; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };
+  const rng = seed => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches, fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  document.documentElement.classList.toggle('fine', fine);
+
+  // ---------- the next pop-up (same data file as the site)
+  const Ti = iso => new Date(iso.length === 10 ? iso + 'T12:00:00-05:00' : iso).getTime();
+  const fmt = (iso, o) => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Toronto', ...o }).format(new Date(Ti(iso))).toLowerCase();
+  const clock = iso => fmt(iso, { hour: 'numeric', minute: '2-digit' }).replace(':00', '').replace(/\./g, '');
+  const sday = p => fmt(p.start, { weekday: 'short', month: 'short', day: 'numeric' }).replace(/[.,]/g, '');
+  const now = Date.now(), up = D.POPUPS.filter(p => p.end && Ti(p.end) > now).sort((a, b) => Ti(a.start) - Ti(b.start)), nx = up[0], past = D.POPUPS.filter(p => !p.end || Ti(p.end) <= now);
+  const z = iso => new Date(Ti(iso)).toISOString().replace(/[-:]|\.\d+/g, ''), IG = 'https://www.instagram.com/komi_cafe/';
+  const mapL = p => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(p.q || p.addr + ', Ottawa');
+  const calL = p => 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('komi cafe pop-up: ' + p.host) + `&dates=${z(p.start)}/${z(p.end)}&location=` + encodeURIComponent(p.q || p.addr + ', Ottawa');
+  const ymd = t => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Toronto' }).format(new Date(t));
+  const dd = nx ? Math.round((Date.parse(ymd(Ti(nx.start))) - Date.parse(ymd(now))) / 864e5) : 0;
+  const TXT = nx ? { when: `${sday(nx)}, ${clock(nx.start)}`, where2: `${nx.place} · ${nx.host}`, placeH: nx.place.toLowerCase(), addr2: `${nx.addr}, ottawa` } : { when: 'soon', where2: 'follow @komi_cafe', placeH: 'somewhere soon', addr2: 'watch our instagram' };
+  $$('[data-next]').forEach(el => { const k = el.dataset.next; if (k === 'map') el.href = nx ? mapL(nx) : IG; else if (k === 'cal') el.href = nx ? calL(nx) : IG; else el.textContent = TXT[k]; });
+  $$('[data-cd]').forEach(e => { e.textContent = !nx ? '' : now >= Ti(nx.start) ? 'open right now!!' : dd === 0 ? 'that is today!!' : dd === 1 ? 'that is tomorrow!!' : `in ${dd} days`; });
+  $$('[data-wm=komi],[data-wm=big]').forEach(e => e.setAttribute('d', LG.komi)); $('[data-wm=cafe]').setAttribute('d', LG.cafe); $$('[data-face]').forEach(e => e.setAttribute('d', LG.face));
+
+  // ---------- content
+  const A = ['hand-whisked', 'oat milk only', 'house syrups', 'come find us'], B = ['$6 to $8, tax in', '3g of matcha in every cup', 'first flush yabukita', 'no monin here', 'bring a cup, get 10% off'];
+  const rep = (a, n) => Array.from({ length: n }, () => a.map(t => `<span>${t}</span><em>✱</em>`).join('')).join('');
+  $('.strip.a .trk').innerHTML = rep(A, 4); $('.strip.b .trk').innerHTML = rep(B, 4);
+  const hosts = [...new Set(D.POPUPS.map(p => p.host.replace(/^komi x /, '')))], R0 = rng(5);
+  const names = a => Array.from({ length: 4 }, () => a.map(t => `<span style="--r:${((R0() - .5) * 6).toFixed(1)}deg">${t}</span>`).join('')).join('');
+  const nr = $$('.nrow .trk'); nr[0].innerHTML = names(hosts); nr[1].innerHTML = names(hosts.slice().reverse());
+  $('[data-count]').textContent = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'][past.length] || past.length;
+  $('[data-hosts]').textContent = 'hosts so far: ' + hosts.join(', ') + '.';
+  const dt = $('[data-words]'); dt.innerHTML = dt.textContent.trim().split(/\s+/).map(w => `<span>${w}</span>`).join(' '); const words = $$('span', dt);
+  $('.gtrack').innerHTML = D.MENU.map((m, i) => `<li data-cur="${m.tag || 'yum'}"><div class="gcard hd" style="--c:color-mix(in srgb,${m.syrup} 30%,var(--milk))"><i class="tape" aria-hidden="true"></i><span class="no" aria-hidden="true">0${i + 1}</span><small>${m.note}</small><img alt="a 3d render of ${m.name}: syrup, oat milk and matcha in layers" data-cup="${i}"><b>${m.name}</b></div></li>`).join('')
+    + `<li class="last hd"><span>$6 to $8, tax in.</span><span class="note">bring a reusable cup, get 10% off!!</span></li>`;
+  $('.rows').innerHTML = up.length ? up.slice(0, 3).map((p, i) => `<a class="row rv hd${i ? '' : ' is-next'}" href="${mapL(p)}" target="_blank" rel="noopener" data-cur="go"><small>${sday(p)} · ${p.host}${p.what ? ' · ' + p.what : ''}</small><strong>${clock(p.start)} → ${clock(p.end)}</strong><span>${p.place}, ${p.addr}</span><i aria-hidden="true">↗</i></a>`).join('')
+    : `<a class="row is-next" href="${IG}" target="_blank" rel="noopener"><small>we are planning the next one</small><strong>soon</strong><span>follow @komi_cafe and you will be the first to know</span><i aria-hidden="true">↗</i></a>`;
+  // the few hand-drawn things: scribbles under key words, and a sketch of a map
+  const wob = (pts, seed, amp) => { const R = rng(seed); return pts.map((p, i) => (i ? 'L' : 'M') + (p[0] + (R() - .5) * amp).toFixed(1) + ' ' + (p[1] + (R() - .5) * amp).toFixed(1)).join(''); };
+  $$('.scribble').forEach((el, i) => { const p = []; for (let k = 0; k <= 16; k++) p.push([k * 6.25, 5 + Math.sin(k * 1.3 + i) * 2.4]); for (let k = 13; k >= 4; k--) p.push([k * 6.25, 8.5 + Math.sin(k * 1.9) * 1.2]); el.insertAdjacentHTML('beforeend', `<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" vector-effect="non-scaling-stroke" d="${wob(p, 11 + i, .8)}"/></svg>`); });
+  const road = (a, s) => { const p = [], n = 9; for (let i = 0; i <= n; i++) p.push([lerp(a[0], a[2], i / n), lerp(a[1], a[3], i / n)]); return `<path d="${wob(p, s, 5)}"/>`; };
+  $('.vmap svg').innerHTML = `<g opacity=".35">` + [[0, 70, 400, 54], [0, 150, 400, 140], [0, 236, 400, 250], [70, 0, 86, 300], [190, 0, 200, 300], [318, 0, 300, 300], [0, 290, 400, 96]].map((r, i) => road(r, 40 + i)).join('') + `</g>`
+    + `<g class="pin3"><path d="M222 150C196 118 194 104 200 90a24 24 0 0 1 44 0c6 14 4 28-22 60Z" fill="var(--berry)" stroke="none"/><circle cx="222" cy="100" r="9" fill="var(--milk)" stroke="none"/></g><text x="262" y="74" font-size="24">${nx ? 'komi is here' : 'soon'}</text><text x="222" y="184" font-size="22" text-anchor="middle">${nx ? nx.place.toLowerCase() : ''}</text>`;
+  const ch = $('[data-chars]'); ch.innerHTML = [...ch.textContent].map((c, i) => `<i style="--i:${i}">${c}</i>`).join(''); const letters = $$('i', ch);
+  $$('.edge').forEach((s, si) => { const R = rng(70 + si); let d = 'M0 26L0 13'; for (let x = 0; x < 1200; x += 40) { d += `Q${(x + 10 + R() * 8).toFixed(1)} ${(3 + R() * 9).toFixed(1)} ${x + 20} ${(7 + R() * 7).toFixed(1)}T${x + 40} ${(10 + R() * 5).toFixed(1)}`; } s.insertAdjacentHTML('afterbegin', `<svg class="edge-svg" viewBox="0 0 1200 24" preserveAspectRatio="none" aria-hidden="true"><path d="${d}L1200 26Z"/></svg>`); });
+  // the pen: a wobbly line drawn around cards, buttons and pills. it redraws (a fresh pen stroke) when you hover or press
+  const pen = (w, h, r, seed) => {
+    const R = rng(seed), P = [], sx = w - 2 * r, sy = h - 2 * r, q = Math.PI * r / 2, per = 2 * (sx + sy) + 4 * q, n = Math.max(16, Math.round(per / 12));
+    const f1 = 1 + R() * 2, f2 = 3 + R() * 3, ph = R() * 6;
+    const segs = [[sx, t => [r + t, 0]], [q, t => { const a = -Math.PI / 2 + t / r; return [w - r + Math.cos(a) * r, r + Math.sin(a) * r]; }], [sy, t => [w, r + t]], [q, t => { const a = t / r; return [w - r + Math.cos(a) * r, h - r + Math.sin(a) * r]; }],
+      [sx, t => [w - r - t, h]], [q, t => { const a = Math.PI / 2 + t / r; return [r + Math.cos(a) * r, h - r + Math.sin(a) * r]; }], [sy, t => [0, h - r - t]], [q, t => { const a = Math.PI + t / r; return [r + Math.cos(a) * r, r + Math.sin(a) * r]; }]];
+    const at = u => { u = ((u % per) + per) % per; for (const [L, fn] of segs) { if (u <= L) return fn(u); u -= L; } return [r, 0]; };
+    const u0 = R() * per, over = 10 + R() * 14;
+    for (let i = 0; i <= n; i++) {
+      const u = u0 + (per + over) * i / n, k = i / n, [x, y] = at(u), [x2, y2] = at(u + 1);
+      const j = 1.5 * Math.sin(k * 6.283 * f1 + ph) + .8 * Math.sin(k * 6.283 * f2) + (R() - .5) * .7, nx = -(y2 - y), ny = x2 - x, nl = Math.hypot(nx, ny) || 1;
+      P.push([x + nx / nl * j, y + ny / nl * j]);
+    }
+    let d = `M${P[0][0].toFixed(1)} ${P[0][1].toFixed(1)}`;
+    for (let i = 1; i < P.length - 1; i++) d += `Q${P[i][0].toFixed(1)} ${P[i][1].toFixed(1)} ${((P[i][0] + P[i + 1][0]) / 2).toFixed(1)} ${((P[i][1] + P[i + 1][1]) / 2).toFixed(1)}`;
+    return d;
+  };
+  const HD = '.btn,.top-logo,.top-pill,.top-link,.card,.how li,.vmap,.end-link,.syn a,.ph,.cta a,.hd';
+  let penSeed = 1;
+  const draw = el => {
+    const w = el.offsetWidth, h = el.offsetHeight; if (!w) return;
+    let sv = el.querySelector(':scope>.pen'); if (!sv) { el.insertAdjacentHTML('beforeend', '<svg class="pen" aria-hidden="true"><path/></svg>'); sv = el.lastElementChild; }
+    const r = Math.min(parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0, w / 2, h / 2);
+    sv.setAttribute('viewBox', `-4 -4 ${w + 8} ${h + 8}`); el.__s = el.__s || ++penSeed * 97;
+    sv.querySelector('path').setAttribute('d', pen(w, h, Math.max(r, 2), el.__s + (el.__n || 0)));
+  };
+  const pens = $$(HD); pens.forEach(draw);
+  pens.forEach(el => { const again = () => { el.__n = (el.__n || 0) + 1; draw(el); }; el.addEventListener('pointerenter', again); el.addEventListener('pointerdown', again); });
+  if (window.ResizeObserver) { const ro = new ResizeObserver(es => es.forEach(e => draw(e.target))); pens.forEach(el => ro.observe(el)); }
+  // ---------- backgrounds that are alive (learned from Topas: nothing there is a flat colour for long)
+  // each section gets a layer behind its content: soft paint washes, pen doodles from Komi's world (their star, leaves,
+  // cups, whisks), and sometimes a ghost word. they drift with the scroll and step out of the pointer's way.
+  const smoothD = (pts, closed) => {
+    const P = closed ? [...pts, pts[0], pts[1]] : pts; let d = '';
+    if (closed) { d = `M${((P[0][0] + P[1][0]) / 2).toFixed(1)} ${((P[0][1] + P[1][1]) / 2).toFixed(1)}`; for (let i = 1; i < P.length - 1; i++) d += `Q${P[i][0].toFixed(1)} ${P[i][1].toFixed(1)} ${((P[i][0] + P[i + 1][0]) / 2).toFixed(1)} ${((P[i][1] + P[i + 1][1]) / 2).toFixed(1)}`; return d + 'Z'; }
+    d = `M${P[0][0].toFixed(1)} ${P[0][1].toFixed(1)}`; for (let i = 1; i < P.length - 1; i++) d += `Q${P[i][0].toFixed(1)} ${P[i][1].toFixed(1)} ${((P[i][0] + P[i + 1][0]) / 2).toFixed(1)} ${((P[i][1] + P[i + 1][1]) / 2).toFixed(1)}`;
+    const l = P[P.length - 1]; return d + `L${l[0].toFixed(1)} ${l[1].toFixed(1)}`;
+  };
+  const jit = (pts, R, a = 2.2) => pts.map(p => [p[0] + (R() - .5) * a, p[1] + (R() - .5) * a]);
+  const circ = (cx, cy, rx, ry, n = 10, a0 = 0) => Array.from({ length: n }, (_, i) => { const a = a0 + i / n * 6.283; return [cx + Math.cos(a) * rx, cy + Math.sin(a) * ry]; });
+  const DOO = {
+    star: R => { const p = []; for (let i = 0; i < 10; i++) { const a = -1.571 + i * .6283, r = i % 2 ? 21 : 46; p.push([50 + Math.cos(a) * r, 52 + Math.sin(a) * r]); } return [[jit(p, R, 3), 2]]; },
+    spark: R => { const p = []; for (let i = 0; i < 8; i++) { const a = -1.571 + i * .7854, r = i % 2 ? 9 : 44; p.push([50 + Math.cos(a) * r, 50 + Math.sin(a) * r]); } return [[jit(p, R, 2), 2]]; },
+    leaf: R => { const a = [], b = []; for (let i = 0; i <= 8; i++) { const t = i / 8, y = 6 + t * 88, w = Math.sin(t * 3.1416) * (26 - t * 6); a.push([50 + w, y]); b.unshift([50 - w, y]); } return [[jit([...a, ...b], R, 2), 1], [jit([[50, 96], [51, 70], [49, 44], [50, 18]], R, 2), 0]]; },
+    heart: R => [[jit(Array.from({ length: 16 }, (_, i) => { const t = i / 16 * 6.283; return [50 + 2.7 * 16 * Math.pow(Math.sin(t), 3), 46 - 2.7 * (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t))]; }), R, 2), 1]],
+    swirl: R => [[jit(Array.from({ length: 26 }, (_, i) => { const t = i / 25, a = t * 16, r = 4 + t * 42; return [50 + Math.cos(a) * r, 50 + Math.sin(a) * r]; }), R, 1.5), 0]],
+    cup: R => [[jit([[20, 24], [29, 90], [50, 93], [71, 90], [80, 24]], R, 2), 0], [jit(circ(50, 24, 30, 7), R, 1.5), 1], [jit([[38, 48], [62, 48], [61, 70], [39, 70]], R, 2), 2]],
+    whisk: R => { const o = [[jit([[43, 40], [44, 6], [56, 6], [57, 40]], R, 1.5), 0], [jit([[40, 41], [60, 41]], R, 1), 0]]; [-2, -1, 0, 1, 2].forEach(k => o.push([jit([[50 + k * 3, 42], [50 + k * 13, 64], [50 + k * 11, 86], [50 + k * 4, 95]], R, 1.5), 0])); return o; },
+    dots: R => [[jit(circ(30, 34, 9, 9, 8), R, 1.5), 1], [jit(circ(66, 48, 12, 12, 8), R, 1.5), 1], [jit(circ(40, 74, 7, 7, 8), R, 1.5), 1]],
+  };
+  // closed: 0 open smooth, 1 closed smooth, 2 closed with sharp corners
+  const doodleSVG = (kind, R) => `<svg viewBox="-6 -6 112 112" aria-hidden="true">` + DOO[kind](R).map(([pts, c]) => `<path pathLength="1" d="${c === 2 ? 'M' + pts.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('L') + 'Z' : smoothD(pts, c === 1)}"/>`).join('') + `</svg>`;
+  const blob = (R, cx, cy, rx, ry) => smoothD(circ(cx, cy, rx, ry, 9, R() * 6).map(p => [p[0] + (R() - .5) * rx * .5, p[1] + (R() - .5) * ry * .5]), true);
+  const DECO = [
+    ['.hero', 'matcha', ['star', 'spark', 'leaf', 'heart', 'star', 'swirl', 'spark'], null],
+    ['.def', 'matcha', ['star', 'leaf', 'cup', 'spark', 'whisk', 'heart', 'star', 'dots'], null],
+    ['.build .pin', 'berry', ['spark', 'star', 'dots', 'swirl', 'spark', 'leaf'], null],
+    ['.gal .pin', 'matcha', ['star', 'spark', 'heart', 'spark'], null],
+    ['.names', 'milk', ['star', 'cup', 'spark', 'leaf', 'whisk', 'star', 'heart', 'spark'], null],
+    ['.host', 'matcha', ['star', 'whisk', 'cup', 'spark', 'leaf', 'heart'], 'your space? · your shop? · your market? · '],
+    ['.hours', 'matcha', ['star', 'spark', 'leaf', 'dots', 'star'], null],
+    ['.visit', 'milk', ['star', 'leaf', 'spark', 'swirl', 'cup', 'star'], 'ottawa · ontario · ottawa · ontario · '],
+    ['.end', 'berry', ['star', 'heart', 'spark', 'star', 'leaf', 'spark'], null],
+  ];
+  const decos = [];
+  DECO.forEach(([sel, tone, kinds, ghost], si) => {
+    const host = $(sel); if (!host) return; const R = rng(900 + si * 31), items = [];
+    let h = `<div class="deco tone-${tone}" aria-hidden="true"><svg class="wash" viewBox="0 0 100 100" preserveAspectRatio="none">`;
+    for (let i = 0; i < 3; i++) h += `<path d="${blob(R, 12 + R() * 76, 14 + R() * 72, 16 + R() * 16, 12 + R() * 14)}"/>`;
+    h += `</svg>`;
+    if (ghost) h += `<p class="ghost"><span>${ghost.repeat(3)}</span></p>`;
+    kinds.forEach((k, i) => { // keep to the margins and the top and bottom bands, so the words stay clear
+      const edge = (/pin/.test(sel) && i % 4 === 0) ? 1 : i % 4, x = edge === 0 ? 1 + R() * 11 : edge === 1 ? 86 + R() * 11 : 16 + R() * 68, y = edge < 2 ? 8 + R() * 82 : edge === 2 ? 3 + R() * 9 : 86 + R() * 9, s = 44 + R() * 62, rot = (R() - .5) * 50;
+      h += `<i class="dd" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;width:${s.toFixed(0)}px;--r:${rot.toFixed(0)}deg;--dl:${(i * 90)}ms">${doodleSVG(k, R)}</i>`;
+    });
+    host.insertAdjacentHTML('afterbegin', h + `</div>`);
+    const layer = host.firstElementChild; $$('.dd', layer).forEach((el, i) => items.push({ el, k: .06 + R() * .16, tw: R() * 6, ox: 0, oy: 0 }));
+    decos.push({ host, layer, items, ghost: $('.ghost span', layer), wash: $('.wash', layer) });
+  });
+  const decoFrame = (t, vh) => decos.forEach(d => {
+    const r = d.host.getBoundingClientRect(); if (r.bottom < -60 || r.top > vh + 60) return;
+    const mid = (r.top + r.height / 2 - vh / 2);
+    d.wash.style.transform = `translateY(${(mid * -.05).toFixed(1)}px)`;
+    if (d.ghost) d.ghost.style.transform = `translateX(${(-200 + mid * .35).toFixed(1)}px)`;
+    d.items.forEach(o => {
+      const q = o.el.getBoundingClientRect(), cx = q.left + q.width / 2 - o.ox, cy = q.top + q.height / 2 - o.oy, dx = cx - M.px, dy = cy - M.py, dist = Math.hypot(dx, dy), f = fine ? Math.max(0, 1 - dist / 190) : 0;
+      const tx = f * f * 46 * (dx / (dist || 1)), ty = f * f * 46 * (dy / (dist || 1)) + mid * -o.k + (still ? 0 : Math.sin(t * .7 + o.tw) * 5);
+      o.ox += (tx - o.ox) * .12; o.oy += (ty - o.oy) * .12;
+      o.el.style.transform = `translate(${o.ox.toFixed(1)}px,${o.oy.toFixed(1)}px) rotate(calc(var(--r) + ${(f * 40 + (still ? 0 : Math.sin(t * .5 + o.tw) * 4)).toFixed(1)}deg))`;
+    });
+  });
+  // doodle icons between the marquee words, and on the little fact chips
+  const ICONS = ['star', 'leaf', 'heart', 'cup', 'spark', 'whisk'];
+  $$('.marq .trk em').forEach((e, i) => { e.innerHTML = doodleSVG(ICONS[i % 6], rng(i % 12 + 3)); e.classList.add('ic'); });
+  $$('[data-doo]').forEach((e, i) => { e.innerHTML = doodleSVG(e.dataset.doo, rng(i + 50)); });
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
+  $$('.rv, .end-big, .scribble, .deco').forEach(e => io.observe(e));
+
+  // ---------- pointer: a smoothed mouse, a cursor, magnets and tilts
+  const M = { x: 0, y: 0, sx: 0, sy: 0, px: -9999, py: -9999, cx: 0, cy: 0 }, cur = $('#cur'), curB = $('#cur b');
+  addEventListener('pointermove', e => { M.px = e.clientX; M.py = e.clientY; M.x = e.clientX / innerWidth * 2 - 1; M.y = e.clientY / innerHeight * 2 - 1; }, { passive: true });
+  if (fine) {
+    document.addEventListener('pointerover', e => { const t = e.target.closest ? e.target : null; if (!t) return; const a = t.closest('a,button,.trk span,.hero-word span,.deftext span,.ph,.how li'), l = t.closest('[data-cur]'); const lab = l && !(a && l.contains(a) && a !== l && !a.matches('.trk span,.hero-word span')); cur.classList.toggle('lab', !!lab); cur.classList.toggle('link', !lab && !!a); if (lab) curB.textContent = l.dataset.cur; });
+    $$('.mag').forEach(el => { el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect(); el.style.translate = `${((e.clientX - r.left - r.width / 2) * .28).toFixed(1)}px ${((e.clientY - r.top - r.height / 2) * .34).toFixed(1)}px`; }); el.addEventListener('pointerleave', () => { el.style.translate = ''; }); });
+    $$('.tilt, .gtrack li').forEach(el => { const tg = el.matches('li:not(.tilt)') ? el.firstElementChild : el, k = el.matches('.card') ? 5 : 11; if (!tg) return; el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect(); tg.style.setProperty('--rx', (((e.clientX - r.left) / r.width - .5) * 2 * k).toFixed(2)); tg.style.setProperty('--ry', (-((e.clientY - r.top) / r.height - .5) * 2 * k).toFixed(2)); }); el.addEventListener('pointerleave', () => { tg.style.setProperty('--rx', 0); tg.style.setProperty('--ry', 0); }); });
+  }
+
+  // ---------- 3d
+  let hero = null, build = null, rain = null, glOK = true;
+  function makeStream(color) {
+    const Rw = 26, Cn = 10, pos = new Float32Array(Rw * Cn * 3), idx = [];
+    for (let j = 0; j < Rw - 1; j++) for (let i = 0; i < Cn; i++) { const a = j * Cn + i, b = j * Cn + (i + 1) % Cn, c = a + Cn, d = b + Cn; idx.push(a, c, b, b, c, d); }
+    const geo = new T.BufferGeometry(); geo.setAttribute('position', new T.BufferAttribute(pos, 3)); geo.setIndex(idx);
+    const mesh = new T.Mesh(geo, new T.MeshPhysicalMaterial({ color, roughness: .18, clearcoat: 1, clearcoatRoughness: .1, envMapIntensity: .9 })); mesh.frustumCulled = false;
+    // from (x0,y0) to (x1,y1): sideways at a steady pace, downward faster and faster. s0..s1 is the part of the fall that exists
+    mesh.userData.set = (x0, y0, x1, y1, r0, t, s0, s1) => {
+      for (let j = 0; j < Rw; j++) {
+        const s = s0 + (s1 - s0) * j / (Rw - 1), cx = x0 + (x1 - x0) * (x0 === x1 ? 0 : Math.sqrt(s)), cy = y0 + (y1 - y0) * s, rr = r0 * (1 - .5 * Math.sqrt(s)) * (1 + .22 * Math.sin(s * 16 - t * 22) * s) * Math.min(1, (s1 - s) * 14 + .35) * Math.min(1, (s - s0) * 30 + .5);
+        const wob = Math.sin(s * 9 - t * 13) * .02 * s;
+        for (let i = 0; i < Cn; i++) { const a = i / Cn * 6.283, o = (j * Cn + i) * 3; pos[o] = cx + wob + Math.cos(a) * rr; pos[o + 1] = cy; pos[o + 2] = Math.sin(a) * rr; }
+      }
+      geo.attributes.position.needsUpdate = true; geo.computeVertexNormals();
+    };
+    return mesh;
+  }
+  const sizeGL = (o, canvas) => { const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return; o.r.setSize(w, h, false); o.cam.aspect = w / h; o.cam.updateProjectionMatrix(); o.asp = w / h; o.halfH = Math.tan(o.cam.fov * Math.PI / 360) * o.dist; o.halfW = o.halfH * o.asp; };
+  try {
+    if (!T || !window.K3) throw new Error('no three');
+    // still renders of each drink for the menu cards, made once at load
+    (() => {
+      const c = document.createElement('canvas'), r = K3.renderer(c); r.setPixelRatio(1); r.setSize(560, 720, false);
+      const s = new T.Scene(); s.environment = K3.env(r); K3.lights(s); const cam = new T.PerspectiveCamera(22, 560 / 720, .1, 50); cam.position.set(0, 3.6, 9.6); cam.lookAt(0, 1.0, 0);
+      const urls = D.MENU.map(m => { const cp = K3.cup(m.syrup, LG, { id: m.id }); cp.rotation.y = -.22; s.add(cp); K3.render(r, s, cam); const u = c.toDataURL('image/png'); s.remove(cp); return u; });
+      $$('[data-cup]').forEach(im => { im.src = urls[+im.dataset.cup]; }); $('.hours-cup').src = urls[1];
+      r.dispose(); r.forceContextLoss();
+    })();
+
+    // the hero: one cup in the middle, loose pieces around it. the mouse leans everything, a drag spins the cup, the scroll blows it apart
+    (() => {
+      const canvas = $('.hero-gl'), r = K3.renderer(canvas), s = new T.Scene(); s.environment = K3.env(r); K3.lights(s);
+      const cam = new T.PerspectiveCamera(26, 1, .1, 60); cam.position.set(0, 0, 13);
+      const cup = K3.cup(D.MENU[1].syrup, LG, { id: 'berry' }), pivot = new T.Group(); cup.position.y = -1.0; pivot.add(cup); s.add(pivot);
+      const F = [[K3.leaf, -.6, 1.25, -1, .95, [.4, .3, .5]], [K3.leaf, -.86, -.7, 1.2, .55, [-.5, .8, -.9]], [K3.leaf, .36, 2.1, -2.5, .55, [.9, .2, 2.2]], [K3.ice, -.4, -1.5, 1.6, 1.1, [.3, .5, .1]], [K3.ice, .5, 1.35, .4, .85, [1, .2, .6]], [K3.ice, -.84, .1, -1, .8, [.2, 1.1, .4]], [K3.whisk, .7, -.45, 1, .78, [.5, 0, -.5]]];
+      const fl = F.map((f, i) => { const o = f[0](); o.scale.setScalar(f[4]); o.rotation.set(...f[5]); s.add(o); return { o, fx: f[1], y: f[2], z: f[3], d: .45 + (f[3] + 2.5) / 4, ph: i * 1.7, rs: (i % 2 ? 1 : -1) * (.12 + i * .02) }; });
+      hero = { r, s, cam, dist: 13, yaw: -1.4, vyaw: 0, drag: false, lx: 0 };
+      canvas.addEventListener('pointerdown', e => { hero.drag = true; hero.lx = e.clientX; canvas.setPointerCapture(e.pointerId); cup.userData.slosh((e.clientX / innerWidth - .5) * -3, 1.2); cup.userData.agitate(.8); });
+      canvas.addEventListener('pointermove', e => { if (!hero.drag) return; const dx = e.clientX - hero.lx; hero.lx = e.clientX; hero.vyaw = dx * .012; hero.yaw += hero.vyaw; cup.userData.agitate(Math.min(1, Math.abs(hero.vyaw) * 9), Math.min(1, Math.abs(hero.vyaw) * 7)); cup.userData.slosh(dx * .02, 0); $('.hero-hint').classList.add('off'); });
+      const end = () => { hero.drag = false; }; canvas.addEventListener('pointerup', end); canvas.addEventListener('pointercancel', end);
+      hero.size = () => sizeGL(hero, canvas);
+      hero.frame = (t, hp) => {
+        const narrow = hero.asp < .9, sc = narrow ? .8 : 1.18;
+        if (!hero.drag) { hero.yaw += hero.vyaw; hero.vyaw *= .95; }
+        pivot.scale.setScalar(sc); pivot.position.set(0, (narrow ? .25 : -.15) - hp * 1.2 + Math.sin(t * .9) * .06, 0);
+        pivot.rotation.set(M.sy * .16 + hp * .3, hero.yaw + (still ? 0 : t * .14) + M.sx * .45 + hp * 2.4, -M.sx * .06);
+        fl.forEach(f => { const k = 1 + hp * 1.5 * f.d; f.o.position.set(f.fx * hero.halfW * (narrow ? 1.25 : 1) * k + M.sx * f.d * .55, (f.y + (narrow ? .3 : 0)) * k + hp * f.d * 1.6 - M.sy * f.d * .4 + Math.sin(t * .8 + f.ph) * .12, f.z); if (!still) { f.o.rotation.x += f.rs * .012; f.o.rotation.y += f.rs * .016; } });
+        K3.render(r, s, cam);
+      };
+    })();
+
+    // the build: one matcha made step by step, scrubbed by the scroll
+    (() => {
+      const canvas = $('.build-gl'), r = K3.renderer(canvas), s = new T.Scene(); s.environment = K3.env(r); K3.lights(s);
+      const cam = new T.PerspectiveCamera(26, 1, .1, 60); cam.position.set(0, 2.5, 12.5); cam.lookAt(0, 1.15, 0);
+      const root = new T.Group(); s.add(root);
+      const leaf = K3.leaf(), bowl = K3.bowl(), powder = K3.powder(), whisk = K3.whisk(), cup = K3.cup(D.MENU[1].syrup, LG, { id: 'berry' }), sh1 = K3.shadow(1.9, .3), sh2 = K3.shadow(1.5, .3);
+      const stream = makeStream(K3.COL.matcha), stream2 = makeStream(D.MENU[1].syrup), syC = new T.Color(D.MENU[1].syrup), mkC = new T.Color(K3.COL.milk);
+      const drops = Array.from({ length: 7 }, () => { const m = new T.Mesh(new T.SphereGeometry(.045, 10, 8), stream.material); root.add(m); return m; });
+      root.add(sh1, sh2, leaf, bowl, powder, whisk, cup, stream, stream2); whisk.scale.setScalar(.85); bowl.rotation.order = 'ZYX';
+      const U = cup.userData;
+      build = { r, s, cam, dist: 12.5 };
+      build.size = () => sizeGL(build, canvas);
+      build.frame = (t, p) => {
+        const narrow = build.asp < 1.1;
+        root.position.set(narrow ? 0 : build.halfW * .33, narrow ? 1.0 : -.15, 0); root.scale.setScalar(narrow ? .54 : 1); root.rotation.set(M.sy * .07, M.sx * .22, 0);
+        // 01 the leaf
+        const lo = seg(p, .13, .19); leaf.visible = lo < 1; leaf.scale.setScalar(1.35 * (1 - out(lo))); leaf.position.set(0, 1.5 + out(lo) * 2 + Math.sin(t) * .08, 0); leaf.rotation.set(.35 + Math.sin(t * .7) * .15, p * 22 + t * .3, .4);
+        // 02 the bowl lands, 3g of powder drops in
+        const bi = seg(p, .17, .25), aside = ease(seg(p, .58, .66)), tip = ease(seg(p, .8, .87)), away = ease(seg(p, .93, 1));
+        bowl.visible = bi > 0 && away < 1; const bs = lerp(1.15, .82, aside);
+        bowl.scale.setScalar(bs * (bi > 0 ? Math.max(.001, back(bi)) : .001)); bowl.position.set(lerp(lerp(0, -1.95, aside), -.75, tip) - away * 7, lerp(0, 2.85, tip) + (1 - out(bi)) * 5, 0); bowl.rotation.set(0, p * 3, -1.2 * tip * (1 - away));
+        const pi = seg(p, .25, .32), pm = seg(p, .4, .45); powder.visible = pi > 0 && pm < 1; powder.scale.setScalar(.62 * (1 - pm)); powder.position.set(0, .26 * 1.15 + (1 - out(pi)) * 5, 0);
+        bowl.userData.setTea(seg(p, .4, .5) * (1 - .85 * seg(p, .86, .93)), seg(p, .44, .57));
+        // 03 the whisk
+        const wi = out(seg(p, .34, .4)), wp = seg(p, .4, .56), wo = ease(seg(p, .56, .62)), th = wp * 46, on = wp > 0 && wp < 1 ? 1 : 0;
+        whisk.visible = wi > 0 && wo < 1; whisk.position.set(Math.cos(th) * .36 * on, lerp(7, 1.92, wi) + wo * 6 + Math.abs(Math.sin(th * 2)) * .05 * on, Math.sin(th) * .3 * on); whisk.rotation.set(Math.sin(th) * .14 * on, th * 1.5, Math.cos(th) * .14 * on + wo * .5);
+        // 04 syrup and oat milk, 05 matcha on top
+        const ci = seg(p, .58, .66), fin = ease(seg(p, .93, 1)); cup.visible = ci > 0; cup.position.set(lerp(.85, .15, fin), (1 - back(ci)) * -6, 0); cup.scale.setScalar(lerp(1.02, 1.28, fin)); cup.rotation.y = -1.4 + ease(seg(p, .6, 1)) * 1.25 + (1 - out(seg(p, .9, 1))) * -3.2;
+        const pour = seg(p, .86, .93), first = seg(p, .665, .8), fill = first * .5 + pour * .5; U.setFill(fill);
+        U.ices.visible = fin > 0; U.ices.position.y = (1 - back(seg(p, .93, .975))) * 4; U.straw.visible = p > .95; U.straw.position.y = 1.75 + (1 - back(seg(p, .95, .995))) * 5;
+        // syrup, then oat milk, come straight down from above the frame; the matcha arcs out of the tipped bowl
+        const lvY = U.level(fill) * cup.scale.x, cx = cup.position.x, in1 = seg(p, .655, .8) > 0 && first < 1, hit1 = in1 && seg(p, .655, .675) >= 1;
+        stream2.visible = in1; if (in1) { stream2.material.color.copy(first < .3 ? syC : mkC); stream2.userData.set(cx + .1, 6.5, cx + .1, lvY, .075, t, seg(p, .785, .8), seg(p, .655, .675)); }
+        stream.visible = pour > 0 && pour < 1; const hit2 = stream.visible && pour > .12;
+        if (stream.visible) { const rz = bowl.rotation.z, bsc = bowl.scale.x; stream.userData.set(bowl.position.x + (Math.cos(rz) * .98 - Math.sin(rz) * 1.02) * bsc, bowl.position.y + (Math.sin(rz) * .98 + Math.cos(rz) * 1.02) * bsc, cx - .08, lvY, .095, t, seg(pour, .86, 1), seg(pour, 0, .12)); }
+        const hit = hit1 || hit2, hx = hit2 ? cx - .08 : cx + .1, dm = hit2 ? stream.material : stream2.material;
+        if (hit) { U.agitate(.9); if (!build.wasHit) U.slosh(hit2 ? 1.6 : .8, 0); } build.wasHit = hit;
+        drops.forEach((d, i) => { d.visible = hit && !still; if (!d.visible) return; const ph = (t * 1.7 + i / drops.length) % 1, a = i * 2.4; d.material = dm; d.position.set(hx + Math.cos(a) * .3 * ph, lvY + .75 * ph - 1.5 * ph * ph + .03, Math.sin(a) * .3 * ph); d.scale.setScalar(1 - ph * .7); });
+        // whisking stirs the bowl: ripples and a little vortex
+        if (on) bowl.userData.agitate(1, 1); if (pour > 0 && pour < 1) bowl.userData.agitate(.5);
+        sh1.position.set(bowl.position.x, .01, 0); sh1.material.opacity = bi * (1 - tip); sh2.position.set(cup.position.x, .01, 0); sh2.material.opacity = ci; sh2.scale.setScalar(cup.scale.x);
+        K3.render(r, s, cam);
+      };
+    })();
+
+    // the end: toppings rain down the last section. the pointer (or a finger) pushes them around
+    (() => {
+      const canvas = $('.end-gl'); if (!canvas) return;
+      const r = K3.renderer(canvas), s = new T.Scene(); s.environment = K3.env(r); K3.lights(s);
+      const cam = new T.PerspectiveCamera(30, 1, .1, 60); cam.position.set(0, 0, 14);
+      const R = rng(77), mk = [() => K3.berry(.3), () => K3.ice(.5), () => { const l = K3.leaf(); l.scale.setScalar(.5); return l; }, () => K3.dango(.3), () => K3.berry(.24), () => K3.ice(.4)];
+      const P = [];
+      for (let i = 0; i < 16; i++) { const o = mk[i % mk.length](); s.add(o); P.push({ o, x: 0, y: 0, z: -1.5 + R() * 3, vx: 0, vy: 0, sp: .55 + R() * .6, rx: (R() - .5) * 1.6, ry: (R() - .5) * 1.6, u: R(), ph: R() * 6, init: false }); }
+      [['og', 0], ['earl', 2], ['banana', 3]].forEach(([id, mi], i) => { const o = K3.cup(D.MENU[mi].syrup, LG, { id }), g = new T.Group(); o.position.y = -.9; o.scale.setScalar(.5); g.add(o); s.add(g); P.push({ o: g, x: 0, y: 0, z: .5, vx: 0, vy: 0, sp: .5 + i * .12, rx: .25, ry: .5, u: (i + .5) / 3, ph: i * 2, init: false, cup: true }); });
+      rain = { r, s, cam, dist: 14 };
+      rain.size = () => sizeGL(rain, canvas);
+      rain.frame = (t, dt) => {
+        if (!rain.halfH) return; const W = rain.halfW + 1, Hh = rain.halfH + 1.2, q = canvas.getBoundingClientRect();
+        const mx = ((M.px - q.left) / q.width * 2 - 1) * rain.halfW, my = -((M.py - q.top) / q.height * 2 - 1) * rain.halfH;
+        P.forEach(p => {
+          if (!p.init) { p.init = true; p.x = (p.u * 2 - 1) * W * .92; p.y = (R() * 2 - 1) * Hh; }
+          const dx = p.x - mx, dy = p.y - my, d = Math.hypot(dx, dy), reach = p.cup ? 2 : 1.7;
+          if (d < reach) { const f = (1 - d / reach) * 26; p.vx += dx / (d || 1) * f * dt; p.vy += dy / (d || 1) * f * dt; }
+          p.vy += (-p.sp - p.vy) * Math.min(1, dt * 1.6); p.vx += (Math.sin(t * .6 + p.ph) * .25 - p.vx) * Math.min(1, dt * 1.2);
+          if (still) { p.vx = 0; p.vy = 0; }
+          p.x += p.vx * dt; p.y += p.vy * dt;
+          if (p.y < -Hh) { p.y = Hh; p.x = (R() * 2 - 1) * W * .92; p.vx = 0; } if (p.y > Hh + 1) p.y = Hh; if (p.x > W) p.x = -W; if (p.x < -W) p.x = W;
+          p.o.position.set(p.x, p.y, p.z); if (!still) { p.o.rotation.x += p.rx * dt * (1 + Math.abs(p.vx) * .6); p.o.rotation.y += p.ry * dt; if (p.cup) p.o.rotation.x = Math.sin(t * .5 + p.ph) * .3; p.o.rotation.z = p.cup ? Math.sin(t * .4 + p.ph) * .35 : p.o.rotation.z; }
+        });
+        K3.render(r, s, cam);
+      };
+    })();
+  } catch (e) { glOK = false; document.documentElement.classList.add('no-gl'); console.warn('3d off:', e.message, e.stack); }
+
+  // ---------- scroll: heavy and smooth, with everything on the page reading from it
+  const lenis = (!still && window.Lenis) ? new Lenis({ lerp: .075, wheelMultiplier: .8, anchors: true }) : null;
+  const bTrack = $('.build .track'), steps = $$('.steps li'), bar = $('.bar i'), CUTS = [.17, .34, .58, .8, 1.01];
+  const gTrack = $('.gal .track'), gt = $('.gtrack'), giant = $('.giant'), heroEl = $('.hero'), heroWord = $('.hero-word'), endEl = $('.end'), endBig = $('.end-big');
+  const mqs = $$('[data-mq]').map(el => ({ el, k: +el.dataset.mq, o: 0, w: 1, strip: el.parentNode })), pars = $$('[data-par]').map(el => ({ el, k: +el.dataset.par }));
+  const bNum = $('.b-num'); let lastStep = -1, lastT = 0;
+  let gmax = 0, lastY = scrollY, vel = 0, t0 = performance.now(), lc = [];
+  const prog = tr => { const r = tr.getBoundingClientRect(); return clamp(-r.top / (r.height - innerHeight)); };
+  const inView = el => { const r = el.getBoundingClientRect(); return r.bottom > -40 && r.top < innerHeight + 40; };
+  function size() {
+    gmax = Math.max(0, gt.scrollWidth - innerWidth); mqs.forEach(m => { m.w = m.el.scrollWidth / 2 || 1; });
+    lc = letters.map(l => l.offsetLeft + l.offsetWidth / 2);
+    if (hero) hero.size(); if (build) build.size(); if (rain) rain.size();
+  }
+  function frame(now) {
+    requestAnimationFrame(frame);
+    if (lenis) lenis.raf(now);
+    const t = (now - t0) / 1000, y = scrollY, vh = innerHeight; vel += ((y - lastY) - vel) * .18; lastY = y;
+    M.sx += (M.x - M.sx) * .07; M.sy += (M.y - M.sy) * .07; M.cx += (M.px - M.cx) * .3; M.cy += (M.py - M.cy) * .3;
+    if (fine) cur.style.transform = `translate(${M.cx.toFixed(1)}px,${M.cy.toFixed(1)}px)`;
+    const hp = clamp(y / vh);
+    if (hp < 1) { heroWord.style.transform = `translateY(${(y * .32).toFixed(1)}px) scale(${(1 + hp * .12).toFixed(3)})`; if (hero) hero.frame(t, hp); }
+    mqs.forEach(m => { if (!inView(m.strip)) return; m.o += m.k * (still ? 0 : .7) + m.k * vel * .55; const x = -(((-m.o) % m.w + m.w) % m.w); m.el.style.transform = `translateX(${x.toFixed(1)}px) skewX(${clamp(vel * -.25 * Math.sign(m.k), -10, 10).toFixed(2)}deg)`; });
+    const cr = dt.getBoundingClientRect(); if (cr.top < vh && cr.bottom > 0) { const k = seg(vh * .82 - cr.top, 0, cr.height + vh * .2); words.forEach((w, i) => w.classList.toggle('on', i / words.length < k)); }
+    pars.forEach(p => { const r = p.el.getBoundingClientRect(); if (r.bottom > -200 && r.top < vh + 200) p.el.style.translate = `0 ${((r.top + r.height / 2 - vh / 2) * p.k).toFixed(1)}px`; });
+    if (inView(bTrack)) { const p = prog(bTrack), i = CUTS.findIndex(c => p < c); steps.forEach((s, k) => s.classList.toggle('on', k === i)); if (i !== lastStep && i >= 0) { lastStep = i; bNum.textContent = '0' + (i + 1); bNum.classList.remove('pop'); void bNum.offsetWidth; bNum.classList.add('pop'); } bar.style.width = (p * 100).toFixed(1) + '%'; if (build) build.frame(t, p); }
+    if (inView(gTrack)) { const g = prog(gTrack); gt.style.transform = `translateX(${(-g * gmax).toFixed(1)}px)`; giant.style.transform = `translateX(${(-g * vh * 1.1).toFixed(1)}px)`; }
+    decoFrame(t, vh);
+    if (rain && inView(endEl)) rain.frame(t, Math.min(.05, t - lastT)); lastT = t;
+    if (fine && inView(endEl)) { const r = endBig.getBoundingClientRect(), cy = r.top + r.height / 2; letters.forEach((l, i) => { const dx = M.px - (r.left + lc[i]), f = Math.max(0, 1 - Math.hypot(dx, M.py - cy) / 280); l.style.translate = `0 ${(-f * f * 70).toFixed(1)}px`; l.style.rotate = `${(f * dx * -.06).toFixed(2)}deg`; }); }
+  }
+  let rt = 0; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(size, 120); });
+  size(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(size); requestAnimationFrame(frame);
+  window.__komi = { lenis, glOK, to: y => { if (lenis) lenis.scrollTo(y, { immediate: true }); else scrollTo(0, y); } };
+})();
+</script>
+</body>
+</html>
