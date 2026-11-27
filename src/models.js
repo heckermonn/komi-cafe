@@ -151,7 +151,7 @@ window.K3 = (() => {
     const S = { x: 0, z: 0, vx: 0, vz: 0, amp: 0, vort: 0, lv: LH, f: 1, t0: -1, wp: new T.Vector3(), wv: new T.Vector3(), has: false };
     const v1 = new T.Vector3(), v2 = new T.Vector3(), N = new T.Vector3(), q = new T.Quaternion(), UP = new T.Vector3(0, 1, 0);
     g.userData = { ices, straw, LH, level: f => .07 + (LH - .07) * f,
-      slosh(ix, iz) { S.vx += ix; S.vz += iz; }, agitate(a, vort = 0) { S.amp = Math.max(S.amp, a); S.vort = Math.max(S.vort, vort); },
+      slosh(ix, iz) { S.vx = Math.max(-2.2, Math.min(2.2, S.vx + ix)); S.vz = Math.max(-2.2, Math.min(2.2, S.vz + iz)); }, agitate(a, vort = 0) { S.amp = Math.max(S.amp, a); S.vort = Math.max(S.vort, vort); },
       // called before every render: spring the surface, keep it level with the world, move the clip plane and the cap with it
       faceCam(cam) {
         const lc = g.worldToLocal(cam.getWorldPosition(v1)); side.rotation.y = Math.atan2(lc.x, lc.z);

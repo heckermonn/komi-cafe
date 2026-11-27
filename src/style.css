@@ -358,3 +358,6 @@ html.lock{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.ld-cup,.ld-wave{animation:none}.ld.out .ld-in{scale:1}}
 
 .gl{-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+
+/* phones: the paper grain sits over the 3D canvases without a blend mode. safari can drop a canvas that is blended with the layer above it when that layer changes */
+@media (pointer:coarse){body::after{mix-blend-mode:normal;opacity:.22}}

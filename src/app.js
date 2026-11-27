@@ -231,7 +231,7 @@
       const fl = F.map((f, i) => { const o = f[0](); o.scale.setScalar(f[4]); o.rotation.set(...f[5]); s.add(o); return { o, fx: f[1], y: f[2], z: f[3], d: .45 + (f[3] + 2.5) / 4, sc: f[4], ph: i * 1.7, rs: (i % 2 ? 1 : -1) * (.12 + i * .02) }; });
       hero = { r, s, cam, dist: 13, yaw: -1.4, vyaw: 0, drag: false, lx: 0, tb: 0 };
       canvas.addEventListener('pointerdown', e => { hero.drag = true; hero.lx = e.clientX; try { canvas.setPointerCapture(e.pointerId); } catch (err) { } cup.userData.slosh((e.clientX / innerWidth - .5) * -3, 1.2); cup.userData.agitate(.8); });
-      canvas.addEventListener('pointermove', e => { if (!hero.drag) return; const dx = clamp(e.clientX - hero.lx, -40, 40); hero.lx = e.clientX; hero.vyaw = dx * .012; hero.yaw += hero.vyaw; cup.userData.agitate(Math.min(1, Math.abs(hero.vyaw) * 9), Math.min(1, Math.abs(hero.vyaw) * 7)); cup.userData.slosh(dx * .02, 0); $('.hero-hint').classList.add('off'); });
+      canvas.addEventListener('pointermove', e => { if (!hero.drag) return; const dx = clamp(e.clientX - hero.lx, -40, 40); hero.lx = e.clientX; hero.vyaw = clamp(dx * .012, -.2, .2); hero.yaw += hero.vyaw; cup.userData.agitate(Math.min(1, Math.abs(hero.vyaw) * 9), Math.min(1, Math.abs(hero.vyaw) * 7)); cup.userData.slosh(dx * .006, 0); $('.hero-hint').classList.add('off'); });
       const end = () => { hero.drag = false; }; canvas.addEventListener('pointerup', end); canvas.addEventListener('pointercancel', end);
       canvas.addEventListener('webglcontextrestored', () => setTimeout(() => hero.size(), 50));
       hero.size = () => sizeGL(hero, canvas);

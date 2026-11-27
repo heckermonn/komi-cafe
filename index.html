@@ -369,6 +369,9 @@ html.lock{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.ld-cup,.ld-wave{animation:none}.ld.out .ld-in{scale:1}}
 
 .gl{-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+
+/* phones: the paper grain sits over the 3D canvases without a blend mode. safari can drop a canvas that is blended with the layer above it when that layer changes */
+@media (pointer:coarse){body::after{mix-blend-mode:normal;opacity:.22}}
 </style>
 </head>
 <body>
@@ -661,7 +664,7 @@ window.K3 = (() => {
     const S = { x: 0, z: 0, vx: 0, vz: 0, amp: 0, vort: 0, lv: LH, f: 1, t0: -1, wp: new T.Vector3(), wv: new T.Vector3(), has: false };
     const v1 = new T.Vector3(), v2 = new T.Vector3(), N = new T.Vector3(), q = new T.Quaternion(), UP = new T.Vector3(0, 1, 0);
     g.userData = { ices, straw, LH, level: f => .07 + (LH - .07) * f,
-      slosh(ix, iz) { S.vx += ix; S.vz += iz; }, agitate(a, vort = 0) { S.amp = Math.max(S.amp, a); S.vort = Math.max(S.vort, vort); },
+      slosh(ix, iz) { S.vx = Math.max(-2.2, Math.min(2.2, S.vx + ix)); S.vz = Math.max(-2.2, Math.min(2.2, S.vz + iz)); }, agitate(a, vort = 0) { S.amp = Math.max(S.amp, a); S.vort = Math.max(S.vort, vort); },
       // called before every render: spring the surface, keep it level with the world, move the clip plane and the cap with it
       faceCam(cam) {
         const lc = g.worldToLocal(cam.getWorldPosition(v1)); side.rotation.y = Math.atan2(lc.x, lc.z);
@@ -1009,7 +1012,7 @@ window.K3 = (() => {
       const fl = F.map((f, i) => { const o = f[0](); o.scale.setScalar(f[4]); o.rotation.set(...f[5]); s.add(o); return { o, fx: f[1], y: f[2], z: f[3], d: .45 + (f[3] + 2.5) / 4, sc: f[4], ph: i * 1.7, rs: (i % 2 ? 1 : -1) * (.12 + i * .02) }; });
       hero = { r, s, cam, dist: 13, yaw: -1.4, vyaw: 0, drag: false, lx: 0, tb: 0 };
       canvas.addEventListener('pointerdown', e => { hero.drag = true; hero.lx = e.clientX; try { canvas.setPointerCapture(e.pointerId); } catch (err) { } cup.userData.slosh((e.clientX / innerWidth - .5) * -3, 1.2); cup.userData.agitate(.8); });
-      canvas.addEventListener('pointermove', e => { if (!hero.drag) return; const dx = clamp(e.clientX - hero.lx, -40, 40); hero.lx = e.clientX; hero.vyaw = dx * .012; hero.yaw += hero.vyaw; cup.userData.agitate(Math.min(1, Math.abs(hero.vyaw) * 9), Math.min(1, Math.abs(hero.vyaw) * 7)); cup.userData.slosh(dx * .02, 0); $('.hero-hint').classList.add('off'); });
+      canvas.addEventListener('pointermove', e => { if (!hero.drag) return; const dx = clamp(e.clientX - hero.lx, -40, 40); hero.lx = e.clientX; hero.vyaw = clamp(dx * .012, -.2, .2); hero.yaw += hero.vyaw; cup.userData.agitate(Math.min(1, Math.abs(hero.vyaw) * 9), Math.min(1, Math.abs(hero.vyaw) * 7)); cup.userData.slosh(dx * .006, 0); $('.hero-hint').classList.add('off'); });
       const end = () => { hero.drag = false; }; canvas.addEventListener('pointerup', end); canvas.addEventListener('pointercancel', end);
       canvas.addEventListener('webglcontextrestored', () => setTimeout(() => hero.size(), 50));
       hero.size = () => sizeGL(hero, canvas);
