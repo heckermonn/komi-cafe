@@ -348,7 +348,6 @@ html.lock{overflow:hidden}
 .go .hero-foot{animation:ldUp .8s var(--out) 1.85s both}
 .go .stamp{animation:ldPop .8s var(--spring) 2.05s both}
 .go .hero-hint{animation:ldFade .5s ease 2.7s both}
-.go.skip .top,.go.skip .hero *,.go.skip .hero-word path{animation-duration:1ms!important;animation-delay:0s!important}
 @keyframes ldPen{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @keyframes ldInk{from{fill-opacity:0;stroke-width:4}to{fill-opacity:1;stroke-width:0}}
 @keyframes ldDown{from{translate:0 -120%}to{translate:0 0}}

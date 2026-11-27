@@ -359,7 +359,6 @@ html.lock{overflow:hidden}
 .go .hero-foot{animation:ldUp .8s var(--out) 1.85s both}
 .go .stamp{animation:ldPop .8s var(--spring) 2.05s both}
 .go .hero-hint{animation:ldFade .5s ease 2.7s both}
-.go.skip .top,.go.skip .hero *,.go.skip .hero-word path{animation-duration:1ms!important;animation-delay:0s!important}
 @keyframes ldPen{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @keyframes ldInk{from{fill-opacity:0;stroke-width:4}to{fill-opacity:1;stroke-width:0}}
 @keyframes ldDown{from{translate:0 -120%}to{translate:0 0}}
@@ -1030,10 +1029,10 @@ window.K3 = (() => {
       const fl = F.map((f, i) => { const o = f[0](); o.scale.setScalar(f[4]); o.rotation.set(...f[5]); s.add(o); return { o, fx: f[1], y: f[2], z: f[3], d: .45 + (f[3] + 2.5) / 4, sc: f[4], ph: i * 1.7, rs: (i % 2 ? 1 : -1) * (.12 + i * .02) }; });
       hero = { r, s, cam, dist: 13, yaw: -1.4, vyaw: 0, drag: false, lx: 0, tb: 0, n: 0 };
       // a mouse drags the cup round. a finger taps it instead: a sideways swipe belongs to the phone (back, app drawers), and safari blanks the canvas when the phone takes one
-      canvas.addEventListener('pointerdown', e => { hero.x0 = hero.mx = e.clientX; hero.y0 = hero.my = e.clientY; if (e.pointerType === 'touch') { hero.tch = performance.now(); return; } hero.drag = true; hero.lx = e.clientX; try { canvas.setPointerCapture(e.pointerId); } catch (err) { } cup.userData.slosh((e.clientX / innerWidth - .5) * -3, 1.2); cup.userData.agitate(.8); });
+      canvas.addEventListener('pointerdown', e => { hero.x0 = hero.mx = e.clientX; hero.y0 = hero.my = e.clientY; if (e.pointerType === 'touch') { hero.tch = performance.now(); return; } if (!introOver) return; hero.drag = true; hero.lx = e.clientX; try { canvas.setPointerCapture(e.pointerId); } catch (err) { } cup.userData.slosh((e.clientX / innerWidth - .5) * -3, 1.2); cup.userData.agitate(.8); });
       canvas.addEventListener('pointermove', e => { if (!hero.drag) return; const dx = clamp(e.clientX - hero.lx, -40, 40); hero.lx = e.clientX; hero.vyaw = clamp(dx * .012, -.2, .2); hero.yaw += hero.vyaw; cup.userData.agitate(Math.min(1, Math.abs(hero.vyaw) * 9), Math.min(1, Math.abs(hero.vyaw) * 7)); cup.userData.slosh(dx * .006, 0); $('.hero-hint').classList.add('off'); });
       const end = () => { hero.drag = false; };
-      canvas.addEventListener('click', e => { if (performance.now() - (hero.tch || -1e9) > 700) return; const dir = e.clientX < innerWidth / 2 ? -1 : 1; hero.vyaw = dir * .314; cup.userData.slosh(dir * -1.2, 1); cup.userData.agitate(1, .8); $('.hero-hint').classList.add('off'); }); // one tap, one full turn canvas.addEventListener('pointerup', end);
+      canvas.addEventListener('click', e => { if (!introOver || performance.now() - (hero.tch || -1e9) > 700) return; const dir = e.clientX < innerWidth / 2 ? -1 : 1; hero.vyaw = dir * .314; cup.userData.slosh(dir * -1.2, 1); cup.userData.agitate(1, .8); $('.hero-hint').classList.add('off'); }); // one tap, one full turn canvas.addEventListener('pointerup', end);
       canvas.addEventListener('pointercancel', e => { end(); if (e.pointerType === 'touch' && Math.abs(hero.mx - hero.x0) > Math.abs(hero.my - hero.y0)) refresh('sideways swipe was taken by the phone'); });
       canvas.addEventListener('pointermove', e => { if (hero.drag || e.pointerType === 'touch') { hero.mx = e.clientX; hero.my = e.clientY; } });
       canvas.addEventListener('webglcontextrestored', () => setTimeout(() => hero.size(), 50));
@@ -1177,9 +1176,8 @@ window.K3 = (() => {
     LD.finish(() => {
       root.classList.remove('pre'); root.classList.add('out'); window.__komi.glOK = glOK;
       if (plain) { root.classList.remove('lock'); if (lenis) lenis.start(); setTimeout(introEnd, 800); return; }
-      root.classList.add('go'); introAt = nowT; if (hero) hero.tb = nowT; setTimeout(introEnd, 3400);
-      const skip = () => { if (introOver) return; root.classList.add('skip'); introAt = nowT - 9; setTimeout(introEnd, 80); };
-      ['wheel', 'touchmove', 'keydown', 'pointerdown'].forEach(ev => addEventListener(ev, skip, { once: true, passive: true }));
+      // the intro always plays through (about three seconds). the page can be scrolled from its first moment, and the cup only answers once it has landed
+      root.classList.add('go'); root.classList.remove('lock'); if (lenis) lenis.start(); introAt = nowT; if (hero) hero.tb = nowT; setTimeout(introEnd, 3400);
     });
   });
   window.__komi = { refresh, lose: k => { const o = k === 'build' ? build : k === 'rain' ? rain : hero, x = o.r.getContext().getExtension('WEBGL_lose_context'); x && x.loseContext(); }, dbg: () => hero && hero.dbg(), pose: sec => { root.classList.add('go'); if (hero) hero.pose = sec; document.getAnimations().forEach(a => { if (/^ld/.test(a.animationName || '')) { a.pause(); a.currentTime = sec * 1000; } }); }, lenis, glOK, to: y => { if (lenis) lenis.scrollTo(y, { immediate: true }); else scrollTo(0, y); } };
