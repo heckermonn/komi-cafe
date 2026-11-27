@@ -179,7 +179,7 @@
 
   // ---------- pointer: a smoothed mouse, a cursor, magnets and tilts
   const M = { x: 0, y: 0, sx: 0, sy: 0, px: -9999, py: -9999, cx: 0, cy: 0 }, cur = $('#cur'), curB = $('#cur b');
-  addEventListener('pointermove', e => { M.px = e.clientX; M.py = e.clientY; M.x = e.clientX / innerWidth * 2 - 1; M.y = e.clientY / innerHeight * 2 - 1; }, { passive: true });
+  addEventListener('pointermove', e => { if (e.pointerType === 'touch') return; M.px = e.clientX; M.py = e.clientY; M.x = e.clientX / innerWidth * 2 - 1; M.y = e.clientY / innerHeight * 2 - 1; }, { passive: true }); // a finger does not steer the scene, it only spins the cup
   if (fine) {
     document.addEventListener('pointerover', e => { const t = e.target.closest ? e.target : null; if (!t) return; const a = t.closest('a,button,.trk span,.hero-word span,.deftext span,.ph,.how li'), l = t.closest('[data-cur]'); const lab = l && !(a && l.contains(a) && a !== l && !a.matches('.trk span,.hero-word span')); cur.classList.toggle('lab', !!lab); cur.classList.toggle('link', !lab && !!a); if (lab) curB.textContent = l.dataset.cur; });
     $$('.mag').forEach(el => { el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect(); el.style.translate = `${((e.clientX - r.left - r.width / 2) * .28).toFixed(1)}px ${((e.clientY - r.top - r.height / 2) * .34).toFixed(1)}px`; }); el.addEventListener('pointerleave', () => { el.style.translate = ''; }); });
@@ -230,12 +230,15 @@
       const F = [[K3.leaf, -.6, 1.25, -1, .95, [.4, .3, .5]], [K3.leaf, -.86, -.7, 1.2, .55, [-.5, .8, -.9]], [K3.leaf, .36, 2.1, -2.5, .55, [.9, .2, 2.2]], [K3.ice, -.4, -1.5, 1.6, 1.1, [.3, .5, .1]], [K3.ice, .5, 1.35, .4, .85, [1, .2, .6]], [K3.ice, -.84, .1, -1, .8, [.2, 1.1, .4]], [K3.whisk, .7, -.45, 1, .78, [.5, 0, -.5]]];
       const fl = F.map((f, i) => { const o = f[0](); o.scale.setScalar(f[4]); o.rotation.set(...f[5]); s.add(o); return { o, fx: f[1], y: f[2], z: f[3], d: .45 + (f[3] + 2.5) / 4, sc: f[4], ph: i * 1.7, rs: (i % 2 ? 1 : -1) * (.12 + i * .02) }; });
       hero = { r, s, cam, dist: 13, yaw: -1.4, vyaw: 0, drag: false, lx: 0, tb: 0 };
-      canvas.addEventListener('pointerdown', e => { hero.drag = true; hero.lx = e.clientX; canvas.setPointerCapture(e.pointerId); cup.userData.slosh((e.clientX / innerWidth - .5) * -3, 1.2); cup.userData.agitate(.8); });
-      canvas.addEventListener('pointermove', e => { if (!hero.drag) return; const dx = e.clientX - hero.lx; hero.lx = e.clientX; hero.vyaw = dx * .012; hero.yaw += hero.vyaw; cup.userData.agitate(Math.min(1, Math.abs(hero.vyaw) * 9), Math.min(1, Math.abs(hero.vyaw) * 7)); cup.userData.slosh(dx * .02, 0); $('.hero-hint').classList.add('off'); });
+      canvas.addEventListener('pointerdown', e => { hero.drag = true; hero.lx = e.clientX; try { canvas.setPointerCapture(e.pointerId); } catch (err) { } cup.userData.slosh((e.clientX / innerWidth - .5) * -3, 1.2); cup.userData.agitate(.8); });
+      canvas.addEventListener('pointermove', e => { if (!hero.drag) return; const dx = clamp(e.clientX - hero.lx, -40, 40); hero.lx = e.clientX; hero.vyaw = dx * .012; hero.yaw += hero.vyaw; cup.userData.agitate(Math.min(1, Math.abs(hero.vyaw) * 9), Math.min(1, Math.abs(hero.vyaw) * 7)); cup.userData.slosh(dx * .02, 0); $('.hero-hint').classList.add('off'); });
       const end = () => { hero.drag = false; }; canvas.addEventListener('pointerup', end); canvas.addEventListener('pointercancel', end);
+      canvas.addEventListener('webglcontextrestored', () => setTimeout(() => hero.size(), 50));
       hero.size = () => sizeGL(hero, canvas);
+      hero.dbg = () => ({ y: +pivot.position.y.toFixed(2), ry: +pivot.rotation.y.toFixed(2), sc: pivot.scale.x, vis: pivot.visible, yaw: hero.yaw, vyaw: hero.vyaw, halfW: hero.halfW, asp: hero.asp, cw: canvas.width, ch: canvas.height, lost: r.getContext().isContextLost() });
       hero.frame = (t, hp) => {
         const narrow = hero.asp < .9, sc = narrow ? .8 : 1.18;
+        if (!isFinite(hero.yaw + hero.vyaw)) { hero.yaw = -1.4; hero.vyaw = 0; }
         if (!hero.drag) { hero.yaw += hero.vyaw; hero.vyaw *= .95; }
         const it = hero.pose != null ? hero.pose : introAt === null || LD.dead ? 9 : introAt < 0 ? -1 : t - introAt, dr = it < 0 ? 0 : back(seg(it, .45, 1.45)), spin = it < 0 ? 0 : out(seg(it, .45, 2.6));
         if (it > 1.1 && !hero.landed) { hero.landed = true; if (it < 3) { cup.userData.slosh(.7, 1.8); cup.userData.agitate(1); } }
@@ -371,5 +374,5 @@
       ['wheel', 'touchmove', 'keydown', 'pointerdown'].forEach(ev => addEventListener(ev, skip, { once: true, passive: true }));
     });
   });
-  window.__komi = { pose: sec => { root.classList.add('go'); if (hero) hero.pose = sec; document.getAnimations().forEach(a => { if (/^ld/.test(a.animationName || '')) { a.pause(); a.currentTime = sec * 1000; } }); }, lenis, glOK, to: y => { if (lenis) lenis.scrollTo(y, { immediate: true }); else scrollTo(0, y); } };
+  window.__komi = { dbg: () => hero && hero.dbg(), pose: sec => { root.classList.add('go'); if (hero) hero.pose = sec; document.getAnimations().forEach(a => { if (/^ld/.test(a.animationName || '')) { a.pause(); a.currentTime = sec * 1000; } }); }, lenis, glOK, to: y => { if (lenis) lenis.scrollTo(y, { immediate: true }); else scrollTo(0, y); } };
 })();

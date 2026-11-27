@@ -163,6 +163,7 @@ window.K3 = (() => {
           S.x = Math.max(-.24, Math.min(.24, S.x)); S.z = Math.max(-.24, Math.min(.24, S.z));
           S.amp = Math.max(S.amp * Math.exp(-dt * 1.6), Math.min(1, Math.hypot(S.vx, S.vz) * .9)); S.vort *= Math.exp(-dt * 1.4);
         }
+        if (!(isFinite(S.x + S.z + S.vx + S.vz + S.amp + S.vort))) { S.x = S.z = S.vx = S.vz = S.amp = S.vort = 0; } // never let one bad number empty the cup
         S.wp.copy(v1); S.has = true;
         N.set(S.x, 1, S.z).normalize(); // the surface normal, in the world
         g.localToWorld(v1.set(0, S.lv, 0)); plane.normal.copy(N).negate(); plane.constant = N.dot(v1);
@@ -258,7 +259,8 @@ window.K3 = (() => {
   }
   function lights(scene) { const d = new T.DirectionalLight(0xffffff, 1.1); d.position.set(-3, 6, 5); scene.add(d); scene.add(new T.HemisphereLight(0xfffbf0, 0xc9d3ae, .75)); }
   function renderer(canvas, alpha = true) {
-    const r = new T.WebGLRenderer({ canvas, antialias: true, alpha, powerPreference: 'high-performance' }); r.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+    const phone = matchMedia('(pointer: coarse)').matches; // phones: no multisampling. three full-screen canvases at 2x with 4x samples is more graphics memory than a phone will give a page
+    const r = new T.WebGLRenderer({ canvas, antialias: !phone, alpha, powerPreference: phone ? 'default' : 'high-performance' }); r.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
     r.toneMapping = T.ACESFilmicToneMapping; r.toneMappingExposure = .92; r.localClippingEnabled = true; return r;
   }
   return { COL, env, cup, ice, bowl, whisk, leaf, powder, shadow, lights, renderer, render, hull, inkLine, ring, berry, dango, H };
