@@ -8,6 +8,7 @@
   const rng = seed => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches, fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
   document.documentElement.classList.toggle('fine', fine);
+  if (matchMedia('(pointer: coarse)').matches) { const h = document.querySelector('.hero-hint .note'), c = document.querySelector('.hero-gl'); if (h) h.textContent = 'tap me :3'; if (c) c.setAttribute('aria-label', c.getAttribute('aria-label').replace('drag to spin it', 'tap to spin it')); }
 
   // ---------- the next pop-up (same data file as the site)
   const Ti = iso => new Date(iso.length === 10 ? iso + 'T12:00:00-05:00' : iso).getTime();
@@ -247,11 +248,13 @@
       const F = [[K3.leaf, -.6, 1.25, -1, .95, [.4, .3, .5]], [K3.leaf, -.86, -.7, 1.2, .55, [-.5, .8, -.9]], [K3.leaf, .36, 2.1, -2.5, .55, [.9, .2, 2.2]], [K3.ice, -.4, -1.5, 1.6, 1.1, [.3, .5, .1]], [K3.ice, .5, 1.35, .4, .85, [1, .2, .6]], [K3.ice, -.84, .1, -1, .8, [.2, 1.1, .4]], [K3.whisk, .7, -.45, 1, .78, [.5, 0, -.5]]];
       const fl = F.map((f, i) => { const o = f[0](); o.scale.setScalar(f[4]); o.rotation.set(...f[5]); s.add(o); return { o, fx: f[1], y: f[2], z: f[3], d: .45 + (f[3] + 2.5) / 4, sc: f[4], ph: i * 1.7, rs: (i % 2 ? 1 : -1) * (.12 + i * .02) }; });
       hero = { r, s, cam, dist: 13, yaw: -1.4, vyaw: 0, drag: false, lx: 0, tb: 0, n: 0 };
-      canvas.addEventListener('pointerdown', e => { hero.drag = true; hero.lx = hero.x0 = hero.mx = e.clientX; hero.y0 = hero.my = e.clientY; try { canvas.setPointerCapture(e.pointerId); } catch (err) { } cup.userData.slosh((e.clientX / innerWidth - .5) * -3, 1.2); cup.userData.agitate(.8); });
+      // a mouse drags the cup round. a finger taps it instead: a sideways swipe belongs to the phone (back, app drawers), and safari blanks the canvas when the phone takes one
+      canvas.addEventListener('pointerdown', e => { hero.x0 = hero.mx = e.clientX; hero.y0 = hero.my = e.clientY; if (e.pointerType === 'touch') { hero.tch = performance.now(); return; } hero.drag = true; hero.lx = e.clientX; try { canvas.setPointerCapture(e.pointerId); } catch (err) { } cup.userData.slosh((e.clientX / innerWidth - .5) * -3, 1.2); cup.userData.agitate(.8); });
       canvas.addEventListener('pointermove', e => { if (!hero.drag) return; const dx = clamp(e.clientX - hero.lx, -40, 40); hero.lx = e.clientX; hero.vyaw = clamp(dx * .012, -.2, .2); hero.yaw += hero.vyaw; cup.userData.agitate(Math.min(1, Math.abs(hero.vyaw) * 9), Math.min(1, Math.abs(hero.vyaw) * 7)); cup.userData.slosh(dx * .006, 0); $('.hero-hint').classList.add('off'); });
-      const end = () => { hero.drag = false; }; canvas.addEventListener('pointerup', end);
+      const end = () => { hero.drag = false; };
+      canvas.addEventListener('click', e => { if (performance.now() - (hero.tch || -1e9) > 700) return; const dir = e.clientX < innerWidth / 2 ? -1 : 1; hero.vyaw = dir * .314; cup.userData.slosh(dir * -1.2, 1); cup.userData.agitate(1, .8); $('.hero-hint').classList.add('off'); }); // one tap, one full turn canvas.addEventListener('pointerup', end);
       canvas.addEventListener('pointercancel', e => { end(); if (e.pointerType === 'touch' && Math.abs(hero.mx - hero.x0) > Math.abs(hero.my - hero.y0)) refresh('sideways swipe was taken by the phone'); });
-      canvas.addEventListener('pointermove', e => { if (hero.drag) { hero.mx = e.clientX; hero.my = e.clientY; } });
+      canvas.addEventListener('pointermove', e => { if (hero.drag || e.pointerType === 'touch') { hero.mx = e.clientX; hero.my = e.clientY; } });
       canvas.addEventListener('webglcontextrestored', () => setTimeout(() => hero.size(), 50));
       hero.size = () => sizeGL(hero, canvas);
       hero.dbg = () => ({ y: +pivot.position.y.toFixed(2), ry: +pivot.rotation.y.toFixed(2), sc: pivot.scale.x, vis: pivot.visible, yaw: hero.yaw, vyaw: hero.vyaw, halfW: hero.halfW, asp: hero.asp, cw: canvas.width, ch: canvas.height, lost: r.getContext().isContextLost() });
