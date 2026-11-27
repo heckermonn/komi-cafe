@@ -192,17 +192,18 @@
   const mk = {}, revived = {}; let freshAt = 0, freshT = 0;
   // after the phone's own swipe gesture (back, an app drawer) or a return to the page, safari can keep showing an empty canvas
   // while the page believes it is drawing. nothing reports that, so at those moments every scene moves to a fresh canvas
-  const refresh = (why, ms = 350) => { clearTimeout(freshT); freshT = setTimeout(() => { if (performance.now() - freshAt < 900) return; freshAt = performance.now(); ['hero', 'build', 'rain'].forEach(k => revive(k, why, true)); }, ms); };
+  const refresh = (why, ms = 220) => { clearTimeout(freshT); freshT = setTimeout(() => { if (performance.now() - freshAt < 900) return; freshAt = performance.now(); ['hero', 'build', 'rain'].forEach(k => revive(k, why, true)); }, ms); };
   addEventListener('pageshow', e => { if (e.persisted) refresh('page came back'); });
   document.addEventListener('visibilitychange', () => { if (!document.hidden && performance.now() > 4000) refresh('page shown again', 150); });
-  const note = msg => { let n = $('#dbg'); if (!n) { n = document.createElement('p'); n.id = 'dbg'; n.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:80;margin:0;max-width:80vw;font:12px/1.3 ui-monospace,monospace;background:rgba(23,23,20,.82);color:#fff;padding:5px 9px;border-radius:7px'; n.addEventListener('click', () => n.remove()); document.body.appendChild(n); } n.textContent = msg; console.warn(msg); };
+  const note = msg => { console.warn(msg); if (!/[?&]debug\b/.test(location.search)) return; let n = $('#dbg'); if (!n) { n = document.createElement('p'); n.id = 'dbg'; n.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:80;margin:0;max-width:80vw;font:12px/1.3 ui-monospace,monospace;background:rgba(23,23,20,.82);color:#fff;padding:5px 9px;border-radius:7px'; n.addEventListener('click', () => n.remove()); document.body.appendChild(n); } n.textContent = msg; };
   const revive = (name, why, quiet) => {
     const o = name === 'hero' ? hero : name === 'build' ? build : rain; if (!o || !mk[name]) return;
     if (!quiet) revived[name] = (revived[name] || 0) + 1; const old = o.r.domElement, info = `${name}: ${why} · ${quiet ? 'refresh' : 'try ' + revived[name]} · ${old.width}x${old.height} @${devicePixelRatio}x · ${Math.round(performance.now() / 1000)}s`;
     if (!quiet && revived[name] > 3) { if (name === 'hero') hero = null; else if (name === 'build') build = null; else rain = null; note('3d off, ' + info); return; }
+    const keep = name === 'hero' ? { yaw: o.yaw, tb: o.tb } : null;
     try { o.r.dispose(); o.r.forceContextLoss(); } catch (e) { }
     const c = old.cloneNode(false); old.replaceWith(c);
-    try { mk[name](); const n = name === 'hero' ? hero : name === 'build' ? build : rain; n.size(); if (name === 'hero') { introAt = null; n.landed = true; } note('3d rebuilt, ' + info); } catch (e) { note('3d rebuild failed, ' + info + ' · ' + e.message); }
+    try { mk[name](); const n = name === 'hero' ? hero : name === 'build' ? build : rain; n.size(); if (name === 'hero') { introAt = null; n.landed = true; Object.assign(n, keep); n.frame(nowT, clamp(scrollY / innerHeight)); } note('3d rebuilt, ' + info); } catch (e) { note('3d rebuild failed, ' + info + ' · ' + e.message); }
   };
   // the loading screen (markup and a tiny script at the top of the page) is told how far along we are
   const LD = window.__load || { p() { }, finish(cb) { cb(); } }, tick = () => new Promise(r => requestAnimationFrame(() => setTimeout(r, 0)));

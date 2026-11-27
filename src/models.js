@@ -259,8 +259,8 @@ window.K3 = (() => {
   }
   function lights(scene) { const d = new T.DirectionalLight(0xffffff, 1.1); d.position.set(-3, 6, 5); scene.add(d); scene.add(new T.HemisphereLight(0xfffbf0, 0xc9d3ae, .75)); }
   function renderer(canvas, alpha = true) {
-    const phone = matchMedia('(pointer: coarse)').matches; // phones: no multisampling. three full-screen canvases at 2x with 4x samples is more graphics memory than a phone will give a page
-    const r = new T.WebGLRenderer({ canvas, antialias: !phone, alpha, powerPreference: phone ? 'default' : 'high-performance' }); r.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+    const phone = matchMedia('(pointer: coarse)').matches;
+    const r = new T.WebGLRenderer({ canvas, antialias: true, alpha, powerPreference: phone ? 'default' : 'high-performance' }); r.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
     r.toneMapping = T.ACESFilmicToneMapping; r.toneMappingExposure = .92; r.localClippingEnabled = true; return r;
   }
   return { COL, env, cup, ice, bowl, whisk, leaf, powder, shadow, lights, renderer, render, hull, inkLine, ring, berry, dango, H };
